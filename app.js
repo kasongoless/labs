@@ -33,7 +33,7 @@ function paper(p,i){
  return `<section class="study">
  <aside><div class="micro">${i?'Frontier':'Foundation'}</div><strong>${p.year}</strong>
  <a href="${p.url}" target="_blank" rel="noopener">${p.name} ↗</a>
- <p>${p.by}</p><p>${p.source}</p>
+ <a class="full" href="#paper/${paperKey(p.year)}">Open the full guide →</a><p>${p.by}</p><p>${p.source}</p>
  ${p.correction?`<a class="correction" href="${p.correction}" target="_blank" rel="noopener">Author correction ↗</a>`:''}</aside>
  <div class="copy">
  <h2>${p.heading}</h2>
@@ -85,7 +85,8 @@ function initBench(d){
  update()
 }
 const title=document.title;
-function route(initial=false){
+function paperKey(year){return {2017:'transformer',2001:'mews',1952:'markowitz',2026:'fragility'}[year]||(location.hash.endsWith('ward')?'concern':'gates')}
+function classic(initial=false){
  const [area,key]=location.hash.slice(1).split('/');
  const i=issues.findIndex(d=>d.id===key),reader=$('#reader'),home=$('#home'),story=area==='digest';
  if(i<0||(!story&&area!=='experiments')){
@@ -121,4 +122,4 @@ document.addEventListener('click',event=>{
  if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);route()
 });
-route(true);
+startLibrary();

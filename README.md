@@ -1,33 +1,33 @@
 # Kasongoless Labs
 
-[Open the lab](https://kasongoless.github.io/labs/) · [Research Digest](https://kasongoless.github.io/labs/#digest) · [Experiments](https://kasongoless.github.io/labs/#experiments)
+[Research Digest](https://kasongoless.github.io/labs/#digest) · [Daily lesson](https://kasongoless.github.io/labs/#daily) · [Experiments](https://kasongoless.github.io/labs/#experiments) · [Daily runs](https://github.com/kasongoless/labs/actions/workflows/digest.yml)
 
-A Kenyan research studio by Rooney Otieno. This project lives in its own repository. The [Gambit portfolio](https://kasongoless.github.io/) remains independent.
+Rooney Otieno’s independent research studio in Kenya. The [Gambit portfolio](https://kasongoless.github.io/) lives in its own repository.
 
-## Issue 01 · December 2026
+## The collection
 
-| Story | Foundation and frontier | Interactive model |
-| --- | --- | --- |
-| [How does a machine know which words matter?](https://kasongoless.github.io/labs/#digest/attention) | Vaswani et al. (2017) and Qiu et al. (2025) | Attention mixer |
-| [What does a ward know before an alarm sounds?](https://kasongoless.github.io/labs/#digest/ward) | Subbe et al. (2001) and Rossetti et al. (2025), with 2026 correction | The alert paradox |
-| [When do two trades behave like one?](https://kasongoless.github.io/labs/#digest/risk) | Markowitz (1952) and Pellegrino et al. (2026, preprint) | Correlation bench |
+Each of five domains has six original plain-English guides, from foundational ideas to recent studies. Every guide links to the cited article via DOI or arXiv. Where available, arXiv full texts and selected journal corrections are linked separately. Some publishers require access. Summaries draw on article text, publisher abstracts and indexed study records. They are educational and do not replace full critical appraisal. Worked cases are illustrative.
 
-Models are educational and use illustrative inputs. Original research is linked in each article.
+- [Artificial intelligence](https://kasongoless.github.io/labs/#paper/transformer) covers attention, language models, retrieval, compression and gates.
+- [Clinical care](https://kasongoless.github.io/labs/#paper/mews) covers early warning, surgical safety, trials and real-world evaluation.
+- [Quantitative finance](https://kasongoless.github.io/labs/#paper/markowitz) covers covariance, pricing, portfolio tests and fragility.
+- [Learning science](https://kasongoless.github.io/labs/#paper/recall) covers retrieval, spacing, classrooms and AI tutors.
+- [Climate science](https://kasongoless.github.io/labs/#paper/warming) covers attribution, heat, rainfall and carbon accounting.
 
-## Running locally
+The teaching sequence moves from evidence to a case and a retrieval question. Query ranks matching passages locally and links back to the paper. It does not generate answers. The earlier three paired stories and interactive calculators remain available by their original URLs.
 
-Run `python3 -m http.server 8000` in the repository root and open http://localhost:8000/. There is no build step. GitHub Pages serves the root of main. The site uses local fonts, native JavaScript, WebGL and a 2D canvas fallback. The sculpture responds to dragging, keyboard arrows and reduced-motion preferences.
+## Daily publishing
 
-## Editorial workflow
+GitHub Actions runs .github/workflows/digest.yml at 03:17 UTC (06:17 in Kenya), on manual dispatch and after updates to the catalogue, discovery code or workflow on main. Actual start times depend on the runner queue. No API key or paid inference service is required.
 
-1. Choose one practical question. Check the primary papers, versions, corrections and study population. Label preprints and distinguish association from experimental evidence.
-2. Add an entry to the issues array in `papers.js`. Preserve existing IDs to keep shared links working. Use reviewed, trusted editorial text only. The templates render HTML directly.
-3. Include a concrete example, a use case, an important limit and a source link for each paper. Clearly distinguish examples from measured results.
-4. Add an original cover in plate() and the corresponding model in initBench() in `app.js`. Check both slider endpoints, the default example and reset. Update the issue label and index when releasing another edition.
-5. Preview narrow and wide layouts, keyboard navigation and the shared story URLs. Publish reviewed changes to main.
+1. Run python3 scripts/check.py to check the collection and fixture tests.
+2. Run python3 scripts/daily.py to look for English research indexed in the previous 120 days. Europe PMC is queried first for open access papers. Crossref journal metadata is the fallback. Queries are in TOPICS. Filter by title and metadata, require a DOI and abstract, reject flagged records and suppress DOIs from the library and rolling archive. Metadata alone cannot guarantee review status or identify every later correction.
+3. Choose up to one fresh record per field. The lead field rotates. Match a teaching prompt to study wording and connect the lead paper with a guide. If available, a short verbatim excerpt supports a recall exercise. The daily selection is automated and has a distinct design from the editorial guides. Applications and questions are teaching material, separate from the authors’ conclusions.
+4. The bot commits only daily.json. It retains 60 editions, skips existing local dates and fails without replacing the archive if nothing qualifies. Check Actions logs for missing sources. Review anomalies directly against the primary paper. A fresh DOI for the same study may still appear.
+5. Pages serves main at the root. The client also reads the public daily.json file directly from the GitHub main branch so a bot push need not trigger a Pages rebuild. Browser and CDN caching can delay updates. If no feed is available, readers receive a rotating guide clearly marked as a library selection.
 
-The digest is manually curated. It has no feed, tracker or automated publishing job.
+## Local preview and editing
 
-## Type
+Run python3 -m http.server 8000 in the repository root, then open http://localhost:8000/. No build step. Edit catalog.json for the editorial library. Keep IDs stable, verify study details, source links and corrections, and update counts and checks before expanding beyond six guides per field. Never insert external records as HTML. Run node --check library.js and python3 scripts/check.py before publishing.
 
-DM Sans, DM Mono and Space Grotesk are distributed under the SIL Open Font License. Their license texts accompany the WOFF files in `fonts/`.
+DM Sans, DM Mono and Space Grotesk are distributed under the SIL Open Font License. License texts accompany the WOFF files in fonts/.

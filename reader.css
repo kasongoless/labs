@@ -1,0 +1,91 @@
+[hidden]{display:none!important}
+#digest .sectionhead p{max-width:390px}
+.toolbar,.search,#results,.book,.entry,.datebar,.daylinks,.ask form,.suggest{display:flex;align-items:center}
+.toolbar,#results,.datebar{justify-content:space-between}
+.toolbar{margin-top:36px;gap:16px}
+.today,.search{font-size:16px;min-height:50px;border:1px solid #444950;border-radius:5px;padding:0 16px}
+.today{background:var(--acid);display:grid;align-items:center;color:var(--ink);font-weight:bold;border-color:var(--acid)}
+.today:hover{color:var(--ink);background:#efff9d}
+.search{gap:12px;width:min(440px,52%)}
+.search span{font-size:28px;color:var(--acid)}
+.search input,.ask input{background:transparent;border:none;color:white;font:16px DM,sans-serif;padding:0;min-width:0}
+.search input::placeholder,.ask input::placeholder{color:#adb2bd}
+#shelves{display:grid;grid-template-columns:repeat(5,1fr) 104px;gap:12px;margin:25px 0 46px}
+#shelves button{text-align:left;font-weight:700;font-size:clamp(16px,1.6vw,25px);letter-spacing:-.04em;border-bottom:2px solid var(--rule);padding-bottom:10px;transition:border-color .2s,color .2s}
+#shelves button span{display:block;height:clamp(80px,8vw,140px);background:var(--accent);overflow:hidden;margin-bottom:12px;opacity:.68;transition:opacity .3s}
+#shelves button small{font:12px Mono;vertical-align:super;color:var(--accent)}
+#shelves button[aria-pressed=true],#shelves button:hover{border-color:var(--accent);color:var(--accent)}
+#shelves button:is([aria-pressed=true],:hover) span{opacity:1}
+#shelves button:hover svg{transform:scale(1.2) rotate(-8deg)}
+#shelves button:last-child{background:#14171b;text-align:center;padding:0}
+#results{color:var(--muted);font-size:13px;margin-bottom:14px}
+.entry{gap:25px;border-block-start:1px solid var(--rule);padding:24px 0}
+.book{flex:1;gap:4vw}
+.book h3{font-size:clamp(23px,2.2vw,35px);letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+.book p{font-size:15px;color:var(--muted);margin-top:8px}
+.volume{min-width:94px;color:var(--accent);font:700 32px/1.1 Space;letter-spacing:-.065em}
+.volume small{display:block;font:12px Mono;letter-spacing:.04em;margin-top:5px;text-transform:uppercase}
+.go{margin-left:auto;font-size:26px}
+.book:hover,.original:hover,.empty button,.full{color:var(--accent,var(--acid))}
+.original,.jump,.sourceLink,.empty button{text-decoration:underline;text-underline-offset:5px}
+.original{color:var(--muted);font-size:14px}
+.source{padding:28px 0 32px;border-top:1px solid var(--rule)}
+.source .micro,.reading .micro,.jump,.sourceLink,.hit a{color:var(--accent)}
+.source p,.ask>p,.hit p{color:var(--muted);font-size:17px;line-height:1.5}
+.citation{display:block;font:700 clamp(22px,2vw,33px)/1.22 DM;letter-spacing:-.035em;margin:14px 0}
+.sourceLink{display:inline-block;font-weight:bold;margin:20px 26px 0 0}
+.sourceLink:hover,.hit a:hover{color:white!important}
+.reading{overflow-wrap:anywhere}
+.reading .lead h1{margin-bottom:24px}
+.reading .lead .plate{animation:none;transform:rotate(var(--turn,0deg)) scale(1.32);transition:transform .8s}
+.reading .lead .print:hover .plate{transform:scale(1.52)}
+.reading aside strong{font-size:clamp(42px,5vw,72px);letter-spacing:-.07em;line-height:1.06;margin:24px 0 12px}
+.reading aside p{max-width:22em;font-size:17px}
+.jump{display:block;margin-top:20px;text-align:left}
+.bars{margin:36px 0;padding:26px;background:#11151a}
+.bars div{display:grid;grid-template-columns:25% 1fr 14%;align-items:center;gap:12px;margin:16px 0;font:14px Mono}
+.bars b{display:block;height:16px;background:var(--accent);transform-origin:left}
+.bars small{color:var(--muted)}
+.bars figcaption{font-size:19px;line-height:1.3;margin-bottom:20px}
+.challenge h3:first-child,.ask h3:first-child{margin-top:0;line-height:1.3}
+.challenge button{display:block;text-align:left;width:100%;padding:16px;border:1px solid #474d57;margin-top:12px;font-size:18px;border-radius:4px}
+.challenge button:hover,.challenge button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.challenge p:not(:empty){border-inline-start:3px solid var(--accent);padding:2px 16px;margin-top:22px}
+.ask{margin-top:58px;padding-top:35px;border-top:1px solid var(--rule)}
+.ask form{border:1px solid #5b6169;border-radius:4px;padding:6px 6px 6px 14px;margin-top:20px}
+.ask form button{background:var(--accent);padding:10px 14px;white-space:nowrap;font-weight:bold;color:var(--ink);border-radius:3px}
+.suggest,.daylinks{gap:12px;flex-wrap:wrap;margin-top:18px}
+.suggest button,.daylinks a,.datebar select{padding:10px 14px;border-radius:4px;font-size:14px;border:1px solid #404651;background:#12151a}
+.hit{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.hit a{display:inline-block;margin:8px 0}
+.hit p,.ask>p{font-size:17px}
+.daylinks a[aria-current=page]{background:var(--accent);color:var(--ink)!important}
+.datebar{margin:24px 0;gap:16px;flex-wrap:wrap}
+.datebar select{font:15px Mono}
+.datebar label{color:var(--muted)}
+.reading .daylinks+.lead{padding-top:18px}
+@media(max-width:1010px){.locality{display:none}nav{gap:22px}.bar{gap:18px}.bar .brand{font-size:18px}}
+@media(max-width:800px){
+ #digest .sectionhead p{max-width:none}
+ #shelves{grid-template-columns:repeat(3,1fr);margin:18px 0 32px;gap:12px}
+ #shelves button span{height:58px;margin-bottom:6px}
+ #shelves button small{font-size:10px}
+ .toolbar{flex-direction:column;align-items:stretch;gap:12px;margin-top:26px}.search{width:100%}.today{text-align:center}
+ .entry{flex-direction:column;align-items:stretch;gap:12px;padding:21px 0}
+ .volume{font-size:23px;min-width:64px}.volume small{font-size:10px}.book{gap:12px;align-items:flex-start}
+ .book h3{font-size:21px}.book p{font-size:14px}.go{font-size:18px}.original{margin-left:76px;align-self:start}
+ .reading aside strong{margin-top:12px}.reading aside p{max-width:none}
+ .jump{display:inline-block;margin:12px 20px 0 0}
+ .bars{padding:16px}.bars div{grid-template-columns:29% 1fr 14%;font-size:12px;gap:7px}
+ .ask form button{font-size:14px;padding-inline:10px}
+ #results{font-size:12px}.daylinks,.suggest{gap:6px}.suggest button,.daylinks a{padding:8px}
+ .reading .index{font-size:10px}
+}
+@media(max-width:425px){.bar{gap:8px}#shelves button{font-size:15px}#shelves small{display:none}.controls{gap:4px}.deck .micro{letter-spacing:0}}
+@media print{.toolbar,#shelves,.jump,.challenge button,.ask,.daylinks,.datebar,.subnav,.print,.end{display:none!important}.reading aside{position:static}.reading .study{break-before:auto}.citation:after{content:" (" attr(href) ")";font-size:10pt}.bars b{border:5px solid #555}}
+
+#recall{margin:0 0 40px;border-bottom:1px solid var(--rule);padding-bottom:30px}
+#recall blockquote{margin:22px 0;padding-left:18px;border-left:3px solid var(--accent);font-size:19px}
+#recall input{height:46px;margin:0 0 8px;border:1px solid #555b66;background:transparent;padding-inline:12px;font:16px DM;width:100%}
+#recall button{padding:10px 18px;background:var(--accent);color:var(--ink);font-weight:bold;margin:6px 0 16px}
+.reading .challenge{margin-top:16px}

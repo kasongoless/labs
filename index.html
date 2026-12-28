@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kasongoless Labs — Research &amp; Experiments</title>
 <meta name="theme-color" content="#07090c">
-<meta name="description" content="Rooney Otieno’s independent research studio in Kenya. Explore interactive experiments and plain-English guides to papers in AI, clinical care and quantitative finance.">
+<meta name="description" content="Rooney Otieno’s independent research studio in Kenya. Explore interactive experiments and plain-English guides to papers in AI, clinical care, markets, learning and climate.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="sculpture.js"></script>
 <script defer src="papers.js"></script>
+<link rel="stylesheet" href="reader.css">
+<script defer src="library.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header>
 <div class="bar wrap">
 <a class="brand" href="#home"><img src="mark.svg" width="39" height="32" alt="">Kasongoless Labs</a>
-<nav id="nav" aria-label="Main"><a href="#digest">Research Digest</a><a href="#experiments">Experiments</a><a href="#about">About</a></nav>
+<nav id="nav" aria-label="Main"><a href="#digest">Research Digest</a><a href="#daily">Daily lesson</a><a href="#experiments">Experiments</a><a href="#about">About</a></nav>
 <div class="tools"><span class="micro locality"><i></i>Nairobi <span id="clock"></span></span>
 <a href="https://github.com/kasongoless/labs" class="git" aria-label="GitHub repository"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M12 .6a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.32 3.2 1.19a11.2 11.2 0 0 1 5.79 0c2.21-1.51 3.18-1.19 3.18-1.19.65 1.59.25 2.77.13 3.07a4.5 4.5 0 0 1 1.19 3.12c0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.07.79 2.16v3.2c0 .32.21.67.8.56A11.6 11.6 0 0 0 12 .6Z"/></svg></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><b></b><b></b></button></div>
@@ -29,7 +31,7 @@
 <div class="intro">
 <div class="micro eyebrow"><span class="raster"></span> Independent research studio</div>
 <h1>Kasongoless<br>Labs<span class="period"></span></h1>
-<p>We turn research on AI, healthcare and markets into plain English and interactive experiments.</p>
+<p>We turn research on five fields into plain English and interactive experiments.</p>
 <div class="actions"><a class="cta" href="#digest">Read the Digest <span>↘</span></a><a href="#experiments" class="quiet">Experiments <span>↓</span></a></div>
 </div>
 <div class="scope">
@@ -40,8 +42,11 @@
 </div>
 </section>
 <section id="digest" class="wrap block">
-<div class="micro eyebrow"><span class="raster"></span>Issue 01 &nbsp; / &nbsp; December 2026</div>
-<div class="sectionhead"><h2>Research Digest</h2><p>Each story pairs a foundational paper with a frontier study. Read the idea, then test it yourself.</p></div>
+<div class="micro eyebrow"><span class="raster"></span>Research library &nbsp; / &nbsp; 05 fields</div>
+<div class="sectionhead"><h2>Research Digest</h2><p>Thirty papers, one question at a time. Start with the idea, check the evidence and try a case yourself.</p></div>
+<div class="toolbar"><a href="#daily" class="today" id="today">Daily lesson ↗</a><label class="search"> <span aria-hidden="true">⌕</span><input id="find" type="search" placeholder="Search topics, authors or findings" aria-label="Search research guides"></label></div>
+<div id="shelves" aria-label="Research domains"></div>
+<div id="results" aria-live="polite"></div>
 <div id="covers"></div>
 </section>
 <section id="experiments" class="wrap block">
