@@ -106,3 +106,13 @@
 
 .inside pre{font:clamp(16px,1.65vw,24px)/1.5 Mono,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent);padding:20px 0;margin:10px 0 18px;border-block:1px solid var(--rule)}
 .inside{min-width:0}
+.audio-bar{border-top:1px solid var(--rule);display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:13px;font-size:14px}
+.audio-bar button,.audio-bar select{min-height:39px;background:#101318;padding:7px 11px;border:1px solid #41484d;border-radius:5px;color:inherit;font:inherit}
+.audio-bar .listen{min-width:96px;color:var(--accent);font-weight:bold}
+.audio-bar .listen span{letter-spacing:-.18em;margin-right:7px}
+.speaking .listen{background:var(--accent);color:#090d12}
+.audio-bar select{max-width:194px;cursor:pointer}
+.sound-status{color:var(--muted);margin-left:5px}
+.lesson.expanded .audio-bar{display:none}
+@media(max-width:580px){.audio-bar{gap:6px;font-size:13px}.audio-bar .narrator{flex:1;min-width:85px}.audio-bar .listen{min-width:74px}.audio-bar select,.audio-bar button{padding:6px 5px}.sound-status:not(:empty){width:100%;margin:3px 0 12px}}
+@media print{.audio-bar{display:none}}

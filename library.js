@@ -169,7 +169,7 @@ function daily(date,domain){
  <p>Compare your answer with the example below. Which part of the reasoning carries over to today’s paper, and which depends on the setting?</p>
  <div class="example"><h3 class="micro">Practice case · ${partner.year}</h3><p>${partner.case}</p></div></div></div>`}
  <div class="study"><aside><span class="micro">03 / Query</span></aside><div class="copy">${evidenceQuiz(row)}${question(row.quiz)}${queryBox()}</div></div>`);
- $('#dates').onchange=e=>location.hash='daily/'+e.target.value;
+ $('#dates').onchange=e=>location.hash='daily/'+e.target.value+'/'+d;
  bindLesson();bindQuiz(row.quiz);bindQuery(story?row:partner);
  const form=document.getElementById('recall');
  if(form&&row.quote){
@@ -216,6 +216,11 @@ async function startLibrary(){
  }
  const update=arr=>{
   if(!valid(arr)||!arr.length||editions[0]?.date>arr[0].date||(editions[0]?.date===arr[0].date&&editions[0].papers.length>=arr[0].papers.length))return;
+  for(const issue of arr){
+   for(const paper of issue.papers){
+    if(!paper.story&&Object.hasOwn(launchStories,paper.doi))Object.assign(paper,launchStories[paper.doi])
+   }
+  }
   editions=arr;
   $('#today').textContent='Daily lesson · '+arr[0].date+' ↗';
   if(ready&&location.hash.startsWith('#daily'))route(true)

@@ -74,7 +74,7 @@ function teaching(p,isDaily=false){
  <div class="transport"><button class="play" aria-pressed="false">▶ Play</button><span class="swipe-note"><span>Swipe</span><span> or use ← →</span></span>
  <button class="previous" aria-label="Previous step">←</button>
  <button class="forward">Next →</button></div>
- </section>`
+ ${audioBar()}</section>`
 }
 let closeLesson=()=>{};
 function bindLesson(){
@@ -86,7 +86,9 @@ function bindLesson(){
  let i=0,timer=0,playing=false,expanded=false,origin=null;
  const reveal=pick('details');
  const moveTo=el=>el.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+ const voice=readerVoice(root,stop,()=>frames[i],()=>{if(i===6)return false;show(i+1);return true},()=>expanded);
  function stop(){
+  voice.stop();
   clearTimeout(timer);playing=false;play.textContent=play.disabled?'Try it first':i===6?'↻ Replay':'▶ Play';play.setAttribute('aria-pressed','false');
   tracks.forEach(b=>b.classList.remove('running'))
  }
@@ -118,7 +120,7 @@ function bindLesson(){
  }
  tracks.forEach((b,j)=>b.onclick=()=>select(j));
  prev.onclick=()=>select(i-1);forward.onclick=()=>select(i+1);
- play.onclick=()=>{if(playing){stop();return}if(i===6)show(0);if(root.getBoundingClientRect().bottom>innerHeight)moveTo(root);run()};
+ play.onclick=()=>{voice.stop();if(playing){stop();return}if(i===6)show(0);if(root.getBoundingClientRect().bottom>innerHeight)moveTo(root);run()};
  read.onclick=()=>{
   stop();expanded=!expanded;root.classList.toggle('expanded',expanded);
   read.textContent=expanded?'Step by step ↑':'Read all ↓';read.setAttribute('aria-pressed',String(expanded));
@@ -126,7 +128,7 @@ function bindLesson(){
  };
  reveal.ontoggle=()=>{if(i===4){stop();show(i)}};
  root.onkeydown=e=>{
-  if(expanded||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.target.tagName==="SELECT"||expanded||e.altKey||e.metaKey||e.ctrlKey)return;
   if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
    e.preventDefault();select(e.key==='Home'?0:e.key==='End'?6:i+(e.key==='ArrowRight'?1:-1));
    if(e.target.matches('[data-page]'))tracks[i].focus({preventScroll:true})
@@ -141,8 +143,8 @@ function bindLesson(){
   if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5)select(i+(dx<0?1:-1))
  };
  const pauseIfHidden=()=>{if(document.hidden)stop()};
- const watch=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&playing)stop()});
+ const watch=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&(playing||root.classList.contains('speaking')))stop()});
  watch.observe(root);document.addEventListener('visibilitychange',pauseIfHidden);
- closeLesson=()=>{stop();watch.disconnect();document.removeEventListener('visibilitychange',pauseIfHidden);closeLesson=()=>{}};
+ closeLesson=()=>{stop();voice.close();watch.disconnect();document.removeEventListener('visibilitychange',pauseIfHidden);closeLesson=()=>{}};
  show(0)
 }
