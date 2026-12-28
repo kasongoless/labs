@@ -16,11 +16,12 @@ with patch("story.urlopen",return_value=BytesIO(xml.replace("9999","1111").encod
 d=dict.fromkeys(FORMAT["required"],sample*2)
 d.update(analogy="A rehearsal",right="The second",wrong="The first",icon="chat",kind="Math",answer="Compare the schools")
 for k in STEPS: d[k]=dict(cue=k,title="Try it",body=sample*3)
+d["predict"]["body"]+=" Which one?"
 lesson=assemble(p,d,p["abstract"],"Abstract",[])
 assert "abstract" not in lesson
 new=merge([],day,[lesson])
 assert "learning" not in plan(new,day)
-for bad in [dict(result=sample*2+"98%"),dict(demo="<script>"),dict(wrong=d["right"]),dict(answer="")]:
+for bad in [dict(apply="He needs to stay cool, drink water, and avoid sun."),dict(result=sample*2+"98%"),dict(demo="<script>"),dict(wrong=d["right"]),dict(answer="")]:
     try: assemble(p,{**d,**bad},p["abstract"],"Abstract",[])
     except ValueError: continue
     raise AssertionError(bad.keys())
@@ -30,3 +31,6 @@ for items in [[],[lesson],[dict(lesson,doi="10.9999/new",domain="ai")]]:
     raise AssertionError("No repeated stories or DOIs")
 assert new[0]["papers"]==[lesson]
 print("Checked evidence scope, numbers, plain text, duplicate stories, archive and partial retries.")
+
+for item in json.loads((ROOT/"scripts/reviewed.json").read_text()).values():
+    verify(item,[])

@@ -1,5 +1,35 @@
 // Narration follows the visible story. No speech or model downloads until requested.
-let narratorModel, soundContext, voiceChoice='', speechRate=1;
+let narratorModel, soundContext, workerVoice, speechRequest=0;
+async function renderLine(line,voice,speed,ready){
+ if(window.Worker&&!narratorModel){
+  try{
+   workerVoice??=new Worker('speaker.js',{type:'module'});
+   return await new Promise((resolve,reject)=>{
+    const id=++speechRequest;
+    const cleanup=()=>{workerVoice?.removeEventListener('message',receive);workerVoice?.removeEventListener('error',problem)};
+    function problem(){cleanup();reject(new Error('Speech worker unavailable'))}
+    function receive({data}){
+     if(data.id!==id)return;
+     if(data.ready){ready();return}
+     cleanup();
+     if(data.error)reject(new Error('Voice unavailable'));
+     else resolve({audio:data.audio,sampling_rate:data.rate})
+    }
+    workerVoice.addEventListener('message',receive);
+    workerVoice.addEventListener('error',problem);
+    workerVoice.postMessage({id,line,voice,speed})
+   })
+  }catch{
+   workerVoice?.terminate();workerVoice=null;
+  }
+ }
+ narratorModel??=import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js')
+  .then(({KokoroTTS})=>KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'}))
+  .catch(e=>{narratorModel=null;throw e});
+ const engine=await narratorModel;ready();
+ return engine.generate(line,{voice,speed})
+}
+let voiceChoice='', speechRate=1;
 const audioBar=()=>`<div class="audio-bar">
  <button class="listen" aria-pressed="false"><span aria-hidden="true">▏▎▍</span> Listen</button>
  <select class="narrator" aria-label="Narration voice"></select>
@@ -50,25 +80,29 @@ function readerVoice(root,stopPlayer,current,advance,expanded){
    system.speak(speech)
   })
  }
- async function natural(line,id,voice){
+ async function natural(lines,id,voice){
   soundContext??=new AudioContext();
   await soundContext.resume();
   if(id!==number)return;
-  if(!narratorModel){
-   info.textContent='Loading the voice model…';
-   narratorModel=import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js')
-    .then(({KokoroTTS})=>KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'}))
-    .catch(e=>{narratorModel=null;throw e});
+  const render=line=>renderLine(line,voice,speechRate,()=>{
+   if(id===number&&!src)info.textContent='Preparing speech…'
+  }).catch(()=>null);
+  info.textContent='Loading AI voice…';
+  let queued=render(lines[0]);
+  for(let j=0;j<lines.length;j++){
+   const wave=await queued;
+   if(id!==number)return;
+   if(!wave)throw new Error('No speech');
+   if(j+1<lines.length)queued=render(lines[j+1]);
+   await playWave(wave,j,lines.length);
+   if(id!==number)return;
   }
-  const model=await narratorModel;
-  if(id!==number)return;
-  info.textContent='Preparing speech…';
-  const wave=await model.generate(line,{voice,speed:speechRate});
-  if(id!==number)return;
+ }
+ async function playWave(wave,j,len){
   const buffer=soundContext.createBuffer(1,wave.audio.length,wave.sampling_rate);
   buffer.copyToChannel(wave.audio,0);
   src=soundContext.createBufferSource();src.buffer=buffer;src.connect(soundContext.destination);
-  info.textContent='AI narration';
+  info.textContent='AI narration · '+(j+1)+' / '+len;
   await new Promise(resolve=>{src.onended=()=>{src=null;resolve()};src.start()})
  }
  async function narrate(){
@@ -82,10 +116,10 @@ function readerVoice(root,stopPlayer,current,advance,expanded){
     const panel=current();
     const parts=[...panel.querySelectorAll('h2,.narration>p,details[open] p')];
     const lines=parts.flatMap(el=>el.textContent.replaceAll('→',' then ').split(/(?<=[.!?])\s+(?=[A-Z“])/));
-    for(const sentence of lines){
+    if(mode.startsWith('neural:'))await natural(lines,id,mode.slice(7));
+    else for(const sentence of lines){
      if(id!==number)return;
-     if(mode.startsWith('neural:'))await natural(sentence,id,mode.slice(7));
-     else await device(sentence,id);
+     await device(sentence,id);
     }
     if(id!==number)return;
     if(expanded()||panel.querySelector('details:not([open])')||!advance()){

@@ -1,0 +1,68 @@
+{
+  "10.1177/22143602261512905": {
+    "domain": "climate",
+    "doi": "10.1177/22143602261512905",
+    "title": "Impact of climate change on neuromuscular diseases: A literature review.",
+    "date": "2026-12-18",
+    "authors": "David Y et al.",
+    "journal": "Journal of neuromuscular diseases",
+    "source": "Europe PMC",
+    "pmc": "PMC13885967",
+    "term": "Direct and indirect effects",
+    "teach": "David and colleagues reviewed how climate-related pressures reach people living with neuromuscular conditions. Heat can affect signalling and fatigue in some conditions. Air pollution, extreme weather and interruptions in care create other risks. The evidence varies across diseases and types of exposure.",
+    "apply": "Imagine a study records more missed appointments during heat waves. Compare days when transport ran normally with days when routes shut down. Ask about symptoms separately. A journey log could reveal a barrier to access, while a symptom diary would help examine a different pathway.",
+    "quiz": [
+      "A clinic reports more missed visits after storms. What would help explain the change?",
+      "Compare travel disruption and symptom reports alongside attendance.",
+      "Treat every missed visit as evidence of increased muscle weakness.",
+      "Attendance reflects both access and health. The appointment count alone cannot distinguish the two."
+    ],
+    "story": {
+      "editorial": true,
+      "basis": "Abstract + selected sections",
+      "icon": "bridge",
+      "headline": "How can a heat wave reach a muscle?",
+      "analogy": "Concert on a hot evening",
+      "why": "We often describe a heat wave with one number, the outside temperature. For someone living with a condition that affects movement or breathing, the same weather can change both how the body functions and how easy it is to reach support.",
+      "method": "The authors searched databases including PubMed, Scopus and Google Scholar through March 2026. They organised existing studies by disease and theme and considered climate projections. This was a narrative review, a way of putting findings from different sources into context. They did not enrol a new group of patients.",
+      "result": "The review describes how heat can alter the timing of electrical signals and make fatigue or weakness worse in some disorders. It also discusses respiratory stress from pollution, changing exposure to infections and loss of access to care during extreme weather. These pathways can overlap.",
+      "limit": "A mechanism observed in cells can help explain an observation in people. It cannot tell us how much an individual’s symptoms will change. Diseases differ, and the review provides no single estimate that applies to every person or every heat wave.",
+      "kind": "Biology",
+      "demo": "Nerve impulse → junction → muscle response",
+      "explain": "At the junction, a nerve releases a chemical messenger. The muscle responds through proteins that allow charged particles, called ions, to cross its membrane. Timing matters. Temperature can affect how quickly some of these channels change state. That is one possible contributor to weakness. Different disorders affect different parts of this chain.",
+      "slides": [
+        [
+          "Sound check",
+          "The stadium goes quiet.",
+          "Imagine a concert on a hot evening. You are standing at the back. The singer steps up to the microphone and you barely hear a sound. Has the heat affected the equipment? Or did a flooded road keep the sound crew from reaching the stadium?"
+        ],
+        [
+          "One outcome",
+          "Start by tracing the route.",
+          "Two different problems can leave the audience hearing very little. One acts directly on equipment that carries the signal. The other affects access to the people who keep the concert running. To tell the stories apart, we need to see what happened along each route."
+        ],
+        [
+          "Nerve > Junction > Muscle",
+          "Where does the message travel?",
+          "Your nerves carry signals that help muscles move. A neuromuscular junction is where a nerve passes a message to a muscle. Like the link between a microphone and a speaker, the handoff matters. In some conditions, temperature changes can affect how reliably this system works."
+        ],
+        [
+          "Road closed",
+          "Now follow the other route.",
+          "Imagine every cable and speaker passes its test. A storm still washes out the road. In health care, people might lose transport to a clinic or have a regular service disrupted. The weather can affect someone’s wellbeing without acting directly on the muscle at all."
+        ],
+        [
+          "Your turn",
+          "What would you check first?",
+          "Two concerts were quieter than planned. You have a sound recording and a log showing which roads closed. Which record would tell you whether the crew could travel? Could it also tell you whether the microphone worked?~The road log helps investigate access. A recording tells you what reached the audience. Checking the equipment separately would help you distinguish the explanations. Both could be true."
+        ],
+        [
+          "Two paths",
+          "Where the concert analogy ends.",
+          "A muscle is living tissue. Different diseases affect different links in the chain, and people can be exposed to several pressures at once. The useful part of the comparison is the question it leaves us with. Which pathway did a particular study actually measure?"
+        ]
+      ]
+    },
+    "quote": ""
+  }
+}

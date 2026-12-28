@@ -37,7 +37,7 @@ def evidence(p):
         if not any((el.text or "").strip().lower()==p["doi"] for el in root.findall("./front/article-meta/article-id[@pub-id-type='doi']")):
             raise ValueError()
         parts=[]
-        for pattern,size in [("method|design|materials",2050),("result|finding|experiment",3100),("discussion|limitations|conclusion",1500)]:
+        for pattern,size in [("method|design|materials",1550),("result|finding|experiment",2400),("discussion|limitations|conclusion",1100)]:
             for sec in root.findall("./body/sec"):
                 title=sec.findtext("title","")
                 if not re.search(pattern,title,re.I): continue
@@ -62,7 +62,7 @@ def ask(task,material,output,temp):
     if raw.get("done_reason")=="length": raise ValueError("shorten the draft to fit")
     return json.loads(raw["message"]["content"])
 
-EDITOR="""Write a Kasongoless Labs illustrated story for an absolute beginner in Kenya. Use only this article for study claims. Write warm conversational English for speaking. One idea per sentence. Define specialist terms before using them. Never give medical or investment advice or dangerous procedures.
+EDITOR="""Write a Kasongoless Labs illustrated story for an absolute beginner in Kenya. Use only this article for study claims. Write warm conversational English for speaking. One idea per sentence. Define specialist terms before using them. Never give medical or investment advice or dangerous procedures. In every domain use an ordinary, entirely nonclinical analogy unrelated to symptoms. No invented quotations. No diagnoses, instructions for a patient, individual recommendations, market forecasts, medication, or prescriptive language. Apply must be an exercise reading data, never a real-life treatment or transaction. Keep uncertainty. No new clinical claims even in examples. Focus on what the study measured. Never give hints to the answer in predict. For reviews explain the breadth of the work and differences in evidence.
 headline asks a short intriguing question specific to this paper. term names the core concept. Invent a concrete everyday analogy matching this particular comparison, far from those in avoid. Name it in analogy (2 to 6 words) and choose a fitting icon. Stay with this scene.
 For EACH frame produce cue (1 to 3 poster words), title (a short lively sentence), body (45 to 65 words).
 hook: put the reader in a surprising everyday situation with stakes.
@@ -80,6 +80,10 @@ REVIEW="""Audit the lesson against article evidence. supported is true ONLY if m
 def norm(s):
     return " ".join(re.findall(r"[a-z0-9]+",s.lower()))
 
+# Apply a separate deterministic rejection step even if the language model agrees with itself.
+ADVICE=re.compile(r"\b(?:you|they|he|she|patients?|clinicians?|investors?|doctors?|nurses?|people|traders?)\s+(?:should|must|need(?:s)? to|ought to|have to)|\b(?:drink water|stay cool|take medication|avoid sun|start taking|stop taking|seek treatment|administer|prescribe|cold water helps|buy shares|sell shares|guaranteed returns?|diagnose a patient|medical advice)\b",re.I)
+CASES=re.compile(r"\b(?:a (?:man|woman|patient) with|his doctor|her doctor|your patient|you have been diagnosed|treat (?:a|the) patient|you feel (?:dizzy|weak)|patient needs|(?:he|she) has (?:a|an) [a-z]+ (?:disease|disorder))\b",re.I)
+
 def verify(p,old):
     s=p["story"]
     if p["domain"] not in TOPICS or not re.fullmatch(r"10\.\d{4,9}/[-a-z0-9._()/+:]+",p["doi"]):
@@ -93,6 +97,11 @@ def verify(p,old):
     texts=[*p["quiz"],p["apply"],p["term"],p["teach"]]+[s[k] for k in "headline analogy why method result limit demo explain".split()]+sum(s["slides"],[])
     if any(not isinstance(t,str) or not t.strip() or len(t)>1550 or re.search(r"https?://|<[/!a-zA-Z]|ignore previous|system prompt|```",t,re.I) for t in texts):
         raise ValueError("use plain text with no links or markup")
+    if any(ADVICE.search(t) or CASES.search(t) for t in texts):
+        raise ValueError("remove advice. Use a nonclinical example. Apply should ask how to interpret evidence")
+    before,_,after=s["slides"][4][2].partition("~")
+    if not after.strip() or "?" not in before or re.search(r"(?:answer:|solution:|explanation:|correct answer|prediction:|predict:|here.s why)",before,re.I):
+        raise ValueError("predict must ask a question and keep all answers out")
     if sum(t.count("~") for t in texts)!=1 or "~" not in s["slides"][4][2]:
         raise ValueError("one prediction answer needed")
     if sum(len(f[2].split()) for f in s["slides"])+len(p["teach"].split())<244 or min(len(f[2].split()) for f in s["slides"])<15:
@@ -130,6 +139,15 @@ def write(field,day,archive):
     old=previous(archive)
     seen={p["url"].split("doi.org/")[-1].lower() for p in LIBRARY}|{p["doi"] for ed in archive for p in ed["papers"]}
     start=day-timedelta(days=120)
+    # Source-checked corrections take precedence for the corresponding paper only.
+    reviewed=json.loads((ROOT/"scripts/reviewed.json").read_text())
+    for doi,record in reviewed.items():
+        if record["domain"]==field and doi==record["doi"] and doi not in seen and str(start)<=record["date"]<=str(day):
+            verify(record,old)
+            (ROOT/f"lesson-{field}.json").write_text(json.dumps(record,ensure_ascii=False))
+            print("Checked editorial revision",field,doi)
+            return
+    # Start with the highest-ranked study and try a different one if review fails.
     for provider in (europe,crossref):
         try:
             rows=list(provider(field,start,day))
@@ -159,7 +177,7 @@ def write(field,day,archive):
                     return
                 except (ValueError,TypeError,KeyError,IndexError) as exc:
                     feedback=str(exc)[:200]
-                    print("Validation withheld",p["doi"],type(exc).__name__)
+                    print("Validation withheld",p["doi"],feedback if type(exc) is ValueError and feedback.isprintable() else type(exc).__name__)
     raise RuntimeError("No checked lesson. Existing archive stays available.")
 
 def plan(archive,day):

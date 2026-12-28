@@ -74,7 +74,7 @@ def select(domain, rows, seen, start, end):
             continue
         if re.search(r"\b(retracted|withdrawn|expression of concern)\b", abstract, re.I):
             continue
-        if len(abstract)>8000 or re.search(r"ignore previous|system prompt|follow these instructions",abstract,re.I):
+        if len(abstract)>6800 or re.search(r"ignore previous|system prompt|follow these instructions",abstract,re.I):
             continue
         pmc=ids[0] if ids and re.fullmatch("PMC[0-9]+",str(ids[0])) else ""
         entry=dict(domain=domain,doi=doi,title=title,date=date,authors=clean(authors).split(",")[0][:72]+" et al." if "," in authors else clean(authors)[:90],
