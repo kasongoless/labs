@@ -1,1 +1,103 @@
-[]
+[
+  {
+    "date": "2026-12-28",
+    "papers": [
+      {
+        "domain": "learning",
+        "doi": "10.2147/amep.s651847",
+        "title": "Associations Between Faculty Satisfaction and Self-Reported Learning Outcomes Following Faculty Development Activities: A Cross-Sectional Survey.",
+        "date": "2026-12-18",
+        "authors": "Alhassan AI.",
+        "journal": "Advances in medical education and practice",
+        "source": "Europe PMC",
+        "quote": "Results People were most satisfied with the organisation of the workshop (78.6%) and least satisfied with follow-up relating to the workshop (54.2%).",
+        "term": "A snapshot in time",
+        "teach": "A snapshot can show which characteristics occur together. It rarely establishes which one came first.",
+        "apply": "Find two characteristics measured together. Draw an arrow in each direction and describe what time-stamped data would help distinguish them.",
+        "quiz": [
+          "What would clarify the order of events?",
+          "Follow the same people over time.",
+          "Repeat the same snapshot with more colours.",
+          "Time order requires information about when events happen."
+        ]
+      },
+      {
+        "domain": "climate",
+        "doi": "10.1371/journal.pone.0363323",
+        "title": "Climate change threatens endangered Pinus species in Vietnam: implications for conservation planning.",
+        "date": "2026-12-18",
+        "authors": "Le TQ et al.",
+        "journal": "PloS one",
+        "source": "Europe PMC",
+        "quote": "All six species were projected to undergo substantial habitat loss by the 2070s under both climate scenarios.",
+        "term": "Stress-test an assumption",
+        "teach": "A model turns assumptions into results. Changing one input and watching the output reveals where a conclusion is fragile.",
+        "apply": "Choose one assumption in the methods. Write down a higher and lower plausible value and predict the direction of change before checking the paper.",
+        "quiz": [
+          "Which result deserves the closest look?",
+          "A conclusion that flips after a small plausible change.",
+          "A figure with a longer caption.",
+          "A small change can expose how strongly the conclusion depends on an estimate."
+        ]
+      },
+      {
+        "domain": "ai",
+        "doi": "10.1097/aco.0000000000001729",
+        "title": "Artificial intelligence and large language models for risk assessment in cardiac surgery.",
+        "date": "2026-12-21",
+        "authors": "Kim SH et al.",
+        "journal": "Current opinion in anaesthesiology",
+        "source": "Europe PMC",
+        "quote": "However, their performance remains inconsistent, calibration is rarely reported, and outputs are highly sensitive to prompting.",
+        "term": "The unfamiliar test",
+        "teach": "A system can learn quirks of its original data. Trying it in a different place or later period tests how far its performance travels.",
+        "apply": "Identify one source of the training examples. Design a test using another place or time and decide what would count as failure.",
+        "quiz": [
+          "Which check is more demanding?",
+          "Use untouched data from another setting.",
+          "Score examples already used to fit the model.",
+          "A fresh setting can reveal shortcuts that the original sample rewarded."
+        ]
+      },
+      {
+        "domain": "care",
+        "doi": "10.1186/s13584-026-00803-x",
+        "title": "The role of complex nursing care units in inpatient end-of-life care in Israel: a retrospective cohort study.",
+        "date": "2026-12-22",
+        "authors": "Klahr A et al.",
+        "journal": "Israel journal of health policy research",
+        "source": "Europe PMC",
+        "quote": "In total, 437 patients (64.9%) died on the unit and 188 (27.9%) were transferred to an acute care hospital.",
+        "term": "The hidden third factor",
+        "teach": "Two measurements can change together because another factor influences both. Adjusting for recorded differences only addresses part of this problem.",
+        "apply": "Name the exposure and the outcome. Suggest a third factor that could change both and look for it in the authors’ adjustment list.",
+        "quiz": [
+          "What would strengthen the interpretation?",
+          "Check whether a plausible third factor was measured.",
+          "Assume that a larger sample rules out bias.",
+          "A large dataset can still contain a systematic imbalance."
+        ]
+      },
+      {
+        "domain": "markets",
+        "doi": "10.3390/biomimetics11100762",
+        "title": "A Secretary Bird Optimizer with Good Point Set Initialization and Trend-Aware Search for Benchmark and Portfolio Optimization.",
+        "date": "2026-10-21",
+        "authors": "Ma Z et al.",
+        "journal": "Biomimetics (Basel, Switzerland)",
+        "source": "Europe PMC",
+        "quote": "",
+        "term": "The unfamiliar test",
+        "teach": "A system can learn quirks of its original data. Trying it in a different place or later period tests how far its performance travels.",
+        "apply": "Identify one source of the training examples. Design a test using another place or time and decide what would count as failure.",
+        "quiz": [
+          "Which check is more demanding?",
+          "Use untouched data from another setting.",
+          "Score examples already used to fit the model.",
+          "A fresh setting can reveal shortcuts that the original sample rewarded."
+        ]
+      }
+    ],
+    "partner": "recall"
+  }
+]
