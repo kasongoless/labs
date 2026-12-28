@@ -14,7 +14,15 @@ Each of five domains has six original plain-English guides, from foundational id
 - [Learning science](https://kasongoless.github.io/labs/#paper/recall) covers retrieval, spacing, classrooms and AI tutors.
 - [Climate science](https://kasongoless.github.io/labs/#paper/warming) covers attribution, heat, rainfall and carbon accounting.
 
-The teaching sequence moves from evidence to a case and a retrieval question. Query ranks matching passages locally and links back to the paper. It does not generate answers. The earlier three paired stories and interactive calculators remain available by their original URLs.
+## Teach
+
+Each paper opens with a seven-part story. Start with an everyday puzzle, learn the vocabulary, see how it works, follow a worked example, make a prediction, check the takeaway and return to the research. Swipe, use the arrow keys, select a progress segment or choose **Read all**. Play waits for the reader at the prediction. Open the answer and press Play again to continue. Motion respects the device’s reduced-motion preference.
+
+The 30 guides have individual lessons. Daily records reuse one of eight research-method lessons selected by the daily script. For the launch edition, the last step includes a handwritten connection to each paper. Future editions use the selected reading prompt. Check the original paper for its actual findings.
+
+Edit the six opening frames in `lessons.js` by guide ID or daily method name. Each frame has a visual cue, a heading and text. Separate the prediction and explanation in frame five with a tilde. The seventh frame comes from the guide or daily record. `teach.js` handles illustrations, playback and navigation. `teach.css` holds layouts and motion.
+
+Study notes lead to a case and a retrieval question. Query ranks matching passages locally and links back to the paper. It does not generate answers. The earlier three paired stories and interactive calculators remain available by their original URLs.
 
 ## Daily publishing
 

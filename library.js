@@ -22,7 +22,7 @@ function shelves(){
  '<button data-shelf="all" style="--accent:var(--acid)" aria-pressed="'+(shelf==='all')+'">All 30</button>';
 }
 function showList(){
- const find=words($('#find').value),list=guides.filter(p=>(shelf==='all'||shelf===p.domain)&&find.every(w=>Object.values(p).join(' ').toLowerCase().includes(w)));
+ const find=words($('#find').value),list=guides.filter(p=>(shelf==='all'||shelf===p.domain)&&find.every(w=>[...Object.values(p),...lessons[p.id].slides.flat()].join(' ').toLowerCase().includes(w))).sort((a,b)=>a.year-b.year);
  all('[data-shelf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shelf===shelf));
  $('#results').innerHTML=`<span class="micro">${shelf==='all'?'All fields':fields[shelf][1]} &nbsp; / &nbsp; ${list.length} ${list.length===1?'guide':'guides'}</span><span>Oldest first &nbsp; ↓</span>`;
  $('#covers').hidden=true;
@@ -74,10 +74,12 @@ function bindQuery(p){
   guides.forEach(g=>{
    const match=t=>keys.filter(k=>words(t).some(w=>w===k||(k.length>4&&w.startsWith(k.slice(0,-1))))).length;
    const meta=match([g.title,g.term,g.headline,g.by,g.year,fields[g.domain][1]].join(' '));
-   const parts=['brief','result','method','why','limit','case'].map(field=>{
-    let score=match(g[field])*3+meta*2;
+   const sections={brief:g.brief,result:g.result,method:g.method,why:g.why,limit:g.limit,case:g.case};
+   lessons[g.id].slides.forEach(([,heading,copy],i)=>sections['Teach '+(i+1)]=heading+' '+copy.replace('~',' '));
+   const parts=Object.keys(sections).map(field=>{
+    let score=match(sections[field])*3+meta*2;
     if(!keys.length&&intent&&p===g)score=1;
-    return {score:score?score+(intent===field?4:0)+(p===g?1:0):0,text:g[field],field}
+    return {score:score?score+(intent===field?4:0)+(p===g?1:0):0,text:sections[field],field}
    }).sort((a,b)=>b.score-a.score);
    if(parts[0].score)hits.push({...parts[0],title:g.headline,href:'#paper/'+g.id,url:g.url})
   });
@@ -99,18 +101,18 @@ function shell(name,color,html,back='#digest'){
 function article(p){
  const [,name,color,paired]=fields[p.domain],group=guides.filter(g=>g.domain===p.domain),i=group.indexOf(p),next=group[(i+1)%group.length];
  const lab=issues.find(d=>d.id===paired);
- shell(p.headline,color,`<div class="lead"><div>${tag(name+' / '+num(i)+' of 06')}<h1>${p.headline}</h1><p>${p.brief}</p></div>
- <div class="print broad" style="--turn:${i*11}deg">${art(p.domain)}<span class="index micro">${p.year} / ${p.term}</span></div></div>
+ shell(p.headline,color,`<div class="story-title">${tag(name+' / '+num(i)+' of 06')}<h1>${p.headline}</h1></div>
+ ${teaching(p)}
  ${cite(p)}
- <div class="study"><aside><span class="micro">01 / Teach</span><strong>${p.number}</strong><p>${p.caption}</p>
+ <div class="study"><aside><span class="micro">Study notes</span><strong>${p.number}</strong><p>${p.caption}</p>
  <button class="jump" data-jump=".practice">Jump to the case ↓</button><button class="jump" data-jump=".ask">Ask a question ↓</button></aside>
- <div class="copy"><h2>${p.term}</h2><p>${p.why}</p><h3>How they did it</h3><p>${p.method}</p><h3>What they found</h3><p>${p.result}</p>
+ <div class="copy"><h2>${p.term}</h2><p>${p.brief}</p><p>${p.why}</p><h3>How they did it</h3><p>${p.method}</p><h3>What they found</h3><p>${p.result}</p>
  ${chart(p)}<h3>Where the evidence stops</h3><p>${p.limit}</p></div></div>
  <div class="study practice"><aside><span class="micro">02 / Apply</span><p>Illustrative exercise</p></aside><div class="copy"><h2>Try the idea.</h2><p>${p.case}</p>
  ${lab?`<a href="#experiments/${lab.id}" class="sourceLink">Related experiment · ${lab.lab} ↗</a>`:''}</div></div>
  <div class="study"><aside><span class="micro">03 / Query</span><p>Check your reasoning</p></aside><div class="copy">${question(p.quiz)}${queryBox()}</div></div>
  <div class="end"><a href="#digest">All papers ↗</a><a href="#paper/${next.id}">Next in ${name} →<br><b>${next.headline}</b></a></div>`);
- bindQuiz(p.quiz);bindQuery(p);
+ bindLesson();bindQuiz(p.quiz);bindQuery(p);
  all('[data-jump]').forEach(b=>b.onclick=()=>$(b.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))
 }
 function evidenceQuiz(row){
@@ -134,11 +136,12 @@ function daily(date,domain){
  const topic=escapeText(row.title);
  shell('Daily lesson',fields[d][2],`<div class="datebar">${tag('Daily lesson / '+fields[d][1])}<label>Edition <select id="dates">${editions.map(entry=>`<option ${ed.date===entry.date?'selected':''}>${entry.date}</option>`).join('')}</select></label></div>
  <div class="daylinks">${ed.papers.map(item=>`<a href="#daily/${ed.date}/${item.domain}" aria-current="${item===row?'page':'false'}">${fields[item.domain][0]}</a>`).join('')}</div>
- <div class="lead"><div><h1>${escapeText(row.term)}</h1><p>${escapeText(row.teach)}</p></div><div class="print">${art(d)}</div></div>
+ <div class="story-title"><h1>${escapeText(row.term)}</h1></div>
+ ${teaching(row,true)}
  <div class="source"><div class="micro">New discovery · ${escapeText(row.source)} · ${row.date}</div>
  <a class="citation" href="https://doi.org/${escapeText(row.doi)}" target="_blank" rel="noopener">${topic} ↗</a><p>${escapeText(row.authors)} · ${escapeText(row.journal)}</p></div>
- <div class="study"><aside><span class="micro">01 / Teach</span><p>Automatic reading prompt based on the title and abstract. Check the original for context.</p></aside>
- <div class="copy"><h2>Read the claim.</h2>
+ <div class="study"><aside><span class="micro">Study notes</span><p>Automatic reading prompt based on the title and abstract. Check the original for context.</p></aside>
+ <div class="copy"><h2>Read the claim.</h2><p>${escapeText(row.teach)}</p>
  ${row.quote?`<div class="example"><h3 class="micro">From the abstract</h3><p>“${escapeText(row.quote)}”</p></div>`:'<p>Open the original paper and select one sentence from its results.</p>'}
  <p>Look for the measurement behind the authors’ claim. Who or what was included, and what was left out?</p>
  <h3>Connect it to ${partner.term.toLowerCase()}</h3><p>${partner.brief}</p><a class="sourceLink" href="#paper/${partner.id}">Explore the guide ↗</a></div></div>
@@ -147,7 +150,7 @@ function daily(date,domain){
  <div class="example"><h3 class="micro">Practice case · ${partner.year}</h3><p>${partner.case}</p></div></div></div>
  <div class="study"><aside><span class="micro">03 / Query</span></aside><div class="copy">${evidenceQuiz(row)}${question(row.quiz)}${queryBox()}</div></div>`);
  $('#dates').onchange=e=>location.hash='daily/'+e.target.value;
- bindQuiz(row.quiz);bindQuery(partner);
+ bindLesson();bindQuiz(row.quiz);bindQuery(partner);
  const form=document.getElementById('recall');
  if(form&&row.quote){
   form.onsubmit=event=>{
@@ -162,6 +165,7 @@ function daily(date,domain){
 }
 function route(initial=false){
  if(!ready)return;
+ closeLesson();
  if(!guides.length){classic(initial);return}
  const [area,key,domain]=location.hash.slice(1).split('/');
  if(area==='daily')return daily(key,domain);
