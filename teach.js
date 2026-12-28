@@ -42,7 +42,7 @@ const bridges={
 function poster(icon,i,cue,domain){
  const stripes=series(22,j=>`<ellipse cx="260" cy="195" rx="${141+j*7}" ry="${105+j*6}" transform="rotate(${j*4-46} 260 195)"/>`);
  const paths=series(19,j=>`<path d="M-20 ${18*j-15} Q130 ${18*j+175} 250 ${18*j-15} T550 ${18*j-15}"/>`);
- const symbol=`<svg class="lesson-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="${pictograms[icon]}" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+ const symbol=`<svg class="lesson-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="${Object.hasOwn(pictograms,icon)?pictograms[icon]:pictograms.book}" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
  const chips=cue.split(' > ');
  const badge=i===2?chips.map((t,j)=>(j?'<i>↓</i>':'')+'<span>'+escapeText(t)+'</span>').join(''):escapeText(cue);
  return `<div class="poster frame-${i}" aria-hidden="true">
@@ -53,8 +53,8 @@ function poster(icon,i,cue,domain){
 }
 const chapters=['The hook','First principles','How it works','Worked example','Make a guess','The takeaway','Back to the paper'];
 function teaching(p,isDaily=false){
- const {slides,icon}=lessons[isDaily?p.term:p.id]||lessons['Following a claim back to evidence'];
- const last=isDaily?[fields[p.domain][0],p.term,bridges[p.doi]||p.apply]:[String(p.year),p.term,p.brief];
+ const {slides,icon}=p.story||lessons[isDaily?p.term:p.id]||lessons['Following a claim back to evidence'];
+ const last=isDaily?[fields[p.domain][0],p.term,p.story?p.teach:bridges[p.doi]||p.apply]:[String(p.year),p.term,p.brief];
  const frames=[...slides,last];
  const source=isDaily?'https://doi.org/'+p.doi:p.url;
  return `<section class="lesson" aria-label="Teach" aria-roledescription="carousel" tabindex="0">

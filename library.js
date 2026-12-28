@@ -84,8 +84,15 @@ function bindQuery(p){
    if(parts[0].score)hits.push({...parts[0],title:g.headline,href:'#paper/'+g.id,url:g.url})
   });
   editions.forEach(ed=>ed.papers.forEach(row=>{
-   const score=keys.filter(k=>(row.title+' '+row.quote+' '+row.term).toLowerCase().includes(k)).length*3;
-   if(score)hits.push({score,title:row.title,text:row.quote?'Abstract excerpt · “'+row.quote+'”':row.teach,field:'daily',href:'#daily/'+ed.date+'/'+row.domain,url:'https://doi.org/'+row.doi})
+   const story=row.story;
+   const sections=story?{brief:row.teach,method:story.method,result:story.result,limit:story.limit,case:row.apply,technical:story.explain,lesson:story.slides.map(v=>v[2].replace('~',' ')).join(' ')}:{daily:row.quote||row.teach};
+   const meta=keys.filter(k=>(row.title+' '+row.term).toLowerCase().includes(k)).length;
+   const best=Object.entries(sections).map(([field,t])=>{
+    const matches=keys.filter(k=>t.toLowerCase().includes(k)).length;
+    const score=matches*3+meta*2+((matches||meta||(!keys.length&&p===row))&&field===intent?5:0);
+    return {field,score:score+(score&&p===row?2:0),text:t}
+   }).sort((a,b)=>b.score-a.score)[0];
+   if(best.score)hits.push({...best,title:row.title,href:'#daily/'+ed.date+'/'+row.domain,url:'https://doi.org/'+row.doi})
   }));
   out.innerHTML=hits.sort((a,b)=>b.score-a.score).slice(0,3).map(h=>`<div class="hit"><div class="micro">${h.field}</div><a href="${h.href}">${escapeText(h.title)}</a><p>${escapeText(h.text)}</p><a href="${escapeText(h.url)}" target="_blank" rel="noopener">Source ↗</a></div>`).join('')||'<p>No matching passage. Try one specific term such as “retrieval” or “heatwave”.</p>'
  }
@@ -133,24 +140,37 @@ function daily(date,domain){
  }
  const row=ed.papers.find(r=>r.domain===domain)||ed.papers[0],d=row.domain;
  const partner=guides.find(g=>g.id===ed.partner&&g.domain===d)||guides.filter(g=>g.domain===d)[Number(ed.date.slice(-2))%6];
- const topic=escapeText(row.title);
- shell('Daily lesson',fields[d][2],`<div class="datebar">${tag('Daily lesson / '+fields[d][1])}<label>Edition <select id="dates">${editions.map(entry=>`<option ${ed.date===entry.date?'selected':''}>${entry.date}</option>`).join('')}</select></label></div>
+ const topic=escapeText(row.title),story=row.story;
+ const version=story?`<div class="study"><aside><span class="micro">Study notes</span>
+ <p>${escapeText(story.basis)} · ${story.editorial?'Editorial lesson':'AI-written · automated checks'}</p>
+ <p>Check the source for details and qualifications.</p>
+ ${/^PMC\d+$/.test(row.pmc)?`<a class="sourceLink" target="_blank" rel="noopener" href="https://europepmc.org/articles/${row.pmc}">Full article ↗</a>`:''}</aside>
+ <div class="copy"><h2>${escapeText(row.term)}</h2><p>${escapeText(story.why)}</p>
+ <h3>How they did it</h3><p>${escapeText(story.method)}</p>
+ <h3>What they found</h3><p>${escapeText(story.result)}</p>
+ <h3>Where the evidence stops</h3><p>${escapeText(story.limit)}</p>
+ <div class="example inside"><div class="micro">Under the hood · ${escapeText(story.kind)}</div>
+ <pre>${escapeText(story.demo)}</pre><p>${escapeText(story.explain)}</p></div>
+ </div></div><div class="study practice"><aside><span class="micro">02 / Apply</span><p>Practice scenario</p></aside>
+ <div class="copy"><h2>Try the idea.</h2><p>${escapeText(row.apply)}</p></div></div>`:'';
+
+ shell(story?.headline||'Daily lesson',fields[d][2],`<div class="datebar">${tag('Daily lesson / '+fields[d][1])}<label>Edition <select id="dates">${editions.map(entry=>`<option ${ed.date===entry.date?'selected':''}>${entry.date}</option>`).join('')}</select></label></div>
  <div class="daylinks">${ed.papers.map(item=>`<a href="#daily/${ed.date}/${item.domain}" aria-current="${item===row?'page':'false'}">${fields[item.domain][0]}</a>`).join('')}</div>
- <div class="story-title"><h1>${escapeText(row.term)}</h1></div>
+ <div class="story-title"><h1>${escapeText(story?.headline||row.term)}</h1></div>
  ${teaching(row,true)}
  <div class="source"><div class="micro">New discovery · ${escapeText(row.source)} · ${row.date}</div>
  <a class="citation" href="https://doi.org/${escapeText(row.doi)}" target="_blank" rel="noopener">${topic} ↗</a><p>${escapeText(row.authors)} · ${escapeText(row.journal)}</p></div>
- <div class="study"><aside><span class="micro">Study notes</span><p>Automatic reading prompt based on the title and abstract. Check the original for context.</p></aside>
+ ${version||`<div class="study"><aside><span class="micro">Study notes</span><p>Automatic reading prompt based on the title and abstract. Check the original for context.</p></aside>
  <div class="copy"><h2>Read the claim.</h2><p>${escapeText(row.teach)}</p>
  ${row.quote?`<div class="example"><h3 class="micro">From the abstract</h3><p>“${escapeText(row.quote)}”</p></div>`:'<p>Open the original paper and select one sentence from its results.</p>'}
  <p>Look for the measurement behind the authors’ claim. Who or what was included, and what was left out?</p>
  <h3>Connect it to ${partner.term.toLowerCase()}</h3><p>${partner.brief}</p><a class="sourceLink" href="#paper/${partner.id}">Explore the guide ↗</a></div></div>
  <div class="study practice"><aside><span class="micro">02 / Apply</span></aside><div class="copy"><h2>Make the connection.</h2><p>${escapeText(row.apply)}</p>
  <p>Compare your answer with the example below. Which part of the reasoning carries over to today’s paper, and which depends on the setting?</p>
- <div class="example"><h3 class="micro">Practice case · ${partner.year}</h3><p>${partner.case}</p></div></div></div>
+ <div class="example"><h3 class="micro">Practice case · ${partner.year}</h3><p>${partner.case}</p></div></div></div>`}
  <div class="study"><aside><span class="micro">03 / Query</span></aside><div class="copy">${evidenceQuiz(row)}${question(row.quiz)}${queryBox()}</div></div>`);
  $('#dates').onchange=e=>location.hash='daily/'+e.target.value;
- bindLesson();bindQuiz(row.quiz);bindQuery(partner);
+ bindLesson();bindQuiz(row.quiz);bindQuery(story?row:partner);
  const form=document.getElementById('recall');
  if(form&&row.quote){
   form.onsubmit=event=>{
@@ -161,7 +181,7 @@ function daily(date,domain){
    form.querySelector('[role=status]').textContent=(tidy(form.querySelector('input').value)===tidy(answer)?'Correct. ':'The missing detail is “'+answer+'”. ')+row.quote;
   }
  }
- all('.suggest button').forEach((b,i)=>b.textContent=[row.term,partner.term,fields[d][1]][i])
+ if(!story)all('.suggest button').forEach((b,i)=>b.textContent=[row.term,partner.term,fields[d][1]][i])
 }
 function route(initial=false){
  if(!ready)return;
@@ -175,8 +195,12 @@ function route(initial=false){
  }
  classic(initial)
 }
+function readable(s){
+ return !s||(Array.isArray(s.slides)&&s.slides.length===6&&s.slides.every(v=>Array.isArray(v)&&v.length===3&&v.every(t=>typeof t==='string'))&&s.slides[4][2].includes('~')&&
+ 'headline why method result limit kind demo explain icon basis'.split(' ').every(k=>typeof s[k]==='string'))
+}
 function valid(ed){
- return Array.isArray(ed)&&ed.every(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&Array.isArray(e.papers)&&e.papers.length>0&&e.papers.length<=5&&e.papers.every(p=>Object.hasOwn(fields,p.domain)&&/^10\.\d{4,9}\/[-a-z0-9._()/+:]+$/i.test(p.doi)&&/^\d{4}-\d\d-\d\d$/.test(p.date)&&Array.isArray(p.quiz)&&p.quiz.length===4&&['title','authors','journal','source','quote','term','teach','apply'].every(k=>typeof p[k]==='string')))
+ return Array.isArray(ed)&&ed.every(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&Array.isArray(e.papers)&&e.papers.length>0&&e.papers.length<=5&&e.papers.every(p=>readable(p.story)&&Object.hasOwn(fields,p.domain)&&/^10\.\d{4,9}\/[-a-z0-9._()/+:]+$/i.test(p.doi)&&/^\d{4}-\d\d-\d\d$/.test(p.date)&&Array.isArray(p.quiz)&&p.quiz.length===4&&['title','authors','journal','source','quote','term','teach','apply'].every(k=>typeof p[k]==='string')))
 }
 async function startLibrary(){
  $('#results').textContent='Loading research guides…';
@@ -191,7 +215,7 @@ async function startLibrary(){
   $('#covers').hidden=false;ready=true;classic(true);return
  }
  const update=arr=>{
-  if(!valid(arr)||!arr.length||editions[0]?.date>=arr[0].date)return;
+  if(!valid(arr)||!arr.length||editions[0]?.date>arr[0].date||(editions[0]?.date===arr[0].date&&editions[0].papers.length>=arr[0].papers.length))return;
   editions=arr;
   $('#today').textContent='Daily lesson · '+arr[0].date+' ↗';
   if(ready&&location.hash.startsWith('#daily'))route(true)

@@ -1,4 +1,4 @@
-from daily import LIBRARY, TOPICS, build, select, ROOT
+from daily import LIBRARY, TOPICS, select, ROOT
 from collections import Counter
 from datetime import date,timedelta
 import json
@@ -18,15 +18,9 @@ def fake(domain,start,end):
     sample='These are mock data for a local software test only. '*8+'We found 120 cases in the larger of two settings.'
     for name in [title,'Retraction of '+title]:
         yield ('10.9999/'+domain,name,str(day),'A. Example','Sample',sample,'fixture')
-fresh=build(day,[],[fake])
-assert len(fresh[0]['papers'])==5 and all(x['term']=='The hidden third factor' and '120' in x['quote'] for x in fresh[0]['papers'])
-assert build(day,fresh,[fake])==fresh
-try:
-    build(day+timedelta(days=1),fresh,[fake])
-    raise AssertionError('Duplicates should never replace an edition')
-except RuntimeError:
-    pass
-assert len(fresh)==1
+for domain in TOPICS:
+    fresh=select(domain,fake(domain,day,day),set(),day,day)
+    assert fresh and "120" in fresh["abstract"]
+    assert not select(domain,fake(domain,day,day),{fresh['doi']},day,day)
 assert not select('ai',[('javascript:bad','bad',str(day),'x','y','x'*500,'fixture')],set(),day,day)
-print("Passed 30 source, domain, lesson, deduplication and outage checks.")
-
+print("Passed catalogue and discovery checks.")

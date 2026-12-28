@@ -103,3 +103,6 @@
  .lesson .story-frame,.lesson .story-frame[hidden],.narration details,.narration details>p{display:block!important;min-height:0;break-inside:avoid}
  .narration{padding:15px 0}.narration h2{font-size:19pt}.narration p{font-size:12pt}
 }
+
+.inside pre{font:clamp(16px,1.65vw,24px)/1.5 Mono,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent);padding:20px 0;margin:10px 0 18px;border-block:1px solid var(--rule)}
+.inside{min-width:0}

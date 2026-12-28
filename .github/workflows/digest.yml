@@ -7,28 +7,66 @@ on:
     branches: [main]
     paths: ['scripts/**', '.github/workflows/digest.yml', 'catalog.json']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: daily-research
   cancel-in-progress: false
 jobs:
-  edition:
+  check:
     if: github.repository == 'kasongoless/labs' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    outputs:
+      fields: ${{ steps.plan.outputs.fields }}
+      day: ${{ steps.plan.outputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check.py && python3 scripts/test_story.py
+      - id: plan
+        run: python3 scripts/story.py plan >> "$GITHUB_OUTPUT"
+  write:
+    needs: check
+    if: needs.check.outputs.fields != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        field: ${{ fromJSON(needs.check.outputs.fields) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Draft and check a lesson on this runner
+        run: bash scripts/author.sh "${{ matrix.field }}" "${{ needs.check.outputs.day }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lesson-${{ matrix.field }}
+          path: lesson-*.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: [check, write]
+    if: always() && !cancelled() && needs.check.result == 'success' && needs.write.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Check the library and lesson engine
-        run: python3 scripts/check.py
-      - name: Find open research and build a lesson
-        run: python3 scripts/daily.py
-      - name: Publish the data file
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lesson-*
+          path: approved
+          merge-multiple: true
+      - name: Publish checked lessons only
         run: |
+          python3 scripts/story.py publish "${{ needs.check.outputs.day }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- daily.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish daily research edition $(date -u +%F)"
+          git commit -m "Publish paper-specific lessons for ${{ needs.check.outputs.day }}"
           git push origin HEAD:main
