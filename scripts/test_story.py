@@ -83,3 +83,14 @@ with patch("editor.request_editor",return_value=dict(verdict,decision="withhold"
     reject(lambda:edit(p,bad,article,[],assemble))
     assert requests.call_count==1
 print("Passed targeted repair retry and explicit refusal checks.")
+estimate="The second school achieved 78% recall during the lesson. "
+data=(estimate+article[0],article[1])
+scored=dict(d,brief="Incorrect attribution 78% "+d["brief"],result=estimate+d["result"])
+assert editor.key_evidence(data,scored)=={"78%":estimate.strip()}
+assert not editor.key_evidence(article,scored)
+rewrite=dict(ok,decision="revise",changes=[dict(field="brief",replacement=d["brief"])])
+with patch("editor.request_editor",side_effect=[rewrite,dict(brief=estimate+d["brief"]),ok]):
+    assert edit(p,scored,data,[],assemble)["teach"].startswith(estimate)
+with patch("editor.request_editor",side_effect=[rewrite,dict(brief=d["brief"]),dict(ok,decision="withhold")]):
+    reject(lambda:edit(p,scored,data,[],assemble))
+print("Passed independent numerical summary and missing finding checks.")

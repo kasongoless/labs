@@ -138,6 +138,13 @@ def request_editor(packet,output):
         raise ValueError("incomplete or unexpected review")
     return json.loads(raw["message"]["content"])
 
+def key_evidence(article,draft):
+    """Notice estimates shared by the article abstract, study notes and short summary."""
+    shared=digits(article[0]) & digits(draft["brief"]) & digits(draft["result"])
+    estimates=sorted(v for v in shared if "." in v or "%" in v)
+    sentences=re.split(r"(?<=[.!?])\s+",article[0])
+    return {v:next(line for line in sentences if v in digits(line)) for v in estimates[:3]}
+
 def review(packet):
     result=request_editor(packet,audit_schema(packet["body"]))
     problems=[result[k] for k in ("factual_errors","teaching_errors") if result[k].strip().lower() not in ("none","none.","")]
@@ -149,7 +156,7 @@ def review(packet):
             print("Requesting missing replacement text")
             repair=request_editor(dict(packet,issues=problems,instruction=(
                 "Editing only. Replace all erroneous fields using the paper. Give the first complete field replacement "
-                "in first and all additional fixes in others. Keep the language accessible. No verdict.")),REPAIR)
+                "in first and all additional fixes in others. Only change faulty fields. Resolve validation_error. When fixing brief, use primary_evidence_for_brief and name the method responsible for each reported estimate explicitly. Keep the exact study scores. No verdict.")),REPAIR)
             result["changes"]=[repair["first"],*repair["others"]]
     return result
 
@@ -173,6 +180,7 @@ def edit(p,draft,article,old,assemble,ask_editor=review):
     if WRITER.split(":")[0]==REVIEWER.split(":")[0]:
         raise ValueError("independent model required")
     if not article[1]: raise ValueError("missing article body")
+    anchors=key_evidence(article,draft)
     changes=set()
     for turn in range(3):
         passages=select_passages(article,draft)
@@ -181,18 +189,34 @@ def edit(p,draft,article,old,assemble,ask_editor=review):
         try:
             item=assemble(p,draft,source,BASIS,old)
             trouble=""
+            for estimate in anchors:
+                if estimate not in digits(draft["brief"]) & digits(draft["result"]):
+                    item=None
+                    trouble="Key finding missing. State the supported value "+estimate+" with its metric, exact method and scope in both brief and result, or withhold if uncertain."
+                    break
         except ValueError as exc:
             trouble=str(exc)[:230]
             if re.search(r"answer\s*:|solution\s*:",draft["question"],re.I):
                 trouble+=" Remove the leaked answer from question. Keep only the question itself."
         packet=dict(title=p["title"],doi=p["doi"],abstract=article[0],body=passages,
-                    lesson=draft,validation_error=trouble,
-                    instruction="Check this exact version from scratch. Resolve all validation errors before approval.")
+                    lesson=draft,validation_error=trouble,primary_evidence_for_brief=anchors,
+                    instruction="Check this exact version from scratch. Compare brief to primary_evidence_for_brief. Keep each supported estimate in brief and result with its actual metric, method and scope. Fix all validation errors before approval.")
         result=ask_editor(packet)
         decision=result["decision"]
         print("Independent review",p["doi"],turn+1,decision if decision in ("correct","withhold","approve") else "invalid")
         if decision=="correct" and turn<2:
-            draft=apply_edits(draft,result["changes"])
+            revised=apply_edits(draft,result["changes"])
+            if anchors and revised["brief"]!=draft["brief"]:
+                # Rebuild a changed numerical summary independently of the original attribution.
+                support={k:v for k,v in passages.items() if set(anchors)&digits(v)}
+                task=dict(title=p["title"],article_abstract=article[0],evidence=support,
+                          main_findings=anchors,instruction=(
+                          "Write the brief field only. Use 45 to 65 words for beginners. For each number in main_findings, "
+                          "state which method or model actually achieved it, with the metric and dataset or population. "
+                          "Name that method using the article's own technical term, then explain it simply. "
+                          "Keep distinct experiments separate. Include the exact values from main_findings. No verdict."))
+                revised["brief"]=request_editor(task,schema(brief=STR))["brief"]
+            draft=revised
             changes.update(c["field"] for c in result["changes"])
             print("Edited fields",sorted(changes))
             continue

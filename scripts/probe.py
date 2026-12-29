@@ -26,11 +26,13 @@ if __name__=="__main__":
     draft["question"]="Answer: "+draft["right"]+" "+draft["question"]
     repaired=edit(item,draft,article,[],assemble)
     checked(receipt(repaired,day),day)
+    print("Rechecked summary",json.dumps(repaired["teach"],ensure_ascii=True))
+    print("Rechecked quiz",json.dumps(repaired["quiz"][0],ensure_ascii=True))
+    print("Rechecked result",json.dumps(repaired["story"]["result"],ensure_ascii=True))
+    assert "0.71" in repaired["teach"] and "0.71" in repaired["story"]["result"]
     assert {"brief","question"}<=set(repaired["story"]["review"]["corrected"])
     assert "Answer:" not in repaired["quiz"][0] and draft["right"] not in repaired["quiz"][0]
     assert re.search(r"embedd|representations|separate classifier|classifiers trained",repaired["teach"],re.I)
     assert "on every dataset" not in repaired["teach"]
-    print("Rechecked summary",json.dumps(repaired["teach"],ensure_ascii=True))
-    print("Rechecked quiz",json.dumps(repaired["quiz"][0],ensure_ascii=True))
     print("Passed the attribution and answer leak challenge. Nothing was published.")
 
