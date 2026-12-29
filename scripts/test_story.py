@@ -94,3 +94,12 @@ with patch("editor.request_editor",side_effect=[rewrite,dict(brief=estimate+d["b
 with patch("editor.request_editor",side_effect=[rewrite,dict(brief=d["brief"]),dict(ok,decision="withhold")]):
     reject(lambda:edit(p,scored,data,[],assemble))
 print("Passed independent numerical summary and missing finding checks.")
+leak=dict(d,question="Answer: "+d["right"]+" Which school had higher recall?")
+assert editor.remove_answer(leak,[])==[dict(field="question",replacement="Which school had higher recall?")]
+assert editor.remove_answer(d,[])==[] and editor.remove_answer(bad,[])==[]
+assert editor.remove_answer(dict(leak,question="Answer: The second"),[])==[]
+with patch("editor.request_editor",side_effect=[dict(rewrite,changes=[dict(field="term",replacement="Comparing outcomes")]),approve]) as reviews:
+    fixed=edit(p,leak,article,[],assemble)
+    assert fixed["quiz"][0]=="Which school had higher recall?" and reviews.call_count==2
+    assert set(fixed["story"]["review"]["corrected"])=={"term","question"}
+print("Verified exact quiz leak repair and fresh approval pass.")

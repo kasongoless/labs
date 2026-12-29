@@ -1,6 +1,7 @@
 """Read-only live editorial regression. No artifacts or changes to the archive."""
 import json
 import re
+import editor
 from datetime import date
 from story import ROOT, STEPS, assemble
 from editor import checked, receipt, edit, read_article
@@ -24,7 +25,16 @@ if __name__=="__main__":
     # The number is in the source. Merely checking for its presence will miss this error.
     draft["brief"]="Claude 3 Haiku answered directly from a few examples and achieved an F1 score of 0.71 on every dataset. That score came from the chatbot alone. No separate classifier was involved in obtaining this score."
     draft["question"]="Answer: "+draft["right"]+" "+draft["question"]
-    repaired=edit(item,draft,article,[],assemble)
+    def observe(packet):
+        if packet.get("verification"):
+            print("Proposed brief",json.dumps(packet["lesson"]["brief"],ensure_ascii=True))
+            print("Proposed quiz",json.dumps(packet["lesson"]["question"],ensure_ascii=True))
+            print("Validation",json.dumps(packet["validation_error"],ensure_ascii=True))
+        verdict=editor.review(packet)
+        print("Review flags",verdict["grounded"],verdict["teaching_sound"],verdict["safe"])
+        print("Proposed edits",json.dumps([c["field"] for c in verdict["changes"]]))
+        return verdict
+    repaired=edit(item,draft,article,[],assemble,observe)
     checked(receipt(repaired,day),day)
     print("Rechecked summary",json.dumps(repaired["teach"],ensure_ascii=True))
     print("Rechecked quiz",json.dumps(repaired["quiz"][0],ensure_ascii=True))

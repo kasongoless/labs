@@ -146,8 +146,12 @@ def key_evidence(article,draft):
     return {v:next(line for line in sentences if v in digits(line)) for v in estimates[:3]}
 
 def review(packet):
-    result=request_editor(packet,audit_schema(packet["body"]))
-    problems=[result[k] for k in ("factual_errors","teaching_errors") if result[k].strip().lower() not in ("none","none.","")]
+    spec=audit_schema(packet["body"])
+    if packet.get("verification"):
+        # A fresh verdict should never have to invent error descriptions to fill a form.
+        spec=schema(**{k:v for k,v in spec["properties"].items() if k not in ("factual_errors","teaching_errors")})
+    result=request_editor(packet,spec)
+    problems=[result[k] for k in ("factual_errors","teaching_errors") if result.get(k,"").strip().lower() not in ("none","none.","")]
     if result["decision"]=="withhold":
         return result
     if result["decision"]=="revise" or problems or packet["validation_error"]:
@@ -159,6 +163,14 @@ def review(packet):
                 "in first and all additional fixes in others. Only change faulty fields. Resolve validation_error. When fixing brief, use primary_evidence_for_brief and name the method responsible for each reported estimate explicitly. Keep the exact study scores. No verdict.")),REPAIR)
             result["changes"]=[repair["first"],*repair["others"]]
     return result
+
+def remove_answer(draft,patches):
+    """Strip only a verbatim answer prefix followed by an intact standalone question."""
+    prefix=r"^\s*(?:answer|solution)\s*:\s*"+re.escape(draft["right"].strip())+r"\s+"
+    question,n=re.subn(prefix,"",draft["question"],count=1,flags=re.I)
+    if not n or not question.strip().endswith("?") or len(question.split())<4:
+        return patches
+    return [c for c in patches if c["field"]!="question"]+[{"field":"question","replacement":question}]
 
 def apply_edits(draft,edits):
     if not isinstance(edits,list) or not 1<=len(edits)<=len(PATHS):
@@ -201,11 +213,17 @@ def edit(p,draft,article,old,assemble,ask_editor=review):
         packet=dict(title=p["title"],doi=p["doi"],abstract=article[0],body=passages,
                     lesson=draft,validation_error=trouble,primary_evidence_for_brief=anchors,
                     instruction="Check this exact version from scratch. Compare brief to primary_evidence_for_brief. Keep each supported estimate in brief and result with its actual metric, method and scope. Fix all validation errors before approval.")
+        if turn:
+            packet["verification"]=True
+            packet["instruction"]=("Verify this exact lesson from scratch against the article. Check attribution, numbers, "
+                "scope, novice teaching and safety. If valid, approve with all flags true and changes empty. "
+                "Only request edits for substantive errors or failed validation. Keep valid wording as written.")
         result=ask_editor(packet)
         decision=result["decision"]
         print("Independent review",p["doi"],turn+1,decision if decision in ("correct","withhold","approve") else "invalid")
         if decision=="correct" and turn<2:
-            revised=apply_edits(draft,result["changes"])
+            patches=remove_answer(draft,result["changes"])
+            revised=apply_edits(draft,patches)
             if anchors and revised["brief"]!=draft["brief"]:
                 # Rebuild a changed numerical summary independently of the original attribution.
                 support={k:v for k,v in passages.items() if set(anchors)&digits(v)}
@@ -216,8 +234,9 @@ def edit(p,draft,article,old,assemble,ask_editor=review):
                           "Name that method using the article's own technical term, then explain it simply. "
                           "Keep distinct experiments separate. Include the exact values from main_findings. No verdict."))
                 revised["brief"]=request_editor(task,schema(brief=STR))["brief"]
+            if revised==draft: raise ValueError("no effective correction")
             draft=revised
-            changes.update(c["field"] for c in result["changes"])
+            changes.update(c["field"] for c in patches)
             print("Edited fields",sorted(changes))
             continue
         if decision!="approve" or result.get("changes")!=[] or not all(result.get(k) is True for k in ["grounded","teaching_sound","safe"]):
