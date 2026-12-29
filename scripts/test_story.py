@@ -117,3 +117,9 @@ reject(lambda:editor.check_comparisons(inflated))
 reject(lambda:edit(p,inflated,article,[],assemble,lambda _:approve))
 editor.check_comparisons(dict(d,result="Recall was significantly higher than in the first school."))
 print("Passed checks for significance claims with missing comparisons.")
+with patch("editor.request_editor",side_effect=[ValueError("incomplete"),dict(brief=d["brief"])]) as requests:
+    assert editor.corrected_brief({})==d["brief"].strip() and requests.call_count==2
+with patch("editor.request_editor",return_value=dict(brief="Incomplete summary")) as requests:
+    reject(lambda:editor.corrected_brief({}))
+    assert requests.call_count==2
+print("Passed bounded summary retries.")
