@@ -63,6 +63,275 @@
         ]
       ]
     },
-    "quote": ""
+    "quote": "",
+    "edition": "2026-12-29"
+  },
+  "10.1186/s13321-026-01358-4": {
+    "domain": "ai",
+    "doi": "10.1186/s13321-026-01358-4",
+    "title": "Exploring the potential of large language models for chemical reaction yield prediction.",
+    "date": "2026-12-13",
+    "authors": "Orlova A et al.",
+    "journal": "Journal of cheminformatics",
+    "source": "Europe PMC",
+    "pmc": "PMC13866401",
+    "term": "Few-shot classification and embeddings",
+    "teach": "Orlova and colleagues compared general language models on four reaction datasets. Some smaller models did especially well when given a few examples. Separately, classifiers trained on language-model embeddings reached accuracy and F1 scores as high as 0.71. The distinction matters when deciding what to test next.",
+    "apply": "A librarian wants to sort new books by topic. Compare a direct answer after showing a few examples with a classifier trained on book descriptions. Evaluate both on the same unseen books and report which approach produced each score.",
+    "quiz": [
+      "Which test would check whether a model’s numerical representations are useful?",
+      "Train a separate classifier on them and test on unseen examples.",
+      "Ask the chatbot for one topic label and inspect the wording.",
+      "The first test isolates how useful the representations are for another model. A direct response evaluates the chatbot in a different role."
+    ],
+    "story": {
+      "icon": "book",
+      "analogy": "The bakery order book",
+      "headline": "Can a smaller language model make a better prediction?",
+      "slides": [
+        [
+          "Order book",
+          "How many loaves came out whole?",
+          "At a bakery, an order for a hundred loaves comes back with a note. Eighty were good enough to sell. The baker keeps a description of each batch and how it turned out. Someone hands you a new batch description with the last line covered. Could you tell whether it went well?"
+        ],
+        [
+          "Out of 100",
+          "Start with a fraction.",
+          "In this imaginary bakery, a perfect batch makes a hundred saleable loaves. Eighty out of a possible hundred gives us eighty percent. Chemists use the word yield for the amount of product obtained compared with the amount theoretically possible. The researchers asked models to predict categories of yield."
+        ],
+        [
+          "Read > Compare > Label",
+          "Two ways to use the book.",
+          "One apprentice reads a few labelled examples, then names a category for a new entry. That is few-shot classification. A second turns each description into a list of numbers, called an embedding. A separate program learns to associate those lists with the right labels."
+        ],
+        [
+          "Look for patterns",
+          "Try it with three records.",
+          "Make up a tiny notebook. Two batches marked “steady oven” reached the high group. One marked “power cut” fell into the low group. You might label another steady batch high. You just used examples to classify a new description without working out how every ingredient behaves."
+        ],
+        [
+          "Swap the task",
+          "Which apprentice did the work?",
+          "Imagine the second apprentice writes excellent numerical summaries. The program reading those summaries wins the contest. Does that result tell you how well the first apprentice would do if you asked for a label directly?~They are different tests. The program trained on the summaries may learn a useful boundary between groups even when a direct answer is unreliable. We need a separate score for each approach."
+        ],
+        [
+          "Two scorecards",
+          "A pattern is a starting point.",
+          "Our bakery labels were deliberately simple. Real chemical records vary in what was measured and how completely it was recorded. A good score for classifying historical examples leaves open what will happen when the inputs or the source of the records change."
+        ]
+      ],
+      "why": "If a model can turn a complex description into a useful set of numbers, researchers can reuse those numbers in another prediction system. That possibility is easy to overlook when a chatbot’s written answer is the only thing we see.",
+      "method": "The team assembled four datasets and compared several approaches to classifying yield. In one, a general language model saw a few labelled examples alongside a new case. In another, machine-learning models learned from numerical representations of the inputs. The authors compared these approaches with specialist methods and examined how results varied by model.",
+      "result": "Smaller models including Claude 3 Haiku and Mistral Small outperformed larger ones in some few-shot tests. The embedding-based classifiers reached scores up to 0.71 for both accuracy and F1 on data derived from patent records and the Open Reaction Database. The best result varied with the representation and task.",
+      "limit": "A score on an existing collection of records does not establish performance on unfamiliar cases. Predicting the right category is also different from predicting an exact percentage. A useful follow-up would set aside an entirely separate source of records.",
+      "kind": "Pseudocode",
+      "demo": "training_vectors = encode(training_notes)\nclassifier = fit(training_vectors, labels)\nguess = classifier(encode(unseen_note))",
+      "explain": "The first line makes a numerical representation of each description. The second uses known answers to learn a decision rule. The last applies it to a new description. Accuracy counts the share classified correctly. F1 balances how often a chosen label is right with how many cases of that label the model catches.",
+      "basis": "Abstract + selected sections",
+      "editorial": true
+    },
+    "quote": "",
+    "edition": "2026-12-29"
+  },
+  "10.1371/journal.pone.0359627": {
+    "domain": "markets",
+    "doi": "10.1371/journal.pone.0359627",
+    "title": "Partisan politics and stock returns under strong presidential regimes: Religion and politics",
+    "date": "2026-10-30",
+    "authors": "Javier Mella",
+    "journal": "PLOS ONE",
+    "pmc": "",
+    "source": "PLOS",
+    "quote": "",
+    "story": {
+      "icon": "wave",
+      "analogy": "A stadium scoreboard",
+      "headline": "What can an election night tell us about stock returns?",
+      "slides": [
+        [
+          "Final whistle",
+          "Two stadiums erupt at once.",
+          "You hear a huge cheer next door. Did the home team score, or did both crowds hear that a rival lost? Before you credit one team, it helps to know how much noise you would have expected across the whole league."
+        ],
+        [
+          "The baseline",
+          "Start with an ordinary day.",
+          "A stock return describes how much an investment gained or lost relative to its starting value. A share can rise on a day when almost every share rises. To isolate what was unusual, researchers first estimate a baseline, the return expected under their chosen comparison."
+        ],
+        [
+          "Expected > Actual > Gap",
+          "Listen for the extra cheer.",
+          "An event study asks whether returns around an event look unusual against that baseline. Here the event is an election. Researchers can also ask a separate question about average returns across a president’s time in office. The two clocks measure different things."
+        ],
+        [
+          "Plus one",
+          "Try a fictional market.",
+          "Imagine a share rises three percent. The comparison model predicted a rise of two percent. Subtract the expected change from the observed change and you get a positive gap of one percentage point. That gap is often called an abnormal return."
+        ],
+        [
+          "Your turn",
+          "Can a rising price be disappointing?",
+          "A second share rose by one percent. Its baseline predicted a rise of three percent. Is the abnormal return positive or negative? And what would you want to know before linking that gap to an election?~One minus three gives negative two percentage points. The price rose less than expected. Check the baseline and look for other news, such as an unexpected change in interest rates, before interpreting the gap."
+        ],
+        [
+          "Crowds overlap",
+          "A comparison is only as good as its assumptions.",
+          "A stadium cheer could have several causes. Election news also arrives alongside changes in the economy. Looking at many elections can reveal a pattern, but a political label alone cannot tell us what would have happened under a different election result."
+        ]
+      ],
+      "why": "Researchers had documented a return pattern around US political parties. A useful test is whether comparable patterns appear in countries with different party systems and different relationships between presidents, voters and markets.",
+      "method": "Mella analysed company and market data for Brazil, Chile, Colombia, Mexico and Peru. Coverage began at different dates and the firm data ran through 2017. The paper compared periods in office and market responses near elections, using classifications based on ideology and party religious affiliation.",
+      "result": "The study reported negative market reactions around victories by left-wing candidates and positive abnormal returns following victories by candidates from parties classified as Christian. It also reported lower risk measures and higher profitability under presidents from those parties. The author discusses expected cash flows as one possible explanation.",
+      "limit": "The party categories describe selected historical elections. They do not isolate the effects of personal beliefs or establish that a particular affiliation causes returns. Contemporary economic shocks, expectations and the baseline used can all affect interpretation.",
+      "kind": "Math",
+      "demo": "Abnormal return = observed return − expected return",
+      "explain": "Both terms must cover the same time period. In the imaginary second example, one percent minus three percent gives minus two percentage points. Changing the model used to calculate the expected return can change the size or even the sign of this gap.",
+      "basis": "Abstract + selected sections",
+      "editorial": true
+    },
+    "term": "Abnormal returns",
+    "teach": "Javier Mella studied five Latin American presidential systems. Average returns were highest under centrist governments in the sample. The paper also reported differences around elections and across party affiliations. These historical comparisons raise questions about expectations, risk and the institutions in each country.",
+    "apply": "A shop sells 120 tickets after a local event. On a typical weekday it sells 100, but a comparable holiday usually brings 130. The event looks different depending on which day you choose as the baseline. Explain which comparison better fits this event.",
+    "quiz": [
+      "Why separate the election window from the full term?",
+      "They measure an immediate surprise and a longer pattern.",
+      "Every later movement can be attributed to election night.",
+      "The longer window includes many other changes. Expectations formed before the vote also affect the immediate response."
+    ],
+    "edition": "2026-12-29"
+  },
+  "10.1187/cbe.26-02-0027": {
+    "domain": "learning",
+    "doi": "10.1187/cbe.26-02-0027",
+    "title": "The Active Learning Triad: A Conceptual Foundation for Active Learning in STEM.",
+    "date": "2026-12-01",
+    "authors": "Daniel Lee Reinholz",
+    "journal": "CBE—Life Sciences Education",
+    "pmc": "",
+    "source": "PubMed",
+    "quote": "",
+    "story": {
+      "icon": "map",
+      "analogy": "A class designs a bus route",
+      "headline": "Can a busy classroom still leave people out?",
+      "slides": [
+        [
+          "Route 12",
+          "Everyone has a marker. Who has a say?",
+          "A class gets a street map and a challenge. Design a bus route that gets as many pupils to school as possible. One student controls the map. Two shout suggestions. A fourth quietly notices that the proposed route crosses a closed bridge."
+        ],
+        [
+          "Knowledge",
+          "What did someone figure out?",
+          "Learning starts when a person connects an idea to something they already understand. Our quiet student knows the bridge is closed and understands why the route fails. Whether they feel confident enough to speak may affect what the group learns next."
+        ],
+        [
+          "Practice",
+          "How can the idea become visible?",
+          "Give the group tracing paper. Each person draws one possible route. Now everyone can compare paths, mark bottlenecks and explain their choices. The materials and the way people work together affect which ideas get a chance to develop."
+        ],
+        [
+          "Power",
+          "Who gets to change the plan?",
+          "Imagine the group collects four drawings but always hands the final decision to the loudest student. Everyone has completed the activity. Yet the person who noticed the bridge still has no influence. Participation counts alone would miss that difference."
+        ],
+        [
+          "Your turn",
+          "Does giving everyone a turn solve it?",
+          "Suppose every student speaks for one minute. Afterwards the same person selects the original route without discussing the bridge. Which part of the activity changed? Which part stayed the same?~The speaking routine changed. Decision-making stayed concentrated. The group could also agree to test each route against the same list of obstacles and invite anyone to challenge the proposed choice."
+        ],
+        [
+          "The bridge",
+          "A framework gives you better questions.",
+          "Look again at the student who spotted the bridge. What did they understand? How could they demonstrate it? Whose evidence shaped the final map? These questions give us three different ways to investigate the same classroom moment."
+        ]
+      ],
+      "why": "Active learning covers many activities. A class can be visibly busy while opportunities to reason, speak and influence decisions remain uneven. A more precise vocabulary helps educators describe what actually happens.",
+      "method": "The author connects three perspectives. One asks how people develop understanding and how feelings matter. Another examines how social interaction and tools shape participation. A third asks how authority and unequal influence affect whose contributions count.",
+      "result": "The contribution is the proposed triad. It links how understanding develops with the activities that make thinking visible and the distribution of influence within those activities. This gives researchers a structure for examining differences concealed by an average classroom result.",
+      "limit": "The framework itself supplies no new effect size for a particular activity. To test one prediction, researchers could compare similar groups using different decision rules, track whose suggestions are adopted and assess everyone’s learning separately.",
+      "kind": "Research design",
+      "demo": "Idea offered → idea considered → idea used",
+      "explain": "Each arrow gives an observer a separate event to record. Someone can offer a useful idea that is never discussed. A group can also discuss it and reject it for a sound reason. Tracking that sequence helps distinguish having a turn from having influence.",
+      "basis": "Abstract",
+      "editorial": true
+    },
+    "term": "The active learning triad",
+    "teach": "Daniel Lee Reinholz proposes a framework linking knowledge, practice and power in active learning. The paper offers a way to reason about why an activity can help some learners while leaving others out. It presents a conceptual argument rather than measuring a new classroom intervention.",
+    "apply": "Observe a group solving a puzzle. Record who proposes a strategy, who explains it and whose reasoning changes the final answer. Then ask each member to solve a similar puzzle alone. Compare the participation record with the individual explanations.",
+    "quiz": [
+      "Which observation best captures power in this activity?",
+      "Whose evidence can change the group’s decision.",
+      "How many markers are available.",
+      "Materials shape practice. Influence becomes clearer when we watch what happens to competing ideas."
+    ],
+    "edition": "2026-12-29"
+  },
+  "10.2196/110368": {
+    "domain": "care",
+    "doi": "10.2196/110368",
+    "title": "Sepsis Prediction and Prognosis Using Common Machine Learning Feature Engineering Practices Driven by Public Intensive Care Unit Databases: Scoping Review",
+    "date": "2026-12-08",
+    "authors": "Xu et al.",
+    "journal": "JMIR Medical Informatics",
+    "pmc": "PMC13846653",
+    "source": "PubMed",
+    "quote": "",
+    "story": {
+      "icon": "timer",
+      "analogy": "The two race clocks",
+      "headline": "When did the sepsis prediction clock start?",
+      "slides": [
+        [
+          "Two clocks",
+          "Two sports reporters boast about their predictions.",
+          "One tells you who will win before the race starts. The other waits until the last lap to name a winner. They both get eight out of ten races right. Do those identical scores tell you they are equally good at forecasting?"
+        ],
+        [
+          "Available when?",
+          "First define the task.",
+          "Every forecast needs a starting time and a target. Before the race, you might know a runner’s previous times. During the race you can add lap times. Each piece of information used to predict an outcome is called a feature."
+        ],
+        [
+          "Record > Select > Predict",
+          "Move those clocks into intensive care.",
+          "Some models try to flag sepsis before it is recognised. Others start after diagnosis and ask what happens next. Predicting an illness and estimating its likely course are different questions. The second task is called prognosis. Each task changes which records are available."
+        ],
+        [
+          "Two summaries",
+          "One runner, three laps.",
+          "Imagine lap times of 60, 60 and 75 seconds. You could report the latest lap, 75 seconds, or take the average, 65 seconds. One highlights a recent slowdown. The other smooths it out. Turning a series into a feature requires a decision."
+        ],
+        [
+          "Your turn",
+          "What can the second reporter see?",
+          "Suppose a prediction is meant to be made after lap two. The team uses the three-lap average as an input. Could a real commentator have calculated it at that point? Why would the result look unusually good?~The last lap had yet to happen. Later information slipped into the forecast. This is called leakage. A score can look impressive even though the same inputs would be impossible to obtain at the promised time."
+        ],
+        [
+          "No finish line",
+          "Real records arrive unevenly.",
+          "On a track everyone passes the same painted line. In hospital records, measurements may be taken at different times for different reasons. Researchers can even use different definitions for when sepsis begins. That makes a single league table of models difficult to interpret."
+        ]
+      ],
+      "why": "A score can hide important choices about timing and data preparation. Someone comparing early warnings needs to know which measurements were available and how far ahead the warning was intended to work.",
+      "method": "The authors conducted a scoping review, which maps what researchers have done. They grouped studies by early detection, prognosis, complications and treatment-related questions. They examined how teams prepared variables, assessed performance and described which inputs influenced the models.",
+      "result": "Age, creatinine, lactate and breathing rate appeared repeatedly as inputs. Age and lactate also featured prominently in explanations of some selected models. The summed study counts reached 1,645,253, but different teams could use overlapping records. That total cannot be read as a count of distinct people.",
+      "limit": "A variable can contribute strongly to a model without causing the outcome. The review does not establish a single best bedside tool. Comparing models fairly would require aligned tasks, time points and testing conditions.",
+      "kind": "Pseudocode",
+      "demo": "past = records_before(cutoff)\nlatest = last(past)\ntrend = latest - first(past)",
+      "explain": "This illustration uses only observations available before a chosen time. The last line describes change since the first observation. A real analysis also needs rules for missing observations and unequal intervals. The example illustrates a design choice and is not a clinical score.",
+      "basis": "Abstract + selected sections",
+      "editorial": true
+    },
+    "term": "Feature engineering",
+    "teach": "Xu and colleagues mapped 73 studies drawing on public intensive care databases. The studies varied in their prediction targets, time windows and preparation of inputs. The reviewers described patterns across the literature and kept the reported performance estimates separate.",
+    "apply": "Two school attendance forecasts both claim high accuracy. One uses information available at enrolment. The other includes absences halfway through term. Ask both teams to predict from the same date using only information recorded before that date.",
+    "quiz": [
+      "Why separate studies of sepsis onset from studies of prognosis?",
+      "They start from different information and predict different events.",
+      "They always use entirely separate databases.",
+      "The same records can support very different questions depending on the forecast time and the event being predicted."
+    ],
+    "edition": "2026-12-29"
   }
 }

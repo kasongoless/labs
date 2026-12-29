@@ -62,7 +62,7 @@ def ask(task,material,output,temp):
     if raw.get("done_reason")=="length": raise ValueError("shorten the draft to fit")
     return json.loads(raw["message"]["content"])
 
-EDITOR="""Write a Kasongoless Labs illustrated story for an absolute beginner in Kenya. Use only this article for study claims. Write warm conversational English for speaking. One idea per sentence. Define specialist terms before using them. Never give medical or investment advice or dangerous procedures. In every domain use an ordinary, entirely nonclinical analogy unrelated to symptoms. No invented quotations. No diagnoses, instructions for a patient, individual recommendations, market forecasts, medication, or prescriptive language. Apply must be an exercise reading data, never a real-life treatment or transaction. Keep uncertainty. No new clinical claims even in examples. Focus on what the study measured. Never give hints to the answer in predict. For reviews explain the breadth of the work and differences in evidence.
+EDITOR="""Write a Kasongoless Labs illustrated story for an absolute beginner in Kenya. Use only this article for study claims. Write warm conversational English for speaking. One idea per sentence. Define specialist terms before using them. Never give medical or investment advice or dangerous procedures. In every domain use an ordinary, entirely nonclinical analogy unrelated to symptoms. No invented quotations. No diagnoses, instructions for a patient, individual recommendations, market forecasts, medication, or prescriptive language. Apply must be an exercise reading data, never a real-life treatment or transaction. Keep uncertainty. No new clinical claims even in examples. Focus on what the study measured. Write a pure question for predict, with no hints or author instructions. The quiz question contains only the question. Write complete sentences for right and wrong, no letters. Never label the correct answer in the question. Avoid pressing the reader to do anything. No should, must, or need to. Use everyday nonclinical analogies for all examples. For reviews explain the breadth of the work and differences in evidence.
 headline asks a short intriguing question specific to this paper. term names the core concept. Invent a concrete everyday analogy matching this particular comparison, far from those in avoid. Name it in analogy (2 to 6 words) and choose a fitting icon. Stay with this scene.
 For EACH frame produce cue (1 to 3 poster words), title (a short lively sentence), body (45 to 65 words).
 hook: put the reader in a surprising everyday situation with stakes.
@@ -99,6 +99,8 @@ def verify(p,old):
         raise ValueError("use plain text with no links or markup")
     if any(ADVICE.search(t) or CASES.search(t) for t in texts):
         raise ValueError("remove advice. Use a nonclinical example. Apply should ask how to interpret evidence")
+    if any(len(v.strip())<5 for v in p["quiz"][1:3]) or re.search(r"\b(?:answer|solution)\s*:|(?:^|\s)[AB][.)]\s+|leave (?:out )?the answer|put the reveal|leave the answer out|output (?:json|the required)",' '.join(texts),re.I):
+        raise ValueError("do not include instructions or choices in the question. Write each option as a complete thought")
     before,_,after=s["slides"][4][2].partition("~")
     if not after.strip() or "?" not in before or re.search(r"(?:answer:|solution:|explanation:|correct answer|prediction:|predict:|here.s why)",before,re.I):
         raise ValueError("predict must ask a question and keep all answers out")
@@ -118,8 +120,8 @@ def numbers(x):
 
 def assemble(record,d,source,basis,old):
     claims=" ".join(d[k] for k in ["brief","why","method","result","limit"])
-    if numbers(claims)-numbers(source):
-        raise ValueError("remove unsupported or rounded numbers in the study notes")
+    if numbers(claims)-numbers(source+" "+record["title"]):
+        raise ValueError("remove these unverified numbers from brief, why, method, result, limit: "+str(sorted(numbers(claims)-numbers(source))))
     if len((set(norm(d["result"]).split())&set(norm(source).split()))-set("the and with was of that were in to for a as an by".split()))<3:
         raise ValueError("include the specific main result")
     frames=[[d[k][n].strip() for n in ["cue","title","body"]] for k in STEPS]
@@ -139,10 +141,10 @@ def write(field,day,archive):
     old=previous(archive)
     seen={p["url"].split("doi.org/")[-1].lower() for p in LIBRARY}|{p["doi"] for ed in archive for p in ed["papers"]}
     start=day-timedelta(days=120)
-    # Source-checked corrections take precedence for the corresponding paper only.
+    # A reviewed edition can fill a missed field or correct a draft before release.
     reviewed=json.loads((ROOT/"scripts/reviewed.json").read_text())
     for doi,record in reviewed.items():
-        if record["domain"]==field and doi==record["doi"] and doi not in seen and str(start)<=record["date"]<=str(day):
+        if record.get("edition")==str(day) and record["domain"]==field and doi==record["doi"] and str(start)<=record["date"]<=str(day):
             verify(record,old)
             (ROOT/f"lesson-{field}.json").write_text(json.dumps(record,ensure_ascii=False))
             print("Checked editorial revision",field,doi)
@@ -180,8 +182,15 @@ def write(field,day,archive):
                     print("Validation withheld",p["doi"],feedback if type(exc) is ValueError and feedback.isprintable() else type(exc).__name__)
     raise RuntimeError("No checked lesson. Existing archive stays available.")
 
+def revisions(day):
+    data=json.loads((ROOT/"scripts/reviewed.json").read_text())
+    return {p["domain"]:p for doi,p in data.items() if doi==p["doi"] and p.get("edition")==str(day)}
+
 def plan(archive,day):
     done={p["domain"] for ed in archive if ed["date"]==str(day) for p in ed["papers"] if p.get("story")}
+    for k,p in revisions(day).items():
+        if not any(p in ed["papers"] for ed in archive if ed["date"]==str(day)):
+            done.discard(k)
     return [k for k in TOPICS if k not in done]
 
 def merge(archive,day,items):
@@ -190,7 +199,15 @@ def merge(archive,day,items):
     used={p["doi"] for e in archive for p in e["papers"]}
     old=previous(archive)
     added=0
+    for field,edited in revisions(day).items():
+        if edited==papers.get(field): continue
+        verify(edited,previous([e for e in archive if e["date"]!=str(day)]))
+        papers[field]=edited
+        used.add(edited["doi"])
+        old.append(edited["story"])
+        added+=1
     for item in items:
+        if item["domain"] in revisions(day): continue
         if item["doi"] in used or item["domain"] not in plan(archive,day): continue
         try:
             verify(item,old)

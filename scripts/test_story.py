@@ -4,7 +4,7 @@ from unittest.mock import patch
 from copy import deepcopy
 from io import BytesIO
 
-day=date(2026,12,29)
+day=date(2026,12,27)
 sample="The test compared learning outcomes at two schools and found higher recall in the second school. "
 p=dict(domain="learning",doi="10.9999/fixture",title="Comparing learning outcomes at two schools",date=str(day),
        authors="Example",journal="Fixture",source="Test",abstract=sample*6,pmc="PMC13")
@@ -21,7 +21,7 @@ lesson=assemble(p,d,p["abstract"],"Abstract",[])
 assert "abstract" not in lesson
 new=merge([],day,[lesson])
 assert "learning" not in plan(new,day)
-for bad in [dict(apply="He needs to stay cool, drink water, and avoid sun."),dict(result=sample*2+"98%"),dict(demo="<script>"),dict(wrong=d["right"]),dict(answer="")]:
+for bad in [dict(question="Answer: B"),dict(right="B"),dict(apply="He needs to stay cool, drink water, and avoid sun."),dict(result=sample*2+"98%"),dict(demo="<script>"),dict(wrong=d["right"]),dict(answer="")]:
     try: assemble(p,{**d,**bad},p["abstract"],"Abstract",[])
     except ValueError: continue
     raise AssertionError(bad.keys())
@@ -34,3 +34,8 @@ print("Checked evidence scope, numbers, plain text, duplicate stories, archive a
 
 for item in json.loads((ROOT/"scripts/reviewed.json").read_text()).values():
     verify(item,[])
+
+for day in {date.fromisoformat(p["edition"]) for p in json.loads((ROOT/"scripts/reviewed.json").read_text()).values()}:
+    archive=merge([],day,[])
+    assert all(k not in plan(archive,day) for k in revisions(day))
+    assert len(plan(archive,day+timedelta(days=1)))==len(TOPICS)
