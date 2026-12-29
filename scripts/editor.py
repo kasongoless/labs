@@ -1,4 +1,7 @@
 """Evidence retrieval and independent editing for Kasongoless Labs."""
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError
 import hashlib
 import json
 import re
@@ -25,13 +28,25 @@ def digits(text):
 def text(el):
     return " ".join("".join(el.itertext()).split())
 
+def download_article(endpoint):
+    for attempt,timeout in enumerate((45,75,100)):
+        try:
+            with urlopen(endpoint,timeout=timeout) as response:
+                return response.read(12_000_001)
+        except (OSError,IncompleteRead) as exc:
+            if isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504):
+                raise
+            if attempt==2:
+                raise OSError("article download failed") from exc
+            print("Retrying article download",type(exc).__name__)
+            time.sleep(5*(attempt+1))
+
 def read_article(p):
     """Never follow URLs in an article. Restrict retrieval to the repository's fixed provider."""
     if not re.fullmatch(r"PMC[0-9]+",p.get("pmc","")):
         raise ValueError("no candidate full text")
     endpoint="https://www.ebi.ac.uk/europepmc/webservices/rest/"+p["pmc"]+"/fullTextXML"
-    with urlopen(endpoint,timeout=35) as response:
-        raw=response.read(12_000_001)
+    raw=download_article(endpoint)
     if len(raw)>12_000_000 or b"<!ENTITY" in raw.upper():
         raise ValueError("unusable article XML")
     try:
@@ -188,6 +203,14 @@ def apply_edits(draft,edits):
     if clean==draft: raise ValueError("empty revision")
     return clean
 
+def check_comparisons(draft):
+    for name in ("brief","result","method","why","limit"):
+        for line in re.split(r"(?<=[.!?])\s+",draft[name].lower()):
+            if not re.search(r"\bsignificant(?:ly)?\s+(?:higher|lower|better|worse|improv\w*|increas\w*|decreas\w*|reduc\w*|gain\w*|outperform\w*|difference\w*)",line):
+                continue
+            if not re.search(r"\b(than|relative to|compared (?:to|with)|versus|vs|between|over (?:the )?baseline|from)\b",line):
+                raise ValueError("In "+name+" remove unsupported significance language or name the specific comparison and metric in the same sentence.")
+
 def edit(p,draft,article,old,assemble,ask_editor=review):
     if WRITER.split(":")[0]==REVIEWER.split(":")[0]:
         raise ValueError("independent model required")
@@ -199,6 +222,7 @@ def edit(p,draft,article,old,assemble,ask_editor=review):
         source=article[0]+"\n"+"\n".join(passages.values())
         item=None
         try:
+            check_comparisons(draft)
             item=assemble(p,draft,source,BASIS,old)
             trouble=""
             for estimate in anchors:
@@ -229,10 +253,13 @@ def edit(p,draft,article,old,assemble,ask_editor=review):
                 support={k:v for k,v in passages.items() if set(anchors)&digits(v)}
                 task=dict(title=p["title"],article_abstract=article[0],evidence=support,
                           main_findings=anchors,instruction=(
-                          "Write the brief field only. Use 45 to 65 words for beginners. For each number in main_findings, "
-                          "state which method or model actually achieved it, with the metric and dataset or population. "
-                          "Name that method using the article's own technical term, then explain it simply. "
-                          "Keep distinct experiments separate. Include the exact values from main_findings. No verdict."))
+                          "Write ONLY a short beginner summary, two or three sentences, about 45 words. "
+                          "First explain in everyday words how the researchers tested the idea. "
+                          "Spell out abbreviations for the method. Define its technical term in plain English. "
+                          "Then report the exact estimate from main_findings, naming the method that earned it, "
+                          "the metric and population. Distinguish methods. Use 'up to' for a maximum. "
+                          "Stop after the finding. No extra conclusions, marketing language, implications, "
+                          "claims of better accuracy or statistical significance. No verdict."))
                 revised["brief"]=request_editor(task,schema(brief=STR))["brief"]
             if revised==draft: raise ValueError("no effective correction")
             draft=revised

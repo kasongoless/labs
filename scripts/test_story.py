@@ -103,3 +103,17 @@ with patch("editor.request_editor",side_effect=[dict(rewrite,changes=[dict(field
     assert fixed["quiz"][0]=="Which school had higher recall?" and reviews.call_count==2
     assert set(fixed["story"]["review"]["corrected"])=={"term","question"}
 print("Verified exact quiz leak repair and fresh approval pass.")
+with patch("editor.time.sleep"),patch("editor.urlopen",side_effect=[TimeoutError(),BytesIO(xml.encode())]) as download:
+    assert read_article(p)==article and download.call_count==2
+with patch("editor.time.sleep"),patch("editor.urlopen",side_effect=TimeoutError()) as download:
+    reject(lambda:read_article(p),OSError)
+    assert download.call_count==3
+with patch("editor.time.sleep"),patch("editor.urlopen",side_effect=editor.HTTPError("test",404,"absent",{},None)) as download:
+    reject(lambda:read_article(p),OSError)
+    assert download.call_count==1
+print("Passed bounded article download retries and permanent failure checks.")
+inflated=dict(d,brief="This significantly improved the prediction accuracy.")
+reject(lambda:editor.check_comparisons(inflated))
+reject(lambda:edit(p,inflated,article,[],assemble,lambda _:approve))
+editor.check_comparisons(dict(d,result="Recall was significantly higher than in the first school."))
+print("Passed checks for significance claims with missing comparisons.")
