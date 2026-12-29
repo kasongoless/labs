@@ -39,7 +39,7 @@ const bridges={
  '10.1186/s13584-026-00803-x':'Here the authors looked back at patients’ records. Before comparing those who stayed on a unit with those transferred, ask what made each patient need a particular type of care. That starting difference could also affect later outcomes.',
  '10.3390/biomimetics11100762':'An optimiser searches through possible choices for a good combination. In a portfolio, the choices are amounts to put into different investments. Check whether the authors tested their chosen combinations on market data that had never guided the search.'
 };
-function poster(icon,i,cue,domain){
+function poster(icon,i,cue,domain,page){
  const stripes=series(22,j=>`<ellipse cx="260" cy="195" rx="${141+j*7}" ry="${105+j*6}" transform="rotate(${j*4-46} 260 195)"/>`);
  const paths=series(19,j=>`<path d="M-20 ${18*j-15} Q130 ${18*j+175} 250 ${18*j-15} T550 ${18*j-15}"/>`);
  const symbol=`<svg class="lesson-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="${Object.hasOwn(pictograms,icon)?pictograms[icon]:pictograms.book}" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -47,28 +47,30 @@ function poster(icon,i,cue,domain){
  const badge=i===2?chips.map((t,j)=>(j?'<i>↓</i>':'')+'<span>'+escapeText(t)+'</span>').join(''):escapeText(cue);
  return `<div class="poster frame-${i}" aria-hidden="true">
  <svg class="etch" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.45"><g>${i%2?paths:stripes}</g></svg>
- <div class="edition-stamp"><b>KL</b><span>${fields[domain][0]}</span></div><span class="folio">0${i+1} / 07</span>
+ <div class="edition-stamp"><b>KL</b><span>${fields[domain][0]}</span></div><span class="folio">${num(page)} / ${num(chapters.length-1)}</span>
  ${i===0||i===5?'<div class="seal">'+symbol+'</div>':i===4?'<b class="mystery">?</b>':''}
  <div class="cue" style="--letters:${Math.max(5,...chips.map(s=>s.length))}">${badge}</div></div>`
 }
-const chapters=['The hook','First principles','How it works','Worked example','Make a guess','The takeaway','Back to the paper'];
+const chapters=['Fact, analogy and explanation','Worked example','Your turn','What this means','The study'];
 function teaching(p,isDaily=false){
  const {slides,icon}=p.story||lessons[isDaily?p.term:p.id]||lessons['Following a claim back to evidence'];
  const last=isDaily?[fields[p.domain][0],p.term,p.story?p.teach:bridges[p.doi]||p.apply]:[String(p.year),p.term,p.brief];
- const frames=[...slides,last];
+ const frames=[slides[0],...slides.slice(3),last];
  const source=isDaily?'https://doi.org/'+p.doi:p.url;
+ const intro=['Fact','Analogy','Explanation'].map((label,j)=>
+  `<div class="thread-part"><h2 class="micro">${label}</h2><p>${escapeText(slides[j][2])}</p></div>`).join('');
  return `<section class="lesson" aria-label="Teach" aria-roledescription="carousel" tabindex="0">
  <div class="lesson-bar"><span class="micro"><b>01 / Teach</b> <span>· Illustrated lesson</span></span>
  <a href="${escapeText(source)}" target="_blank" rel="noopener">Original paper ↗</a>
  <button class="transcript" aria-pressed="false">Read all ↓</button></div>
- <div class="tracks">${frames.map((_,i)=>`<button aria-label="Step ${i+1}, ${chapters[i]}" data-page="${i}"></button>`).join('')}</div>
+ <div class="tracks">${frames.map((_,i)=>`<button title="${chapters[i]}" aria-label="Step ${i+1}, ${chapters[i]}" data-page="${i}"></button>`).join('')}</div>
  <div class="frames" aria-live="polite">${frames.map(([cue,title,body],i)=>{
- const [explain,reveal]=i===4?body.split('~'):[body];
- return `<div class="story-frame" role="group" aria-label="${i+1} of 7" ${i?'hidden':''}>
- ${poster(icon,i,cue,p.domain)}
- <div class="narration"><div class="micro">${num(i)} &nbsp; / &nbsp; ${chapters[i]}</div>
+ const [explain,reveal]=i===2?body.split('~'):[body];
+ return `<div class="story-frame ${i===0?'thread-intro':''}" role="group" aria-label="${i+1} of ${frames.length}" ${i?'hidden':''}>
+ ${poster(icon,i?i+2:0,cue,p.domain,i)}
+ <div class="narration">${i===0?intro:`<div class="micro">${num(i)} &nbsp; / &nbsp; ${chapters[i]}</div>
  <h2>${escapeText(title)}</h2><p>${escapeText(explain)}</p>
- ${reveal?`<details><summary>Reveal the answer</summary><p>${escapeText(reveal)}</p></details>`:''}
+ ${reveal?`<details><summary>Reveal the answer</summary><p>${escapeText(reveal)}</p></details>`:''}`}
  </div></div>`
  }).join('')}</div>
  <div class="transport"><button class="play" aria-pressed="false">▶ Play</button><span class="swipe-note"><span>Swipe</span><span> or use ← →</span></span>
@@ -84,53 +86,54 @@ function bindLesson(){
  const frames=all('.story-frame'),tracks=all('[data-page]'),play=pick('.play'),forward=pick('.forward'),prev=pick('.previous'),read=pick('.transcript');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let i=0,timer=0,playing=false,expanded=false,origin=null;
- const reveal=pick('details');
+ const reveal=pick('details'),last=frames.length-1;
+ const awaitingAnswer=()=>frames[i].contains(reveal)&&!reveal.open;
  const moveTo=el=>el.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
- const voice=readerVoice(root,stop,()=>frames[i],()=>{if(i===6)return false;show(i+1);return true},()=>expanded);
+ const voice=readerVoice(root,stop,()=>frames[i],()=>{if(i===last)return false;show(i+1);return true},()=>expanded);
  function stop(){
   voice.stop();
-  clearTimeout(timer);playing=false;play.textContent=play.disabled?'Try it first':i===6?'↻ Replay':'▶ Play';play.setAttribute('aria-pressed','false');
+  clearTimeout(timer);playing=false;play.textContent=play.disabled?'Try it first':i===last?'↻ Replay':'▶ Play';play.setAttribute('aria-pressed','false');
   tracks.forEach(b=>b.classList.remove('running'))
  }
  function run(){
   clearTimeout(timer);
-  if(i===6||(i===4&&!reveal.open)){stop();return}
+  if(i===last||(awaitingAnswer())){stop();return}
   playing=true;play.textContent='Ⅱ Pause';play.setAttribute('aria-pressed','true');
-  const duration=Math.max(6800,frames[i].innerText.trim().split(/\s+/).length*360);
+  const duration=Math.max(6800,frames[i].innerText.trim().split(/\s+/).length*410);
   tracks[i].style.setProperty('--pace',duration+'ms');tracks[i].classList.add('running');
   timer=setTimeout(()=>{if(!root.isConnected){stop();return}show(i+1);run()},duration)
  }
  function show(n){
-  i=Math.min(6,Math.max(0,n));
+  i=Math.min(last,Math.max(0,n));
   frames.forEach((f,j)=>{
    f.hidden=!expanded&&i!==j;
    tracks[j].setAttribute('aria-current',j===i?'step':'false');
    tracks[j].classList.toggle('seen',j<i);tracks[j].classList.remove('running')
   });
-  prev.disabled=i===0;forward.textContent=i===6?'Read study ↓':'Next →';
-  play.disabled=i===4&&!reveal.open;
+  prev.disabled=i===0;forward.textContent=['Example →','Try it →','Takeaway →','Study →','Read study ↓'][i];
+  play.disabled=awaitingAnswer();
   if(play.disabled)play.textContent='Try it first';
-  else if(!playing)play.textContent=i===6?'↻ Replay':'▶ Play';
+  else if(!playing)play.textContent=i===last?'↻ Replay':'▶ Play';
  }
  function select(n){
   stop();
-  if(n>6){moveTo($('.source'));return}
+  if(n>last){moveTo($('.source'));return}
   show(n);
   if(root.getBoundingClientRect().top< -75)moveTo(root)
  }
  tracks.forEach((b,j)=>b.onclick=()=>select(j));
  prev.onclick=()=>select(i-1);forward.onclick=()=>select(i+1);
- play.onclick=()=>{voice.stop();if(playing){stop();return}if(i===6)show(0);if(root.getBoundingClientRect().bottom>innerHeight)moveTo(root);run()};
+ play.onclick=()=>{voice.stop();if(playing){stop();return}if(i===last)show(0);if(root.getBoundingClientRect().bottom>innerHeight)moveTo(root);run()};
  read.onclick=()=>{
   stop();expanded=!expanded;root.classList.toggle('expanded',expanded);
   read.textContent=expanded?'Step by step ↑':'Read all ↓';read.setAttribute('aria-pressed',String(expanded));
   show(i);moveTo(root)
  };
- reveal.ontoggle=()=>{if(i===4){stop();show(i)}};
+ reveal.ontoggle=()=>{if(frames[i].contains(reveal)){stop();show(i)}};
  root.onkeydown=e=>{
   if(e.target.tagName==="SELECT"||expanded||e.altKey||e.metaKey||e.ctrlKey)return;
   if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
-   e.preventDefault();select(e.key==='Home'?0:e.key==='End'?6:i+(e.key==='ArrowRight'?1:-1));
+   e.preventDefault();select(e.key==='Home'?0:e.key==='End'?last:i+(e.key==='ArrowRight'?1:-1));
    if(e.target.matches('[data-page]'))tracks[i].focus({preventScroll:true})
   }
  };

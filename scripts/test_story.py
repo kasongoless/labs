@@ -123,3 +123,8 @@ with patch("editor.request_editor",return_value=dict(brief="Incomplete summary")
     reject(lambda:editor.corrected_brief({}))
     assert requests.call_count==2
 print("Passed bounded summary retries.")
+
+unsupported=deepcopy(d)
+unsupported["hook"]["body"]+=" An unsupported 98% claim."
+reject(lambda:assemble(p,unsupported,sample,editor.BASIS,[]))
+print("Passed opening fact source check.")

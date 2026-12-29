@@ -36,14 +36,14 @@ def ask(task,material,output,temp):
 
 EDITOR="""Write a Kasongoless Labs illustrated story for an absolute beginner in Kenya. Use only this article for study claims. Write warm conversational English for speaking. One idea per sentence. Define specialist terms before using them. Never give medical or investment advice or dangerous procedures. In every domain use an ordinary, entirely nonclinical analogy unrelated to symptoms. No invented quotations. No diagnoses, instructions for a patient, individual recommendations, market forecasts, medication, or prescriptive language. Apply must be an exercise reading data, never a real-life treatment or transaction. Keep uncertainty. No new clinical claims even in examples. Focus on what the study measured. Write a pure question for predict, with no hints or author instructions. The quiz question contains only the question. Write complete sentences for right and wrong, no letters. Never label the correct answer in the question. Avoid pressing the reader to do anything. No should, must, or need to. Use everyday nonclinical analogies for all examples. For reviews explain the breadth of the work and differences in evidence.
 headline asks a short intriguing question specific to this paper. term names the core concept. Invent a concrete everyday analogy matching this particular comparison, far from those in avoid. Name it in analogy (2 to 6 words) and choose a fitting icon. Stay with this scene.
-For EACH frame produce cue (1 to 3 poster words), title (a short lively sentence), body (45 to 65 words).
-hook: put the reader in a surprising everyday situation with stakes.
-basics: unpack the first building block, assume zero training.
-mapping: explicitly pair parts of the analogy with what researchers measured or compared.
-example: walk through a clearly imaginary mini-example step by step. Explain any arithmetic.
-predict: change one assumption. Ask the reader to predict what changes. Leave the answer out. Put the reveal and reasoning in answer (35 words).
-takeaway: explain where the analogy breaks down and what the actual study can tell us.
-brief is scene seven. In 45 words tell what was actually tested and the main outcome. Keep the example distinct.
+The opening is ONE continuous idea on one screen. The reader sees only the bodies of the first three fields together, in order. Each frame still has a short visual cue, title and body. Only hook.cue is visible in the opening. Make that cue concrete. Give each body a complete meaning without its title.
+hook: title Fact. Answer the headline directly in plain English with the specific paper finding and its scope, 20 to 40 words. No question, teaser, hypothetical example or unexplained acronym. For frameworks state the authors' idea.
+basics: title Analogy. Show exactly that relationship in ONE familiar scene, 30 to 50 words. Keep the same people and objects through the lesson.
+mapping: title Explanation. Name what the objects stand for. Walk through why the relationship works, one link at a time. Explain the essential term using what just happened in the scene, 40 to 65 words.
+example: carry that same scene forward in a clearly imaginary worked example, 45 to 65 words. Provide every input and explain each calculation in words.
+predict: change one assumption from the example. Ask one clear question. Keep the answer out. Put the reveal and reasoning in answer (35 words).
+takeaway: connect that answer back to the original fact. Explain where the analogy breaks down and what the actual study can tell us in 45 to 65 words.
+brief: in 45 words explain what the researchers actually tested and the main outcome. Keep the example distinct. Use the same vocabulary throughout. Write at least 260 words across these bodies, answer and brief.
 Then write substantial study notes. why gives the problem and its significance. method explains study type, sample or data, comparator, measurement and timeframe where reported (65 words). result explains main findings, direction, uncertainty and key numbers if available (65 words). limit explains what remains open and what further test would help (45 words). For these notes and brief use only numbers present EXACTLY in source. Preserve estimates, associations and projections. For reviews summarise reviewed evidence, never imply new experiments.
 Choose kind for the most useful deeper idea here. demo is a compact equation, mechanism chain, comparison or up to five lines of harmless pseudocode. In explain teach each term from scratch and connect it to the paper (60 words). Mark illustrative numbers explicitly. Only use relevant fields. apply gives a new practical case, a task and worked reasoning (60 words). question tests transfer to this paper, right and wrong are different plausible options, and reason explains the correct answer. No tildes."""
 
@@ -90,9 +90,9 @@ def numbers(x):
     return set(re.findall(r"\d+(?:\.\d+)?%?",x.replace(",","")))
 
 def assemble(record,d,source,basis,old):
-    claims=" ".join(d[k] for k in ["brief","why","method","result","limit"])
+    claims=" ".join(d[k] for k in ["brief","why","method","result","limit"])+" "+d["hook"]["body"]
     if numbers(claims)-numbers(source+" "+record["title"]):
-        raise ValueError("remove these unverified numbers from brief, why, method, result, limit: "+str(sorted(numbers(claims)-numbers(source))))
+        raise ValueError("remove these unverified numbers from hook.body, brief, why, method, result, limit: "+str(sorted(numbers(claims)-numbers(source))))
     if len((set(norm(d["result"]).split())&set(norm(source).split()))-set("the and with was of that were in to for a as an by".split()))<3:
         raise ValueError("include the specific main result")
     frames=[[d[k][n].strip() for n in ["cue","title","body"]] for k in STEPS]

@@ -116,3 +116,22 @@
 .lesson.expanded .audio-bar{display:none}
 @media(max-width:580px){.audio-bar{gap:6px;font-size:13px}.audio-bar .narrator{flex:1;min-width:85px}.audio-bar .listen{min-width:74px}.audio-bar select,.audio-bar button{padding:6px 5px}.sound-status:not(:empty){width:100%;margin:3px 0 12px}}
 @media print{.audio-bar{display:none}}
+
+/* Keep the claim and its interpretation in one readable column. */
+.thread-intro .narration{padding:clamp(24px,3vw,44px);align-self:center}
+.thread-intro .thread-part h2{font:600 12px/1.25 Mono,monospace;letter-spacing:.105em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.thread-part+.thread-part{border-top:1px solid #333942;margin-top:18px;padding-top:18px}
+.thread-intro .thread-part p{font-size:clamp(17px,1.33vw,21px);line-height:1.46;margin:0;color:#e5e8ec}
+.thread-intro .thread-part:first-child p{font-weight:700;color:white;font-size:clamp(20px,1.65vw,26px);line-height:1.32;letter-spacing:-.022em}
+@media(min-width:731px){.lesson .thread-intro{grid-template-columns:36% minmax(0,1fr)}}
+@media(max-width:730px){
+ .thread-intro .poster{height:112px;min-height:112px;flex-direction:row;gap:20px}
+ .thread-intro .seal{width:64px;height:64px;margin:0}
+ .thread-intro .edition-stamp{display:none}
+ .thread-intro .folio{top:4px;right:5px;font-size:10px;line-height:1;padding:3px}
+ .thread-intro .cue{max-width:62%;font-size:min(6.5cqw,calc(86cqw / var(--letters)))}
+ .thread-intro .narration{padding:20px}
+ .thread-part+.thread-part{margin-top:15px;padding-top:15px}
+ .lesson .transport .forward{font-size:14px;padding-inline:10px}
+}
+

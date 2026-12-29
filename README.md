@@ -16,9 +16,9 @@ Each of five domains has six original plain-English guides, from foundational id
 
 ## Teach
 
-Each paper opens with a seven-part story. Start with an everyday puzzle, learn the vocabulary, see how it works, follow a worked example, make a prediction, check the takeaway and return to the research. Swipe, use the arrow keys, select a progress segment or choose **Read all**. Play waits for the reader at the prediction. Open the answer and press Play again to continue. Motion respects the device’s reduced-motion preference.
+Each lesson opens with three short paragraphs that stay together on screen and in narration. **Fact** answers the headline. **Analogy** makes that relationship familiar. **Explanation** maps the example back to the finding. A worked example, prediction, takeaway and study summary follow. Use the arrow keys, swipe or choose Read all. Playback pauses for the prediction.
 
-The guides in `lessons.js` and the original five discoveries in `launch.js` have individual stories. Later daily lessons travel with the paper in `daily.json`. Each frame contains a visual cue, a title and an explanation. Step five separates the question from its answer with a tilde. Step seven uses the summary. Older records without an individual story can still open a research-method lesson.
+The first three stored slide bodies form the opening. Their titles are hidden. The fifth body separates its prediction from its reveal with a tilde. The final screen uses the study summary. The library loads the 30 guides from lessons.js, the first daily edition and revised scenes for December 29 from launch.js, and subsequent stories from daily.json.
 
 **Listen** follows the illustrated steps, pauses for the prediction and stops on navigation. Reveal the answer and choose Listen again to hear it and continue. Choose a device voice, an available online voice or an optional neural voice. Device speech depends on browser support. Some system voices use a remote service. The two Kokoro voices run in the browser after an optional first download of roughly 100 MB from jsDelivr and Hugging Face. They use the Apache-2.0 Kokoro model and kokoro-js. No audio files are committed. `voice.js` handles playback and `teach.js` handles navigation.
 

@@ -4,34 +4,34 @@ const lessons = {
   "icon": "chat",
   "slides": [
    [
-    "Which bank?",
-    "“Meet me at the bank.”",
-    "You’ve put on your shoes. Your friend sends one more text. “Bring the fishing rods.” Suddenly you know where to go. Which part of that second message changed the picture in your head?"
+    "Reading clues",
+    "Fact",
+    "A Transformer is a type of AI that can use clues from far away in a sentence to work out what a word means. This way of connecting words is called self-attention."
    ],
    [
-    "Context",
-    "A word borrows meaning.",
-    "The words around “bank” help you choose between a place with money and the edge of a river. Those surrounding clues are called context. A computer first turns the words, or pieces of them, into lists of numbers it can compare."
+    "Analogy",
+    "Analogy",
+    "A friend texts, “Meet me at the bank and bring your fishing rods.” You probably picture a river. Change “fishing rods” to “deposit slip” and you picture a different place."
    ],
    [
-    "Question > Match > Message",
-    "Imagine a group chat.",
-    "“Bank” asks the chat for help. Each word has a label saying what it knows and a message to pass along. “Fishing” has a useful label. Its message gets a bigger say. Researchers call those three jobs query, key and value."
+    "Explanation",
+    "Explanation",
+    "“Bank” stays the same. The clue that helps you interpret it changes. The model gives each clue a weight, meaning how much it contributes to the new description of “bank”. A stronger clue has more influence on that description."
    ],
    [
-    "8 out of 10",
-    "Give the clues ten votes.",
-    "Imagine “fishing” gets eight votes and “meet” gets two. The computer mixes eight parts of one message with two of the other. Those shares are attention weights. During training, the computer adjusts how it assigns them by practising on many examples."
+    "8 in 10",
+    "Which word gets more weight?",
+    "Imagine the model has ten votes to share between “fishing” and “meet”. It gives eight to “fishing” and two to “meet”. In this simplified example, “fishing” has four times as much influence on the description of “bank”."
    ],
    [
-    "Your turn",
-    "Now swap the second text.",
-    "“Bring your deposit slip.” Where would you go? Which word did the most work?~A financial bank is the better bet. “Deposit” changes which meaning fits. The original word stayed exactly the same."
+    "New clue",
+    "Your friend changes the plan.",
+    "The new message says, “Meet me at the bank to cash this cheque.” Which word would you give the most weight when deciding where to go?~“Cheque” is the strongest clue to a financial bank. It can guide the meaning of “bank” even though several words separate them."
    ],
    [
-    "Many heads",
-    "Several chats run at once.",
-    "One group could track places while another links an action to the person doing it. Each parallel calculation is called a head. Real heads learn their own patterns. The chat is an analogy, and the numbers alone cannot tell us exactly why the model chose a translation."
+    "Several views",
+    "One word can carry several clues.",
+    "“Cheque” helps you find the place. “Me” helps you work out whom to meet. A Transformer can calculate several sets of weights at once. Each calculation is called an attention head. The model learns its own patterns, so a head may track several kinds of clues."
    ]
   ]
  },
@@ -39,24 +39,24 @@ const lessons = {
   "icon": "ticket",
   "slides": [
    [
-    "The missing bit",
-    "Your receipt got wet.",
-    "A drop of rain erased one word. “Please keep this ___ for a refund.” You can probably fill the gap. Now imagine the paper also lost the words after the blank. How much harder would the guess be?"
+    "Missing words",
+    "Fact",
+    "An AI system called BERT learned about language by trying to recover missing pieces of text. It could use clues on both sides of a gap."
    ],
    [
-    "Both sides",
-    "The ending gives you a clue.",
-    "“Please keep this” could end with a secret, a key or a receipt. “For a refund” narrows the possibilities. Reading clues from both directions is what the word bidirectional means in this paper."
+    "Analogy",
+    "Analogy",
+    "A ticket gets wet. You can still read “One ___ to Kisumu, window seat please.” The destination helps, but the words after it make a ticket for travel especially likely."
    ],
    [
-    "Hide > Guess > Check",
-    "Turn damage into a lesson.",
-    "Take a sentence you already have. Cover a word and let a model guess. You know the answer because you covered it yourself. Compare the guess with the original and adjust the model. That is a training exercise you can repeat without hiring someone to write every question."
+    "Explanation",
+    "Explanation",
+    "The wet patch stands for a word the researchers deliberately hid. Because they kept the original sentence, they could check the model’s guess. Each mistake gave the model information it could use to improve its next guess."
    ],
    [
     "15 in 100",
-    "What exactly gets hidden?",
-    "The model works with tokens, small pieces of text. Imagine a page of 100 tokens. The team picked about 15 as targets. Most were covered, a few were replaced, and a few stayed visible. The task was to recover the originals."
+    "How did BERT practise?",
+    "Think of a page containing 100 pieces of text. A piece can be a word or part of a word. Researchers selected about 15 pieces as targets. They hid most of those, changed some and left a few visible. BERT tried to recover each original piece."
    ],
    [
     "Your turn",
@@ -74,24 +74,24 @@ const lessons = {
   "icon": "receipt",
   "slides": [
    [
-    "No manual",
-    "Can you finish this order?",
-    "A café writes “tea with milk” as T+M and “coffee with sugar” as C+S. A customer orders tea with sugar. You probably know what to write even though nobody gave you a list of rules."
+    "The order pad",
+    "Fact",
+    "A text generator called GPT-3 sometimes did better on a new task when it saw a few solved examples in the question. Its stored settings stayed the same."
    ],
    [
-    "T + S",
-    "The examples carried a pattern.",
-    "You worked out that the first letter names a drink, the next names the extra, and a plus joins them. This works because you already know letters, drinks and patterns. A language model also arrives with a lot of earlier practice."
+    "Analogy",
+    "Analogy",
+    "It’s your first shift at a café. The order pad says T+M for tea with milk and C+S for coffee with sugar. When someone asks for tea with sugar, you write T+S."
    ],
    [
-    "Example > Pattern > Reply",
-    "Leave a note on the counter.",
-    "The text you give the model is its prompt. Think of it as a note the model can look at while replying. In-context learning means examples on that note guide the current answer. The examples do not have to change the model’s stored settings."
+    "Explanation",
+    "Explanation",
+    "The order pad is the prompt, the text the model can see while answering. The two orders show a pattern it can continue. This is called in-context learning. It works only as far as the examples make the rule clear."
    ],
    [
-    "0 · 1 · 3",
-    "How many examples help?",
-    "Give a model just the instruction and you have a zero-shot test. Show one completed order and it becomes one-shot. Add a handful and it is few-shot. The fair comparison uses the same new order each time, so only the help has changed."
+    "Two examples",
+    "What did the pad teach you?",
+    "Cover both completed orders and try writing tea with sugar. Now uncover T+M. You can infer the code for tea, but sugar is still a guess. Uncover C+S and you can combine two clues to write T+S. Each added example narrows the possibilities."
    ],
    [
     "Your turn",
@@ -99,9 +99,9 @@ const lessons = {
     "Coffee and cocoa both begin with C. Can the model know your café’s special code for cocoa from the first two orders?~No. Several rules fit the examples. Add an order showing the code for cocoa, then test it with a different extra."
    ],
    [
-    "Fresh order",
-    "Performance can be temporary.",
-    "Take the note away and ask again. If the answer changes, the note was doing some of the work. The researchers compared these different amounts of help across many tasks, keeping the model’s stored settings fixed for each test."
+    "New order",
+    "Take the pad away.",
+    "A model given no examples is in a zero-shot test. One example makes it a one-shot test. A handful makes it a few-shot test. Comparing the same order with and without the pad shows how much the examples helped on that particular task."
    ]
   ]
  },
@@ -109,19 +109,19 @@ const lessons = {
   "icon": "book",
   "slides": [
    [
-    "Open book",
-    "The timetable changed yesterday.",
-    "Your friend knows last term’s bus times by heart. The station clerk checks the new timetable. Both confidently say a time. Before running for the bus, what would you ask the clerk to show you?"
+    "A timetable",
+    "Fact",
+    "A language model can look up relevant passages before it writes an answer. The researchers tested whether this helped it answer factual questions."
    ],
    [
-    "Two memories",
-    "Remembering and looking up.",
-    "A language model is a computer program trained to predict pieces of text. Its earlier training shapes how it answers. You can also give it an outside library. Finding a relevant passage in that library is called retrieval."
+    "Analogy",
+    "Analogy",
+    "You ask when the Sunday bus leaves. The booking clerk finds the right route in a timetable, follows the Sunday row and reads out the time."
    ],
    [
-    "Ask > Find > Write",
-    "Follow the clerk’s finger.",
-    "You ask for the last bus to Kisumu. The clerk finds a page, chooses the right route, and reads the departure aloud. In a retrieval-augmented system, one part finds useful passages. Another writes an answer using those passages and its earlier training."
+    "Explanation",
+    "Explanation",
+    "Finding the timetable is retrieval. Turning the row into a reply is generation. The model does both. It can fetch the wrong page or misread the right one, so checking the page and checking the reply are two different jobs."
    ],
    [
     "2 pages",
@@ -144,19 +144,19 @@ const lessons = {
   "icon": "box",
   "slides": [
    [
-    "Small suitcase",
-    "Pack a wardrobe in one bag.",
-    "You need outfits for a week. Instead of packing seven heavy coats, take one coat and a set of light, interchangeable layers. Now imagine the coat itself can travel in a vacuum bag. Those are two separate ways to save space."
+    "Fewer colours",
+    "Fact",
+    "Researchers used a method called QLoRA to adapt a text generator using much less computer memory. It kept a compact copy of the model fixed and trained a small set of extra adjustments."
    ],
    [
-    "Stored numbers",
-    "What makes a model heavy?",
-    "A trained language model contains many adjustable numbers called weights. A computer stores them using tiny switches called bits. More bits allow more distinct codes. A model with billions of weights can fill a graphics card’s working memory before you even begin changing it."
+    "Analogy",
+    "Analogy",
+    "Imagine storing a large painting as a picture with just sixteen colours. To make a night version, you put a thin tinted sheet over it. You can adjust the tint while leaving the original picture alone."
    ],
    [
-    "Compress > Freeze > Adapt",
-    "Pack the coat. Change the layers.",
-    "Quantisation stores weights using a smaller set of codes. Freezing means leaving those base weights unchanged while training. An adapter is a small set of extra numbers that learns a change to the model’s behaviour, like fitting the outer layer to a new climate."
+    "Explanation",
+    "Explanation",
+    "The limited palette stands for quantisation, storing each of many numbers with fewer possible values. The adjustable sheet stands for the adapter, the small part that learns the new task. Space saved on the picture leaves room to work on the sheet."
    ],
    [
     "16 codes",
@@ -179,19 +179,19 @@ const lessons = {
   "icon": "mixer",
   "slides": [
    [
-    "Two knobs",
-    "The DJ has a problem.",
-    "Two microphones are open. One picks up the singer, the other the crowd. You can change how much of each you hear. But during a quiet moment both pick up unwanted chatter. What if all you have is a balance knob?"
+    "Two controls",
+    "Fact",
+    "A language model can choose which clues to combine and then control how much of that combined information it passes on. Researchers call the second control a gate."
    ],
    [
-    "The blend",
-    "A mix has to add up.",
-    "In a language model, attention combines clues from pieces of text. Each clue gets a share of the mix. The usual shares add to one, meaning the entire mix is allocated. Even when every clue is weak, the system has to spread those shares somewhere."
+    "Analogy",
+    "Analogy",
+    "At a concert, one microphone picks up the singer and another picks up the crowd. You balance the two, then turn down the master volume during a quiet passage."
    ],
    [
-    "Clues > Mix > Volume",
-    "Add a master volume knob.",
-    "A head is one little mixing operation inside the model. A gate is a learned control that can turn down what comes out of that operation. The question the model is dealing with helps determine how far the gate opens."
+    "Explanation",
+    "Explanation",
+    "Balancing the microphones is like attention, which decides how much each clue contributes. In this example the gate works like the master volume. It can quiet the entire mixture even when the balance between the clues is already right."
    ],
    [
     "25%",
@@ -204,9 +204,9 @@ const lessons = {
     "Can the master volume alone remove the crowd while leaving the singer at full strength?~No. It scales both together in this example. To change their relative shares you would adjust the original balance."
    ],
    [
-    "First token",
-    "Why inspect the first word?",
-    "A token is a piece of text. Some heads gave the first token a surprisingly large share even when it carried little useful information. Researchers call that an attention sink. They tested whether a gate changed this pattern and whether the models did better on longer passages."
+    "First word",
+    "What happens to an over-loud clue?",
+    "Sometimes the first piece of text gets a large share of attention even when it carries little useful information. Think of a microphone that dominates the mix. In the model the researchers tested, adding gates reduced the share going to that first piece. The model could still make mistakes."
    ]
   ]
  },
@@ -214,19 +214,19 @@ const lessons = {
   "icon": "gauge",
   "slides": [
    [
-    "Dashboard",
-    "One warning light. Then three.",
-    "Your car still moves. The temperature gauge is climbing, the battery light flickers and the engine sounds different. Each clue seems small. Together they change how urgently you want someone to look under the bonnet."
+    "One warning",
+    "Fact",
+    "In a study of hospital admissions, people with higher early warning scores were more likely to become seriously ill. The score combined several bedside measurements into one number."
    ],
    [
-    "A vital sign",
-    "What can you measure at a bedside?",
-    "A vital sign is a measurement such as how fast someone breathes or how quickly their heart beats. A change can be a clue that the person is becoming unwell. People can have similar readings for very different reasons."
+    "Analogy",
+    "Analogy",
+    "Picture a dashboard with gauges for engine heat, battery charge and oil pressure. Each gauge adds points when its reading moves away from the usual range. A single warning light shows the total is high."
    ],
    [
-    "Observe > Score > Add",
-    "Build a shared language.",
-    "Imagine a dashboard that gives each unusual reading a number of points. Add the points and you get a score that a colleague can quickly understand. The Modified Early Warning Score, or MEWS, combines several observations in this way."
+    "Explanation",
+    "Explanation",
+    "The gauges stand for measurements such as pulse and breathing rate. The points form the Modified Early Warning Score, or MEWS. Different readings can add up to the same score, so the total alone cannot explain the cause of a warning."
    ],
    [
     "2 + 1 + 1",
@@ -240,7 +240,7 @@ const lessons = {
    ],
    [
     "Risk ≠ cause",
-    "There are two studies here.",
+    "Two questions about one score.",
     "First ask whether people with higher scores more often experience a serious event. Then ask whether showing the score and responding differently improves outcomes. The paper below asks the first question. The car points above are invented and have no clinical use."
    ]
   ]
@@ -249,19 +249,19 @@ const lessons = {
   "icon": "list",
   "slides": [
    [
-    "Sound check",
-    "Everyone thought someone else did it.",
-    "The microphones work. The speaker is on. The wedding starts, and no sound reaches the back row. The team tested every part separately. Nobody checked whether someone at the back could actually hear."
+    "A shared pause",
+    "Fact",
+    "Across eight hospitals, complications fell from 11 in every 100 operations to 7 in every 100 after teams introduced a surgical checklist. Other changes could have contributed."
    ],
    [
-    "Shared pause",
-    "A checklist puts work in the open.",
-    "A checklist is a short set of checks at a specific moment. One person asks. Another confirms. Anyone who knows a step has been missed gets a chance to speak while there is time to fix it."
+    "Analogy",
+    "Analogy",
+    "Before each concert, the crew starts pausing together to check the microphones and speakers. Fewer shows have sound problems. The venue also bought new speakers that month."
    ],
    [
-    "Ask > Confirm > Continue",
-    "Listen for the missing answer.",
-    "Imagine a sound technician asking the person in the last row for a thumbs-up before the first speech. The value comes from getting an answer. In an operating room, a team can similarly pause to confirm important details together."
+    "Explanation",
+    "Explanation",
+    "The sound check stands for the surgical checklist. The new speakers stand for anything else that changed over time. Counting problems before and after tells us how much changed. To isolate the checklist’s contribution, we also need a fair comparison."
    ],
    [
     "10 → 6",
@@ -284,19 +284,19 @@ const lessons = {
   "icon": "shield",
   "slides": [
    [
-    "Half of what?",
-    "“We cut breakages in half.”",
-    "Two couriers make that promise. One used to break two packages in every hundred. The other broke forty. Would the promise save the same number of parcels if you sent a hundred with each company?"
+    "Out of 100",
+    "Fact",
+    "In a trial of patients at risk of serious bleeding after injury, 16.0% given a dummy treatment died, compared with 14.5% given a medicine called tranexamic acid. The difference was 1.5 percentage points."
    ],
    [
-    "Risk",
-    "Start with the total at stake.",
-    "Risk means the chance of a particular event during a stated period. In this example we count damaged parcels out of all parcels delivered this month. A fair comparison needs the same definition of damage and a comparable period."
+    "Analogy",
+    "Analogy",
+    "Two couriers each say they have halved breakages. For every hundred parcels, one used to break two and the other broke forty. Would their customers see the same number of parcels saved?"
    ],
    [
-    "Count > Divide > Compare",
-    "Use two ways to describe change.",
-    "Absolute change asks how many fewer events happened per hundred. Relative change compares the drop with the old rate. Both are useful. If you hear only the relative change, you are missing the starting point."
+    "Explanation",
+    "Explanation",
+    "Halving describes the change relative to where each courier started. Counting parcels saved per hundred gives the absolute change. The same distinction applies to the trial. Subtracting 14.5 from 16 gives the absolute gap in deaths per hundred participants."
    ],
    [
     "1 versus 20",
@@ -304,9 +304,9 @@ const lessons = {
     "The first courier goes from two broken parcels to one. The second goes from forty to twenty. Each cut breakages by half. For every hundred deliveries, one company saved one parcel while the other saved twenty."
    ],
    [
-    "Your turn",
-    "A third courier goes from 8 to 6.",
-    "Is that a two per cent reduction or a twenty-five per cent reduction? Work out the difference and the fraction separately.~Two fewer per hundred means two percentage points. Divide the two saved by the eight originally damaged to get a 25% relative reduction."
+    "8 down to 6",
+    "A third courier improves.",
+    "Eight parcels in every hundred used to break. Now six break. How many parcels did the courier save per hundred, and what fraction of the original breakages did that prevent?~Two fewer per hundred is a drop of two percentage points. Divide those two by the original eight breakages. That is a quarter, or a 25% relative reduction."
    ],
    [
     "Fair groups",
@@ -319,19 +319,19 @@ const lessons = {
   "icon": "bell",
   "slides": [
    [
-    "Smoke alarm",
-    "The alarm rings every breakfast.",
-    "It wakes you every time toast burns. Everyone complains it is too sensitive. Then a real fire starts in the hallway and the alarm stays quiet. Can a detector ring too often and still miss most fires?"
+    "Missed alarms",
+    "Fact",
+    "Sepsis is a life-threatening response to infection. In one hospital test, a warning system missed most sepsis cases at the alert setting researchers studied. It also raised many alerts for people who did not meet the study’s definition of sepsis."
    ],
    [
-    "Two questions",
-    "Start with the real fires.",
-    "First list every fire, including the ones nobody heard an alarm for. What fraction triggered a warning? That fraction is sensitivity. Now list every warning. What fraction corresponded to a fire? That is a different question with a different starting list."
+    "Analogy",
+    "Analogy",
+    "A smoke alarm goes off whenever someone burns toast. You hear it almost every day. Later you learn that several actual fires started without setting it off."
    ],
    [
-    "Event > Alarm > Check",
-    "Make two lists on paper.",
-    "A hospital prediction system gives a score. Above a chosen cut-off it can raise an alert. To evaluate it, researchers also need a way of deciding who actually had the condition. Otherwise the alarm would be grading its own homework."
+    "Explanation",
+    "Explanation",
+    "A fire stands for a real case. A ring stands for an alert. To count missed cases, start with all the fires. To find out how often a warning was useful, start with all the rings. Those two counts answer different questions."
    ],
    [
     "10 fires",
@@ -339,9 +339,9 @@ const lessons = {
     "In an imaginary building, ten fires occur. The alarm catches three and misses seven. It also rings seventeen times for toast. You heard twenty alarms. Only three of those twenty were linked to fires. Meanwhile seven real fires made no sound."
    ],
    [
-    "Your turn",
-    "Which fraction measures sensitivity?",
-    "Is it three out of ten or three out of twenty? Decide which people or events you would put on your first list.~Three out of ten. Start with the actual fires. Three out of twenty answers how often an alarm was correct."
+    "10 fires",
+    "How many fires did the alarm catch?",
+    "The alarm rang twenty times. Ten fires actually happened. Only three of those fires set it off. To measure the share of real fires detected, would you divide three by ten or three by twenty?~Three divided by ten gives 30%. That measure is called sensitivity. Three divided by twenty tells you something else. Only 15% of the rings corresponded to a fire."
    ],
    [
     "New building",
@@ -354,19 +354,19 @@ const lessons = {
   "icon": "timer",
   "slides": [
    [
-    "Fast replies",
-    "Does a fast reply fix a delivery?",
-    "A shop finds that customers who get a reply within ten minutes receive their parcels sooner. The manager considers rewarding quick replies. Before spending money, you ask what the warehouse looked like on those days."
+    "Busy shifts",
+    "Fact",
+    "Sepsis is a dangerous response to infection. In the TREWS study, patients were less likely to die in hospital when clinicians confirmed a sepsis alert sooner. The study could not establish how much of that difference came from faster confirmation itself."
    ],
    [
-    "Two moving things",
-    "A link is a starting point.",
-    "When two things tend to happen together, researchers call it an association. One may affect the other. They might also share a cause. Discovering which explanation fits changes what you would try to improve."
+    "Analogy",
+    "Analogy",
+    "A restaurant finds that orders arrive sooner when staff reply quickly. On shifts with more staff, someone can answer the phone immediately and more riders are free to deliver."
    ],
    [
-    "Staff > Reply + delivery",
-    "Look at the shift roster.",
-    "On a well-staffed day someone can reply quickly and someone else can pack the order. A shortage can delay both. Staffing is a possible confounder, a third factor that can make the link between replies and delivery misleading."
+    "Explanation",
+    "Explanation",
+    "Extra staff can speed up both the reply and the delivery. A factor that influences both sides of a comparison is called a confounder. In the hospital, differences in patients or working conditions could also help explain the link between response time and outcomes."
    ],
    [
     "8 versus 4",
@@ -389,24 +389,24 @@ const lessons = {
   "icon": "clock",
   "slides": [
    [
-    "Extra visits",
-    "Why did the mechanic come back?",
-    "Two cars have identical final readings. One was checked once. The other drew the mechanic back five times in an hour. Even without the earlier numbers, you might wonder what kept pulling the mechanic back."
+    "Extra checks",
+    "Fact",
+    "A hospital study tested a warning based on patterns in nurses’ notes. Units using it had a lower rate of death over time and more unexpected transfers to intensive care."
    ],
    [
-    "A second clue",
-    "The pattern leaves a trace.",
-    "A clinical record can tell you what someone measured and when they recorded it. Extra observations can reflect a nurse’s concern. A computer can learn patterns in those entries by comparing earlier records with what happened afterwards."
+    "Analogy",
+    "Analogy",
+    "A mechanic goes back to the same vehicle three times in an hour. Each reading looks ordinary. The supervisor notices the repeated visits and asks what prompted another look."
    ],
    [
-    "Notice > Record > Display",
-    "How can a note become a signal?",
-    "Imagine lining up the times of checks as dots on a clock. Several close dots might deserve attention. CONCERN uses patterns in nursing records to estimate risk. The trial asked what changes when that estimate becomes visible to a care team."
+    "Explanation",
+    "Explanation",
+    "The visits stand for extra checks that can show up in nursing records. The warning used patterns in how nurses documented care as clues to concern. Because colleagues share information, researchers assigned whole units to use the warning or continue usual care."
    ],
    [
-    "Two teams",
-    "Why assign a whole ward?",
-    "Suppose half the staff at one garage receive a new warning display. They share a desk and discuss cars all day. Advice can easily reach the other half. Assigning whole garages to different conditions makes that mixing less likely."
+    "Two garages",
+    "Why give a whole team the same display?",
+    "Two mechanics at one garage share a desk. If one has a screen showing repeated checks, they may tell the other what it says. Now the comparison is muddled. Giving the display to one whole garage and comparing it with another reduces this mixing."
    ],
    [
     "Your turn",
@@ -424,19 +424,19 @@ const lessons = {
   "icon": "umbrella",
   "slides": [
    [
-    "Rainy day",
-    "Two stalls. One bad Tuesday.",
-    "You own a stall selling cold juice. A week of rain sends sales tumbling. A friend suggests opening a second juice stall next door. You would have twice as many stalls. Would you have twice the protection?"
+    "Rainy days",
+    "Fact",
+    "Two investments that swing widely on their own can form a steadier pair if their gains and losses tend to offset each other."
    ],
    [
-    "A portfolio",
-    "A collection can behave differently.",
-    "A portfolio is a collection of investments. A return measures how much an investment gains or loses compared with its starting value. Returns change over time. One way to describe risk is to measure how widely those returns swing around their average."
+    "Analogy",
+    "Analogy",
+    "You run a juice stall and an umbrella stall. Sunshine brings a queue for juice. When it rains, the queue moves to the umbrellas. At closing time you put both tills into one cashbox."
    ],
    [
-    "Rain > Juice ↓ > Umbrellas ↑",
-    "Give the second stall another job.",
-    "An umbrella seller might have a good day when the juice stall struggles. Covariance measures whether two results tend to sit above their own averages together, below together, or on opposite sides. Opposite movements can soften a bad day."
+    "Explanation",
+    "Explanation",
+    "The combined cashbox is your portfolio. What matters is how the two sets of sales move together. Covariance measures that tendency. When one usually falls as the other rises, the total can change less than either business alone."
    ],
    [
     "KSh 1,000",
@@ -459,24 +459,24 @@ const lessons = {
   "icon": "boat",
   "slides": [
    [
-    "High tide",
-    "Every boat just moved.",
-    "A wave lifts every boat in the harbour. One boat also rocks because somebody jumps aboard. If you want to know which boat is most sensitive to the waves, how do you separate the two movements?"
+    "Shared waves",
+    "Fact",
+    "Owning many different shares can soften a loss at one company. It offers less protection when the same shock hits the whole market."
    ],
    [
-    "The market",
-    "First choose a reference.",
-    "An investment’s return is its gain or loss relative to its starting value. A market index combines many investments into one reference. We can compare changes in a single investment with the ups and downs of that reference over the same dates."
+    "Analogy",
+    "Analogy",
+    "A fleet of boats shares a harbour. A passenger shifting seats rocks just one boat. A passing ferry sends a wave across the whole fleet, although some boats rock more than others."
    ],
    [
-    "Market > Shared move > Extra move",
-    "Separate the wave from the passenger.",
-    "A piece of company news may affect one business. A broad economic change can affect many at once. Holding many companies can soften isolated surprises. The shared movement can remain, just as adding more boats does not stop the tide."
+    "Explanation",
+    "Explanation",
+    "Each boat stands for a share. The wave stands for a market movement. Beta describes how strongly a share tends to move with the market. A boat can wobble a lot for its own reasons and still respond very little to the wave."
    ],
    [
     "β = 1.5",
-    "Meet beta, the sensitivity number.",
-    "Suppose a one-point rise in the market’s return above a low-risk reference usually goes with a 1.5-point rise in a share’s equivalent return. We would describe that fitted sensitivity as a beta of 1.5. Individual days can stray far from it."
+    "How big is the response?",
+    "Imagine a wave lifts a floating platform by ten centimetres and a small boat typically moves fifteen. That ratio is 1.5. In a similar way, a share with a beta of 1.5 tends to move about one and a half points for each point of market movement, after accounting for a low-risk return."
    ],
    [
     "Your turn",
@@ -494,19 +494,19 @@ const lessons = {
   "icon": "basket",
   "slides": [
    [
-    "Same basket?",
-    "Two shops. The same bill.",
-    "One shop sells mandazi. Another sells bread. They look like different businesses until the price of flour jumps. Suddenly both owners have the same problem. How many shared ingredients are hiding inside a collection of investments?"
+    "Shared bets",
+    "Fact",
+    "Two funds can own different shares and still rise and fall together. The researchers found that company size was one clue to these shared movements."
    ],
    [
-    "Shared ingredients",
-    "That common influence is a factor.",
-    "A factor is a pattern that helps explain why many investments move together. A portfolio is simply a collection of holdings. Two funds with different names can respond similarly if both lean heavily on the same kind of company."
+    "Analogy",
+    "Analogy",
+    "Two market traders sell different fruit. One sells mangoes and one sells bananas, but both depend on the same delivery truck. When that truck breaks down, both lose sales."
    ],
    [
-    "Group > Compare > Track",
-    "Make the pattern visible.",
-    "Imagine tracking bakeries and fruit stalls every month. Subtract the average change in fruit sales from the change in bakery sales. That difference is a spread. If it moves with a shop’s earnings repeatedly, you have a clue about what the shop is exposed to."
+    "Explanation",
+    "Explanation",
+    "The truck represents a shared influence, called a factor. If both funds favour smaller companies, a strong month for small companies can lift both funds. Comparing smaller companies with larger ones helps reveal that common exposure."
    ],
    [
     "6 points",
@@ -529,19 +529,19 @@ const lessons = {
   "icon": "pie",
   "slides": [
    [
-    "Four tills",
-    "Would you move every cashier?",
-    "One checkout served the most people yesterday. You move most of today’s staff there. Then you discover yesterday’s crowd arrived through a side entrance that opens only on Fridays. A precise count led to a shaky decision."
+    "Equal shares",
+    "Fact",
+    "In the comparisons in this paper, no sophisticated investment rule consistently beat splitting money equally among all the options."
    ],
    [
-    "An estimate",
-    "Yesterday is only one sample.",
-    "A sample is a slice of the information you wish you had. An estimate is your best guess from that slice. The gap between your guess and the underlying quantity is estimation error. A larger spreadsheet can still be missing the busiest days."
+    "Analogy",
+    "Analogy",
+    "You have four tills to staff. Last Saturday one had a long queue, so this week you send most staff there. A different entrance opens, and now the queue forms at another till."
    ],
    [
-    "Estimate > Choose > Test",
-    "A computer can amplify a tiny edge.",
-    "An optimiser tries many ways to divide a fixed amount and chooses the best according to a rule. If one investment looks slightly better by accident, the program may give that accident a very large share of the money."
+    "Explanation",
+    "Explanation",
+    "Last Saturday’s queues stand for past investment data. Using them to decide where to put money means relying on estimates that can be wrong. An equal split makes fewer guesses. The researchers tested what happened after each allocation was chosen."
    ],
    [
     "1 ÷ 4",
@@ -564,19 +564,19 @@ const lessons = {
   "icon": "coin",
   "slides": [
    [
-    "Lucky streak",
-    "One person flipped ten heads.",
-    "At a market, a stranger flips a coin ten times and gets heads every time. Impressive. Then you notice a thousand other people flipping coins behind the camera. Would you still call the stranger a magician?"
+    "Lucky streaks",
+    "Fact",
+    "The more trading ideas researchers test, the more likely they are to find a convincing result by chance. The number of attempts matters when judging the winner."
    ],
    [
-    "A fair coin",
-    "Start with one attempt.",
-    "A fair coin has a one-in-two chance of heads on each independent flip. For two heads in a row, multiply a half by a half. That gives one in four. Keep halving for ten flips and a particular person’s chance is one in 1,024."
+    "Analogy",
+    "Analogy",
+    "A friend sends a video of ten heads in a row. Then you learn that a stadium full of people flipped coins and only the longest streak was filmed."
    ],
    [
-    "Many tries > Best run > Headline",
-    "Now bring the crowd back.",
-    "With 1,024 independent people trying, you expect about one perfect run on average. Some crowds will have none, some several. Showing only the winner hides how many opportunities luck had to produce that clip."
+    "Explanation",
+    "Explanation",
+    "Each person stands for a different idea being tested. Even with fair coins, someone can get an impressive streak. When we see only the winning chart, we lose the information we need to judge how surprising the result really was."
    ],
    [
     "5 in 100",
@@ -599,24 +599,24 @@ const lessons = {
   "icon": "bridge",
   "slides": [
    [
-    "Last matatu",
-    "Can you still make the connection?",
-    "Your matatu arrives at 8:55. The last connecting bus leaves at 9:00. The route planner says you can make it. Now move the arrival time six minutes later. A small delay just changed the whole journey."
+    "Two orchards",
+    "Fact",
+    "A small change in a forecast can make a carefully calculated investment plan impossible to achieve. The paper examined which assumptions made plans most sensitive to change."
    ],
    [
-    "Room to move",
-    "That is what fragility feels like.",
-    "A plan is fragile when a small, believable change in what you assumed produces a large change in what you must do. Sensitivity analysis means changing those assumptions on purpose and measuring the consequences before relying on the plan."
+    "Analogy",
+    "Analogy",
+    "You have two kinds of orchard and want an average of seven crates per plot. One kind produces more fruit. To keep the farm diverse, you set a limit on how much land it can occupy."
    ],
    [
-    "Inputs > Rules > Plan",
-    "Give a computer the same problem.",
-    "A portfolio rule takes estimates of what investments might earn. It also takes constraints, such as a maximum share for any one holding. It then tries to find a mix that reaches your target while keeping the estimated swings small."
+    "Explanation",
+    "Explanation",
+    "The crops stand for investments, the harvest for returns and the land for money. If the better crop produces less than expected, the only way to reach seven may require more land than the rule allows. That is how a small forecast error can change the whole plan."
    ],
    [
-    "80% cap",
-    "Try it with two orchards.",
-    "One orchard is expected to yield four crates per plot. The other yields eight. Plant three quarters of your land like the second and the average is seven. If no crop can take more than 80% of the land, the plan still fits."
+    "7 crates",
+    "How much land will you need?",
+    "One orchard yields four crates per plot and the other yields eight. Plant one plot of the first and three of the second. That gives four plus twenty-four, or twenty-eight crates across four plots. The average is seven. The better crop occupies 75% of the land, below your 80% limit."
    ],
    [
     "Your turn",
@@ -634,19 +634,19 @@ const lessons = {
   "icon": "pin",
   "slides": [
    [
-    "No map",
-    "You know the route. Or do you?",
-    "Your friend drives you through town every day. Every turn looks familiar. Then you have to lead the way alone. Suddenly two side streets look exactly alike. Where did all that confidence go?"
+    "Three stops",
+    "Fact",
+    "Students who reread a passage did better on a test minutes later. Those who practised recalling it from memory did better after a longer delay."
    ],
    [
-    "Two memory jobs",
-    "Recognising is easier to mistake for knowing.",
-    "Recognition happens when you see something and it feels familiar. Recall means bringing it back when the answer is missing. Reading a page again gives you many clues. Closing the book changes the job your memory has to do."
+    "Analogy",
+    "Analogy",
+    "You study a route on your phone. While the map is open, every turn looks familiar. Close the map and try to tell a friend which landmarks they will pass in order."
    ],
    [
-    "Read > Close > Rebuild",
-    "Practise being the driver.",
-    "After a ride, draw the route without looking at a map. You have to produce the sequence yourself. That effort to pull information from memory is retrieval practice. Every wrong turn also tells you what you need to check on the real map."
+    "Explanation",
+    "Explanation",
+    "Looking at the map again is like rereading. Giving directions without the map is retrieval, bringing the information back yourself. The second task feels harder because you have to produce the route. That is also what the later test asks you to do."
    ],
    [
     "60 seconds",
@@ -669,19 +669,19 @@ const lessons = {
   "icon": "calendar",
   "slides": [
    [
-    "One evening?",
-    "Four songs. One school concert.",
-    "You have two chances to rehearse. Both could happen tonight, or you could leave a few days between them. Your answer might change if the concert moves from next week to the end of the year."
+    "Two gaps",
+    "Fact",
+    "The best time to review a fact depends on how long you want to remember it. In this study, a later final test generally favoured a longer gap before review."
    ],
    [
-    "Two clocks",
-    "First separate the waiting periods.",
-    "Clock one starts when you learn a song and stops when you practise it again. That is the study gap. Clock two starts after that practice and stops at the performance. That is the delay until you need the memory."
+    "Analogy",
+    "Analogy",
+    "You learn a song, rehearse it once more, then perform it. There are two gaps in your calendar. One comes before the rehearsal and the other comes between rehearsal and concert."
    ],
    [
-    "Learn > Review > Perform",
-    "Why might a gap help?",
-    "If you repeat the tune immediately, it might still be playing in your head. After a short break you have to rebuild it. Wait a very long time and you might have lost the opening notes. That suggests a question about where the useful middle lies."
+    "Explanation",
+    "Explanation",
+    "Learning the song stands for studying a fact. Rehearsing is the review and performing is the memory test. The researchers varied the two gaps separately. Waiting longer before rehearsal helped up to a point, after which performance declined."
    ],
    [
     "2 + 7 days",
@@ -704,24 +704,24 @@ const lessons = {
   "icon": "map",
   "slides": [
    [
-    "Blank paper",
-    "Can you rebuild the map?",
-    "Copy a street map carefully and it might look perfect. Put the original away and try to draw your way from the market to the clinic. The missing turns tell you something the neat copy could hide."
+    "Missing links",
+    "Fact",
+    "Students who rebuilt a science passage from memory later answered more understanding questions correctly than students who made a diagram with the passage open."
    ],
    [
-    "Ideas + links",
-    "A concept map works like a street map.",
-    "Put one idea in each circle. Use an arrow to connect two ideas, then label the arrow with how they relate. “Rain” and “river” are two places on the map. “Feeds” is a connection that explains something."
+    "Analogy",
+    "Analogy",
+    "Imagine copying a route from a map. Now hide the map and try to draw it again. You may remember the landmarks but discover you have no idea which road connects them."
    ],
    [
-    "Water > Vapour > Cloud",
-    "Build a chain you can explain.",
-    "Warmth helps liquid water become water vapour. When moist air cools, some vapour becomes tiny droplets. A cloud is a collection of such droplets or ice crystals. A labelled map should let you explain how you got from one idea to the next."
+    "Explanation",
+    "Explanation",
+    "The landmarks stand for facts. The roads stand for explanations. For example, liquid water can become vapour. When moist air cools, some vapour forms droplets that make a cloud. Rebuilding that chain tests whether you can explain each connection."
    ],
    [
-    "2 attempts",
-    "Try two ways of drawing.",
-    "First copy the chain while looking at it. Then cover it and draw the same three stages from memory. The second attempt requires retrieval, the act of bringing knowledge back without being shown the answer. Mark any arrows you cannot explain."
+    "Clouds",
+    "Can you redraw the chain?",
+    "Draw this route on paper. Liquid water warms and some evaporates into vapour. Moist air cools and some vapour condenses into droplets. Many droplets together can form a cloud. Cover the page. Draw the route from memory and write a reason beside each arrow."
    ],
    [
     "Your turn",
@@ -740,28 +740,28 @@ const lessons = {
   "slides": [
    [
     "Your move",
-    "Who learned to play chess?",
-    "You watched a champion explain six brilliant moves. The board resets. You have to make move seven alone. When did you actually practise choosing between alternatives and explaining why one was better?"
+    "Fact",
+    "Across many university science and technical courses, students generally scored higher and failed less often when they worked on problems during class."
    ],
    [
-    "Active learning",
-    "Put a decision in the lesson.",
-    "A teacher shows a position, pauses and asks everyone to choose a move. You explain yours to a neighbour. They spot a threat you missed. You revise. That cycle of making and checking a decision is one example of active learning."
+    "Analogy",
+    "Analogy",
+    "A chess coach pauses before a crucial move. You choose a move, explain it to a partner and see how your opponent might reply. You can now spot a weakness in your plan while the coach is there to help."
    ],
    [
-    "Predict > Discuss > Revise",
-    "What would count as progress?",
-    "The room may feel livelier. That is a useful observation, but a different question is whether students can solve new problems later. Compare performance on a common test. Also count how many students complete the course successfully."
+    "Explanation",
+    "Explanation",
+    "Choosing and defending a move is active learning. The researchers combined results from many classes to estimate its average effect. Just as a large chess club contributes more games than a small one, the size of each class matters when interpreting combined results."
    ],
    [
-    "Two classes",
-    "Even percentages need context.",
-    "Suppose ten of twenty students pass in one class and eighty of a hundred pass in another. Averaging the two pass rates gives 65%. Counting all the students gives ninety out of 120, or 75%. Different ways of combining results answer different questions."
+    "Two clubs",
+    "Why does group size matter?",
+    "In one chess club, ten of twenty students solve a puzzle. In another, eighty of a hundred solve it. Give each club equal weight and the average of 50% and 80% is 65%. Count every player equally and ninety out of 120 solve it, or 75%."
    ],
    [
-    "Your turn",
-    "Which number describes a random student?",
-    "Imagine drawing one student’s name from a bag containing all 120 names. Which percentage estimates the chance they passed?~75%. Each person gets one ticket. The 65% calculation instead gives each class the same weight, however many people it contains."
+    "One player",
+    "Pick one name from both clubs.",
+    "Imagine each of the 120 players puts their name into a bag. What is the chance that a randomly chosen player solved the puzzle?~It is 75%. Each player has one ticket, so the larger club contributes more names. Giving the two clubs equal weight answers a question about the average club instead."
    ],
    [
     "Across studies",
@@ -774,24 +774,24 @@ const lessons = {
   "icon": "bike",
   "slides": [
    [
-    "Training wheels",
-    "Who kept the bicycle upright?",
-    "A parent holds the back of your bicycle for the entire trip. You travel a kilometre without falling. Have you learned to balance? You can only tell what you contributed once you try a safe stretch without that hand."
+    "Help or skill?",
+    "Fact",
+    "Students using an unrestricted AI helper solved more maths problems during practice. When the helper was removed, they scored lower than classmates who had practised without it."
    ],
    [
-    "Two scores",
-    "Finishing and learning can separate.",
-    "Supported performance means what you can do while someone helps. Independent performance means what remains when help goes away. If the goal is being able to solve the next problem alone, you need to measure both."
+    "Analogy",
+    "Analogy",
+    "A friend steadies your bicycle at every bend. You complete the whole route. To find out how well you can balance, you need to try another bend after your friend lets go."
    ],
    [
-    "Attempt > Hint > Retry",
-    "A hint can leave you work to do.",
-    "Suppose a tutor faces “three notebooks cost KSh 150”. One assistant says “KSh 50 each”. Another asks “How many equal shares make up 150?” Both can help you finish. Only the second has left the division for you to choose."
+    "Explanation",
+    "Explanation",
+    "Finishing the route is the assisted practice score. Staying upright alone is the later exam. A helper can do the difficult part for you. In maths, that might mean choosing the operation before you have had a chance to work out why it fits."
    ],
    [
     "KSh 240",
-    "Change the numbers and lose the hint.",
-    "Four identical notebooks cost KSh 240. Find the price of one. Then explain why your operation works. If each notebook costs the same, dividing the total into four equal shares gives KSh 60. Multiplying back checks the answer."
+    "Let go of the bicycle.",
+    "Suppose a helper tells you to divide KSh 240 by four to price one of four identical notebooks. You get KSh 60. Now try six notebooks for KSh 480 on your own. The test is whether you can choose division yourself and explain why six equal shares give KSh 80 each."
    ],
    [
     "Your turn",
@@ -809,19 +809,19 @@ const lessons = {
   "icon": "swap",
   "slides": [
    [
-    "Two coaches",
-    "Is the coach better, or the drill easier?",
-    "Coach A teaches a short pass. Coach B teaches a difficult long pass. Everyone succeeds more often with A. You want to compare the coaches, but they have been teaching different things."
+    "Swap coaches",
+    "Fact",
+    "In a university physics study, students scored higher immediately after a lesson with a purpose-built AI tutor than after an active classroom lesson."
    ],
    [
-    "A fair comparison",
-    "People bring different starting skills.",
-    "If all the experienced players go to one coach, that coach may look better before training even begins. Random assignment means using chance to decide who goes where. This helps distribute differences between groups."
+    "Analogy",
+    "Analogy",
+    "Two coaches teach short passes to different groups of players. For long passes the groups swap coaches. Both coaches now teach both skills, and each player experiences both approaches."
    ],
    [
-    "Group A > Swap > Group B",
-    "Give both groups both formats.",
-    "In round one, half the players practise short passes with A and half with B. In round two everyone practises long passes, and the groups switch coaches. This is the basic idea of a crossover design."
+    "Explanation",
+    "Explanation",
+    "The coaches stand for the tutor and the classroom. The passing skills stand for two physics topics. Switching the groups is called a crossover. It helps separate the effect of the teaching approach from differences between the groups of students."
    ],
    [
     "2 rounds",
@@ -844,19 +844,19 @@ const lessons = {
   "icon": "wave",
   "slides": [
    [
-    "Moving target",
-    "Are the stairs going up?",
-    "Imagine someone walking up a staircase with a yo-yo. A camera zooms in on the toy for half a second. It is falling. Zoom out and you see the person has climbed two floors. Both observations can be true."
+    "Up the stairs",
+    "Fact",
+    "By 1981, scientists had found a warming trend in the global temperature record. Individual years could still be cooler than the year before."
    ],
    [
-    "Weather & climate",
-    "Choose the length of the film.",
-    "Weather describes conditions at a particular place and time. Climate describes patterns over much longer periods, including averages and extremes. A thermometer outside your house gives one reading. Many measurements across places and years help us see a wider pattern."
+    "Analogy",
+    "Analogy",
+    "Imagine someone walking up a staircase while playing with a yo-yo. Watch the toy for a second and it might be falling. Watch for a minute and it has climbed a whole flight."
    ],
    [
-    "Sunlight > Surface > Heat",
-    "Where does warming come from?",
-    "Sunlight warms the surface. The warm surface sends energy back out as invisible heat radiation. Carbon dioxide absorbs and re-emits some of that energy. Adding more changes how readily Earth loses heat to space. The temperature gradually adjusts as energy comes in and goes out."
+    "Explanation",
+    "Explanation",
+    "The stairs represent the longer trend. The toy’s ups and downs represent shorter changes in temperature. Comparing averages across many years helps reveal the trend. The researchers then asked whether rising carbon dioxide could explain the size of that warming."
    ],
    [
     "4 readings",
@@ -880,18 +880,18 @@ const lessons = {
   "slides": [
    [
     "Loaded dice",
-    "You rolled a six. Was that luck?",
-    "A friend offers two dice. One is fair. The other has been weighted so six comes up more often. You see one six, but you never saw which die was rolled. Can the result tell you for certain?"
+    "Fact",
+    "The researchers estimated that human influence at least doubled the chance of a European summer exceeding their extreme heat threshold. The amount of heat and the chance of extreme heat are different measurements."
    ],
    [
-    "Chance",
-    "One roll hides the odds.",
-    "A fair six-sided die gives you a one-in-six chance of a six. An altered die might give one in three. Both can produce the exact same roll. What changes is how frequently you would expect to see it over many attempts."
+    "Analogy",
+    "Analogy",
+    "You roll a fair die and a weighted die. Both can land on six. If the weighted die shows six twice as often, the number on its face is still six."
    ],
    [
-    "Set a line > Replay > Count",
-    "Now imagine replaying a summer.",
-    "Researchers set a temperature threshold, a line that marks an unusually hot summer. A climate model is a computer simulation of how the climate behaves. Running one many times gives a collection of possible summers to compare."
+    "Explanation",
+    "Explanation",
+    "A six stands for a summer above the temperature threshold. The two dice stand for simulated climates with and without human influence. Counting how often each crosses the threshold tells us how the odds changed."
    ],
    [
     "10 → 20",
@@ -914,19 +914,19 @@ const lessons = {
   "icon": "tap",
   "slides": [
    [
-    "Same last drop",
-    "Two taps. Two buckets.",
-    "Both taps are dripping at exactly the same speed when you walk in. One bucket is almost full and the other is half empty. To explain the difference, what would you want to know about the last hour?"
+    "Two taps",
+    "Fact",
+    "The total carbon dioxide released over many years matters for warming. Two countries can reach the same annual emissions target and still have released very different totals."
    ],
    [
-    "Rate or total?",
-    "Look at the tap, then the bucket.",
-    "A rate tells you how much arrives in a period, such as litres each minute. The cumulative amount is everything that has arrived since you started counting. If there is no outlet, you can find that amount by adding up the water from every minute."
+    "Analogy",
+    "Analogy",
+    "Put a bucket under each of two taps. One pours quickly before you turn it down. The other trickles from the start. After three minutes the taps flow at the same rate, but one bucket is fuller."
    ],
    [
-    "Year one > Year two > Total",
-    "Start the clock for carbon.",
-    "Burning fuels adds carbon dioxide to the air. Annual emissions tell us how much was released during a year. Add each year’s emissions from a specified starting date to get cumulative emissions. Countries can end with the same annual rate after taking very different paths."
+    "Explanation",
+    "Explanation",
+    "The flow is the amount released each year. The water collected is the total released over time. A carbon budget sets a limit on that total for a chosen chance of staying below a temperature target. Cutting emissions sooner uses less of the budget."
    ],
    [
     "30 or 20?",
@@ -949,19 +949,19 @@ const lessons = {
   "icon": "crowd",
   "slides": [
    [
-    "Which crowd?",
-    "A third of whom?",
-    "A stadium has 1,000 spectators. Sixty bought a snack. Twenty of those bought popcorn. The announcer says “a third chose popcorn”. You look around. Does a third of the stadium really have a bag?"
+    "Which total?",
+    "Fact",
+    "Across the countries studied, researchers estimated that human-caused warming accounted for about 37% of deaths linked to heat during warm months. The percentage refers specifically to heat-related deaths."
    ],
    [
-    "The denominator",
-    "Find the group under the fraction.",
-    "The top number counts the thing you care about. The bottom number, called the denominator, names the group you compare it with. Twenty divided by sixty is about 33%. Twenty divided by a thousand is 2%. Both calculations describe the same twenty people."
+    "Analogy",
+    "Analogy",
+    "Imagine a concert with a thousand seats. A hundred are empty. The organiser estimates that thirty more seats would have been filled if a train had run. That is thirty out of the hundred empty seats."
    ],
    [
-    "All deaths > Heat deaths > Added heat",
-    "Three groups, one inside another.",
-    "Start with deaths during the warm season. Researchers estimate how many are linked to heat. Then they ask how much of that heat burden came from the additional warming caused by human activities. Each step narrows the question."
+    "Explanation",
+    "Explanation",
+    "The empty seats represent all deaths linked to heat. The train comparison shows how researchers ask what might have been different. They compared the observed climate with a simulated climate without the added warming, then divided the estimated difference by all heat-related deaths."
    ],
    [
     "100 versus 70",
@@ -984,19 +984,19 @@ const lessons = {
   "icon": "tree",
   "slides": [
    [
-    "Wet laundry",
-    "Where did the water go?",
-    "You hang a wet shirt outside. By afternoon it is dry. The water has moved into the air as invisible vapour. A forest also sends water into the air, although it has a much better supply system than a shirt."
+    "Downwind",
+    "Fact",
+    "In satellite records, areas of tropical forest loss tended to receive less rain. The link became clearer when researchers examined areas wider than roughly fifty kilometres."
    ],
    [
-    "Roots to air",
-    "A tree is part of a water journey.",
-    "Roots take in water from the ground. Some moves to leaves and escapes through tiny openings as vapour. That release is called transpiration. Multiply it by many leaves across a forest and it becomes one source of moisture for the air."
+    "Analogy",
+    "Analogy",
+    "Hang wet laundry near an open window. Water leaves the clothes as vapour. A breeze carries that moisture away, so the air beside the clothes only tells part of the story."
    ],
    [
-    "Roots > Vapour > Rain",
-    "Follow the wind.",
-    "Air carrying moisture can move far from the trees. If it cools enough, tiny droplets can form clouds. Some of that water may return as rain. Clearing trees can also change surface heating and air movement. These processes work across different distances."
+    "Explanation",
+    "Explanation",
+    "Leaves also release water vapour. Wind can carry it elsewhere before rain falls. That helps explain why researchers compared forest loss and rainfall across different distances. A small patch on a map can miss changes farther downwind."
    ],
    [
     "5 to 200 km",
@@ -1019,19 +1019,19 @@ const lessons = {
   "icon": "ledger",
   "slides": [
    [
-    "Where did it go?",
-    "The till is short. Or is it?",
-    "A shop takes KSh 10,000 in sales. At closing time there is KSh 6,000 more in the drawer. Before accusing anyone of losing the rest, you check the mobile payments, cash purchases and opening balance."
+    "The ledger",
+    "Fact",
+    "Each year people release carbon dioxide. Some builds up in the air, while land and oceans take up some of it. Researchers estimate each amount separately and check whether the numbers agree."
    ],
    [
-    "Stocks and flows",
-    "A balance is different from a payment.",
-    "The money in the drawer at a moment is a stock. Money entering or leaving during a day is a flow. Likewise, the amount of carbon dioxide already in the atmosphere differs from the amount added during a particular year."
+    "Analogy",
+    "Analogy",
+    "A shopkeeper counts the day’s takings. Some cash stays in the till, some goes to the bank and some pays suppliers. The three amounts ought to add up to the day’s sales."
    ],
    [
-    "Sources > Air > Sinks",
-    "Meet the other accounts.",
-    "A source releases carbon dioxide. A sink takes some up. Land and the ocean can act as sinks. If we know what entered the air and what moved out, the difference should help explain the change we measure in the atmosphere."
+    "Explanation",
+    "Explanation",
+    "The takings stand for carbon released. The till represents what remains in the air. The other two amounts stand for carbon taken up by land and sea. A gap in the accounts gives researchers a reason to check the measurements."
    ],
    [
     "10 − 4 = 6",

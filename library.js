@@ -1,3 +1,7 @@
+function teachingSections(slides){
+ const names=['Fact','Analogy','Explanation','Worked example','Prediction','Takeaway'];
+ return Object.fromEntries(slides.map(([,heading,copy],i)=>[names[i],(i<3?'':heading+' ')+copy.replace('~',' ')]));
+}
 // Research library, daily edition and local, source-linked passage search.
 const fields={
  ai:['AI','Artificial intelligence','#9cbcff','attention'],
@@ -75,7 +79,7 @@ function bindQuery(p){
    const match=t=>keys.filter(k=>words(t).some(w=>w===k||(k.length>4&&w.startsWith(k.slice(0,-1))))).length;
    const meta=match([g.title,g.term,g.headline,g.by,g.year,fields[g.domain][1]].join(' '));
    const sections={brief:g.brief,result:g.result,method:g.method,why:g.why,limit:g.limit,case:g.case};
-   lessons[g.id].slides.forEach(([,heading,copy],i)=>sections['Teach '+(i+1)]=heading+' '+copy.replace('~',' '));
+   Object.assign(sections,teachingSections(lessons[g.id].slides));
    const parts=Object.keys(sections).map(field=>{
     let score=match(sections[field])*3+meta*2;
     if(!keys.length&&intent&&p===g)score=1;
@@ -85,7 +89,7 @@ function bindQuery(p){
   });
   editions.forEach(ed=>ed.papers.forEach(row=>{
    const story=row.story;
-   const sections=story?{brief:row.teach,method:story.method,result:story.result,limit:story.limit,case:row.apply,technical:story.explain,lesson:story.slides.map(v=>v[2].replace('~',' ')).join(' ')}:{daily:row.quote||row.teach};
+   const sections=story?{brief:row.teach,method:story.method,result:story.result,limit:story.limit,case:row.apply,technical:story.explain,...teachingSections(story.slides)}:{daily:row.quote||row.teach};
    const meta=keys.filter(k=>(row.title+' '+row.term).toLowerCase().includes(k)).length;
    const best=Object.entries(sections).map(([field,t])=>{
     const matches=keys.filter(k=>t.toLowerCase().includes(k)).length;
@@ -218,7 +222,8 @@ async function startLibrary(){
   if(!valid(arr)||!arr.length||editions[0]?.date>arr[0].date||(editions[0]?.date===arr[0].date&&editions[0].papers.length>=arr[0].papers.length))return;
   for(const issue of arr){
    for(const paper of issue.papers){
-    if(!paper.story&&Object.hasOwn(launchStories,paper.doi))Object.assign(paper,launchStories[paper.doi])
+    if(!paper.story&&Object.hasOwn(launchStories,paper.doi))Object.assign(paper,launchStories[paper.doi]);
+    if(issue.date==='2026-12-29'&&paper.story&&Object.hasOwn(revisedScenes,paper.doi))paper.story.slides=revisedScenes[paper.doi];
    }
   }
   editions=arr;

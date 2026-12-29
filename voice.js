@@ -114,7 +114,7 @@ function readerVoice(root,stopPlayer,current,advance,expanded){
   try{
    while(id===number){
     const panel=current();
-    const parts=[...panel.querySelectorAll('h2,.narration>p,details[open] p')];
+    const parts=[...panel.querySelectorAll('h2,.thread-part>p,.narration>p,details[open] p')];
     const lines=parts.flatMap(el=>el.textContent.replaceAll('→',' then ').split(/(?<=[.!?])\s+(?=[A-Z“])/));
     if(mode.startsWith('neural:'))await natural(lines,id,mode.slice(7));
     else for(const sentence of lines){
