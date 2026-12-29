@@ -74,3 +74,12 @@ for item in json.loads((ROOT/"scripts/reviewed.json").read_text()).values():
     assert len(plan([],date.fromisoformat(item["edition"])))==len(TOPICS)
     reject(lambda:merge([],date.fromisoformat(item["edition"]),[]),RuntimeError)
 print("Passed full-text, independent edits, mandatory recheck, refusals, archive integrity and retry checks.")
+verdict=dict(approve,decision="revise",factual_errors="result is overstated",teaching_errors="answer in question")
+repair=dict(first=fix["changes"][0],others=fix["changes"][1:])
+ok=dict(approve,factual_errors="NONE",teaching_errors="NONE")
+with patch("editor.request_editor",side_effect=[verdict,repair,ok]) as requests:
+    assert edit(p,bad,article,[],assemble)==lesson and requests.call_count==3
+with patch("editor.request_editor",return_value=dict(verdict,decision="withhold")) as requests:
+    reject(lambda:edit(p,bad,article,[],assemble))
+    assert requests.call_count==1
+print("Passed targeted repair retry and explicit refusal checks.")
