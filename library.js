@@ -142,7 +142,7 @@ function daily(date,domain){
  const partner=guides.find(g=>g.id===ed.partner&&g.domain===d)||guides.filter(g=>g.domain===d)[Number(ed.date.slice(-2))%6];
  const topic=escapeText(row.title),story=row.story;
  const version=story?`<div class="study"><aside><span class="micro">Study notes</span>
- <p>${escapeText(story.basis)} · ${story.editorial?'Editorial lesson':story.review?.editor?'Qwen draft · Gemma review · '+escapeText(story.review.passes)+' '+(story.review.passes===1?'pass':'passes'):'AI-written · automated checks'}</p>
+ <p>${escapeText(story.basis)} · ${story.editorial?'Editorial lesson':story.review?.final?.reviewer==='ChatGPT'?'Qwen draft · Gemma check · ChatGPT editorial review':story.review?.editor?'Qwen draft · Gemma review · '+escapeText(story.review.passes)+' '+(story.review.passes===1?'pass':'passes'):'AI-written · automated checks'}</p>
  <p>Check the source for details and qualifications.</p>
  ${/^PMC\d+$/.test(row.pmc)?`<a class="sourceLink" target="_blank" rel="noopener" href="https://europepmc.org/articles/${row.pmc}">Full article ↗</a>`:''}</aside>
  <div class="copy"><h2>${escapeText(row.term)}</h2><p>${escapeText(story.why)}</p>

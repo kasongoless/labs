@@ -194,7 +194,3 @@ if __name__=="__main__":
         print("fields="+json.dumps(plan(archive,day)))
     elif sys.argv[1]=="write":
         write(sys.argv[2],date.fromisoformat(sys.argv[3]),archive)
-    elif sys.argv[1]=="publish":
-        items=[json.loads(f.read_text()) for f in sorted((ROOT/"approved").glob("lesson-*.json"))]
-        result=merge(archive,date.fromisoformat(sys.argv[2]),items)
-        ARCHIVE.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
