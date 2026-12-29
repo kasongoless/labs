@@ -25,6 +25,17 @@ jobs:
       - run: python3 scripts/check.py && python3 scripts/test_story.py
       - id: plan
         run: python3 scripts/story.py plan >> "$GITHUB_OUTPUT"
+  probe:
+    needs: check
+    if: github.event_name != 'schedule' && needs.check.outputs.fields == '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Challenge the editor with a misattributed result without publishing
+        run: bash scripts/author.sh probe
   write:
     needs: check
     if: needs.check.outputs.fields != '[]'
@@ -33,12 +44,12 @@ jobs:
       matrix:
         field: ${{ fromJSON(needs.check.outputs.fields) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Draft and check a lesson on this runner
+      - name: Draft with Qwen, edit and recheck with Gemma
         run: bash scripts/author.sh "${{ matrix.field }}" "${{ needs.check.outputs.day }}"
       - uses: actions/upload-artifact@v4
         with:
