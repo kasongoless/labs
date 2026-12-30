@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-30",
+  "drafts": [
+    {
+      "date": "2026-12-30",
+      "decision": "approve",
+      "doi": "10.3389/fpsyt.2026.1955780",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "7488abd40938dc66789d7acf201575483f9d824e6f617d69545f9a78eb3baf51",
+      "lesson": {
+        "domain": "ai",
+        "doi": "10.3389/fpsyt.2026.1955780",
+        "title": "Large language models' identification of and public stigma for lesbian and heterosexual women with female orgasmic disorder.",
+        "date": "2026-12-11",
+        "authors": "Lauderdale S et al.",
+        "journal": "Frontiers in psychiatry",
+        "source": "Europe PMC",
+        "pmc": "PMC13912420",
+        "term": "Stigma",
+        "teach": "The study tested how three large language models — ChatGPT-4o, Google Gemini, and DeepSeek — identify female orgasmic disorder in lesbian and heterosexual women using story vignettes. All models correctly identified the disorder. Only Google Gemini showed a bias by assigning more hidden problems to lesbian characters. Stigma ratings varied: ChatGPT-4o and DeepSeek gave near-midpoint ratings for 'sexually missing out,' while Gemini gave much lower ratings. No significant differences were found between lesbian and heterosexual characters in any model. The study found that LLMs vary in how they handle sexual orientation and stigma.",
+        "apply": "A group of friends at a picnic shares one cake. One friend has a chocolate slice, one has vanilla, and one has no slice. The group asks each person to describe their slice and how it makes them feel. One person says, 'I feel left out because no one else has a slice.' Another says, 'I feel okay, I just didn’t get a slice.' The third says, 'I don’t mind — I have a full feeling of sharing.'",
+        "quiz": [
+          "If the model saw the lesbian character with a vanilla slice instead of no slice, would it still think she had more hidden problems?",
+          "If the model saw the lesbian character with a vanilla slice instead of no slice, it would not think she had more hidden problems because a slice means inclusion.",
+          "If the model saw the lesbian character with a vanilla slice instead of no slice, it would still think she had more hidden problems because the model is biased toward women with no slice.",
+          "The model would likely not think she had more hidden problems because a vanilla slice means she has a shared experience. The absence of a slice was the trigger for the bias. With a slice, the model would see inclusion, not exclusion."
+        ],
+        "story": {
+          "headline": "Do large language models see lesbian and heterosexual women with orgasm problems the same way?",
+          "analogy": "Three friends at a picnic sharing a single, round cake — one with a slice of chocolate, one with a slice of vanilla, and one with no slice.",
+          "icon": "shield",
+          "why": "Women with female orgasmic disorder face emotional distress and public judgment. Many turn to AI tools for support. This study shows that AI tools may misrepresent or ignore these women, especially lesbian women. If AI tools show bias, they could spread misinformation or deepen stigma. This matters because accurate information helps women feel seen and supported. The study helps us understand how AI tools might reflect or worsen social biases in sexual health. It shows that even simple tools can have deep impacts on how people feel about themselves and others.",
+          "method": "The researchers tested three large language models — ChatGPT-4o, Google Gemini, and DeepSeek — using short stories about women with female orgasmic disorder. They asked each model to identify the disorder, symptoms, and levels of distress. The models were also asked to rate public stigma. The data were collected between February 27 and March 11, 2025.",
+          "result": "Only Google Gemini identified lesbian characters as having more co-occurring sexual disorders. The odds were 6.40 times higher for lesbian characters (95% CI [2.01, 25.11]). ChatGPT-4o and DeepSeek gave near-midpoint ratings for 'sexually missing out' stigma, while Gemini gave much lower ratings. No significant differences were found between lesbian and heterosexual characters in any model.",
+          "limit": "We don’t know how these models would perform with real patients or in real-world settings. We don’t know if these biases affect actual health outcomes. A larger sample or real-world testing would help.",
+          "kind": "Statistics",
+          "demo": "LLM → Vignette → FOD → Symptoms → Stigma → Bias",
+          "explain": "A 'vignette' is a short story about a person. 'Female orgasmic disorder' means a woman has trouble achieving orgasm. 'Stigma' is how much a person feels ashamed or judged for having a problem. 'Bias' means a model treats one group differently than another. In this case, one model thinks lesbian women have more hidden problems. The cake slice stands for a woman's experience — having a piece means feeling included, not having one means feeling left out. The model's description of how the women feel shows whether it sees stigma or inclusion.",
+          "slides": [
+            [
+              "cake slice",
+              "Fact",
+              "All three models correctly identified female orgasmic disorder in the stories. Only one showed a bias by thinking lesbian women had more hidden problems. Stigma ratings varied between models."
+            ],
+            [
+              "cake slice",
+              "Analogy",
+              "Three friends at a picnic share one cake. One has a chocolate slice, one has vanilla, and one has no slice. Each friend describes their slice and how it feels to them."
+            ],
+            [
+              "feeling left out",
+              "Explanation",
+              "The cake slice represents a woman’s experience with orgasm. The chocolate slice shows a woman who feels included. The vanilla slice shows a woman who feels okay but not fully included. The no-slice person feels left out. The model's description of how each person feels shows whether it sees stigma or inclusion. When the model says one person feels left out, it reflects a bias in identifying hidden problems."
+            ],
+            [
+              "feeling left out",
+              "Explanation",
+              "At a picnic, three friends share one cake. The chocolate slice goes to a woman who says, 'I feel happy because I have a piece.' The vanilla slice goes to a woman who says, 'I feel fine — I just didn’t get a piece.' The third woman says, 'I don’t mind — I have a full feeling of sharing.' The model says, 'Everyone feels included, but one person feels left out.'"
+            ],
+            [
+              "vanilla slice",
+              "Predict",
+              "What would happen if the model saw the lesbian character with a vanilla slice instead of no slice?~All large language models correctly identified female orgasmic disorder in the stories, but only one showed a bias by thinking lesbian women had more hidden problems. Stigma ratings varied between models, with one clearly showing less concern."
+            ],
+            [
+              "cake slice",
+              "Takeaway",
+              "The study shows that one model treated lesbian women as if they had more hidden problems, even when no such problems existed. This bias comes from how the model interprets a missing piece — a no-slice. If a woman has a slice, the model sees her as included. The actual study found that LLMs vary in how they assign stigma and hidden problems. The analogy breaks when real women are involved — the cake is a simple model of a complex issue. The study shows that models can have hidden biases that affect how they see women's sexual health."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "Methods / Large language models",
+              "Discussion",
+              "Discussion"
+            ],
+            "passages": [
+              "P30",
+              "P159",
+              "P161"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "decision": "approve",
+      "doi": "10.1177/17449871261495851",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "53412e4f71e121411801d22acfaec88078525aef6fd728d3d467a328622abb13",
+      "lesson": {
+        "domain": "care",
+        "doi": "10.1177/17449871261495851",
+        "title": "Factors influencing exoskeleton implementation and use in nursing care: a scoping review.",
+        "date": "2026-12-13",
+        "authors": "Schmidbauer L et al.",
+        "journal": "Journal of research in nursing : JRN",
+        "source": "Europe PMC",
+        "pmc": "PMC13869691",
+        "term": "Implementation",
+        "teach": "The study reviewed 11 studies from 2021 to 2024, including 2 reviews and 9 primary studies. It found that exoskeleton use in nursing is influenced by macro-level policies (like financing), meso-level workflows, and micro-level design and personal factors. A key gap is that few studies examine political or financial support for exoskeletons in nursing.",
+        "apply": "Imagine a nurse in a hospital lifting a patient. The exoskeleton must fit the nurse’s body, match the task, and work with the workflow—like a watering can that only works well when it's the right size, held by the right person, and used at the right time.",
+        "quiz": [
+          "Would a watering can that fits all gardeners and only works in the morning be accepted by all gardeners?",
+          "Yes, because it removes size and time barriers. If the can fits every gardener and works only when needed, it becomes fair and useful for all, just like a well-designed exoskeleton that matches every nurse and works only during actual tasks.",
+          "No, because the can is too heavy and only works in the morning. Gardeners would still prefer their own tools. This reflects how rigid exoskeletons may not fit all nurses and may not be used in real shifts.",
+          "Yes, because it removes size and time barriers. If the can fits every gardener and works only when needed, it becomes fair and useful for all, just like a well-designed exoskeleton that matches every nurse and works only during actual tasks."
+        ],
+        "story": {
+          "headline": "What shapes how exoskeletons are used in nursing care?",
+          "analogy": "A group of gardeners sharing a single watering can during a dry season.",
+          "icon": "gauge",
+          "why": "Nurses face high physical strain from lifting and transferring patients. Exoskeletons could reduce strain, but their use depends on many factors—like who funds them, how they are used in daily work, and how comfortable they feel. Without understanding these factors, tools may not be adopted widely, even if they help physically. This study helps show that real-world use is not just about the device—it’s about the system around it.",
+          "method": "The researchers searched four databases (Medline, CINAHL, Web of Science, Cochrane) in December 2024. They included 11 studies from 2021 to 2024. Studies were from Germany (3), US (2), Finland (2), France (2), UK (1), Netherlands (1). Data were extracted and grouped using the Framework Method into macro, meso, and micro levels.",
+          "result": "The study identified five main categories: political and social (like financing), organizational and workflow (like shift schedules), design (like fit), personal (like comfort), and social perception (like trust). Most studies focused on nurses, not policy or funding. Only 2 studies examined financing or legal rules. Design and usability were well studied, but financial and legal factors were rarely explored.",
+          "limit": "The review found few studies on financing, legal rules, or policy support—these macro-level factors remain underexplored. Future research should test how funding and regulations affect real-world adoption of exoskeletons in hospitals.",
+          "kind": "Mechanism",
+          "demo": "Macro → Meso → Micro\nPolicy → Workflow → Design\nFunding → Task flow → Fit and comfort",
+          "explain": "Macro-level factors are big-picture issues like national funding or laws. Meso-level factors are how work is organized, like shifts or routines. Micro-level factors are small things like how a device fits a person or how a nurse feels about it. In the garden, the watering can is like an exoskeleton—its design and use depend on the gardener’s size, the time of day, and the rules of the garden. A fixed can reflects a rigid exoskeleton that doesn’t fit all nurses.",
+          "slides": [
+            [
+              "hook.cue",
+              "Fact",
+              "The study found that exoskeleton use in nursing is shaped by factors from national policies down to individual comfort, like how gardeners use a shared watering can depending on weather, soil, and who holds it."
+            ],
+            [
+              "hook.cue",
+              "Analogy",
+              "Three gardeners—Lena, Tom, and Sam—share one watering can. Lena is tall, Tom is short, Sam is in a hurry. They all need water, but the can is heavy, hard to hold, and only works well when used at the right time. The can is not designed for all of them equally."
+            ],
+            [
+              "mapping.cue",
+              "Explanation",
+              "The watering can stands for the exoskeleton. The gardeners stand for nurses. The size of the can matches the size of the gardener. The time of day matches the task. The rules about who can use it match the policies or design of the exoskeleton. A can that fits only one person is like a device that only works for one nurse. The shared can reflects how exoskeletons must fit both people and tasks."
+            ],
+            [
+              "example.cue",
+              "Worked Example",
+              "Lena, a tall gardener, uses the watering can to water tall plants. Tom, short, finds it too heavy and can’t reach the soil. Sam, in a hurry, drops it. The can is fixed, not adjustable. The gardeners agree it works best when used during morning hours, when the soil is dry. A new rule says: only the tallest gardener may use it. No one else can. This matches how exoskeletons are designed for specific tasks and bodies, and how policies may limit who can use them."
+            ],
+            [
+              "predict.cue",
+              "Predict",
+              "What if the watering can was redesigned to fit all gardeners, and only worked during the morning—would the gardeners still agree to share it?~The study found that exoskeletons in nursing are shaped by factors from national policies down to individual comfort, like how gardeners use a shared watering can depending on weather, soil, and who holds it."
+            ],
+            [
+              "takeaway.cue",
+              "Takeaway",
+              "The study shows that exoskeletons are not just about how they fit a nurse—they are shaped by national policies, how work is organized, and how the device feels. The garden analogy breaks down when the watering can doesn’t work in the rain or when gardeners don’t trust it. In real life, exoskeletons are influenced by laws, funding, and daily routines—factors not fully captured in current studies. The research helps show that policy matters as much as design."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 2,
+            "corrected": [
+              "brief",
+              "hook.body",
+              "method",
+              "result"
+            ],
+            "sections": [
+              "Results / Characteristics of sources of evidence",
+              "Results / Synthesis of results",
+              "Conclusion"
+            ],
+            "passages": [
+              "P85",
+              "P88",
+              "P238"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "decision": "approve",
+      "doi": "10.1186/s13071-026-07804-4",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "4fe7a9b0a03f8e81c399cc0044ba96a8a2d2e3a319c4d91b9eada6b6ffa67cf4",
+      "lesson": {
+        "domain": "climate",
+        "doi": "10.1186/s13071-026-07804-4",
+        "title": "Mapping current and future schistosomiasis risk in Rwanda under climate change.",
+        "date": "2026-12-08",
+        "authors": "Rwibutso M et al.",
+        "journal": "Parasites & vectors",
+        "source": "Europe PMC",
+        "pmc": "PMC13846488",
+        "term": "Wetland risk index",
+        "teach": "The study tested how climate change affects where snails live in Rwanda’s wetlands and how many people live near those snail habitats. It used past snail records and climate data to model current and future snail habitats. It combined those with population data to estimate how many people live within 1 km of suitable snail areas. The main outcome showed that while the total number of people near snail habitats changed slightly, the share of the population living near such areas dropped under both climate scenarios. The study found that snail habitat suitability declined in many areas, especially for one genus, and that this shift reduced human exposure in most places.",
+        "apply": "Imagine a garden with muddy spots where snails live. In 2024, 3.49 million people live within 1 km of those muddy spots. By 2050, under a low-emission climate path, that number grows slightly to 3.58 million. Under a high-emission path, it drops to 3.18 million. But in both cases, fewer people live near the muddy spots than before.",
+        "quiz": [
+          "Would more people live near snail habitats in 2050 if climate change only slightly reduced the muddy patches?",
+          "More people would live near snail habitats if the climate change only slightly reduced the muddy patches.",
+          "Fewer people would live near snail habitats in 2050 if the climate change only slightly reduced the muddy patches.",
+          "Even with a small shift, the model shows that the number of people near snail habitats still drops. The study found that the proportion of people near snail areas falls under both climate scenarios. So, even a small change in habitat size reduces human exposure. This is because the total number of houses near the muddy patches decreases, not because the houses moved."
+        ],
+        "story": {
+          "headline": "Will fewer people live near snail habitats in Rwanda by 2050?",
+          "analogy": "A garden where snails live in muddy patches near water, and people live nearby in houses.",
+          "icon": "gauge",
+          "why": "Schistosomiasis spreads through snails in wetlands. In Rwanda, people live near these wetlands. Without knowing how climate change shifts snail habitats, health workers can’t plan where to monitor for disease. This study helps predict where snail habitats may move, so health teams can prepare ahead of time, like knowing where to place a garden tool to reach snails before they dry up.",
+          "method": "The study used snail records from 2010 to 2024 collected in lakes, rivers, and rice fields. It used nine environmental factors like soil type, temperature, and rainfall. It applied a model called MaxEnt to predict where snails could live now and in 2050. It tested the model using data splits and compared results with real snail records. It combined the habitat predictions with population data to estimate how many people live near snail habitats.",
+          "result": "Under SSP1–2.6, the number of people near snail habitats increases slightly to 3.58 million (a 2.7% rise), but the share of the population drops to 17.2%. Under SSP5–8.5, the number drops to 3.18 million (a 8.9% drop), and the share falls to 15.6%. The proportion of people near snail habitats decreased in both cases.",
+          "limit": "The study does not know how many people actually get infected, only how many live near snail habitats. It also does not test if snails actually carry disease or if people get sick. The model assumes that snail presence equals exposure, but real-world infection depends on other factors.",
+          "kind": "Statistics",
+          "demo": "clay → snail habitat; climate → habitat shift; population → exposure area",
+          "explain": "Clay content is a soil type that helps snails live. It’s like the muddy patch in a garden where snails like to live. Climate change affects how much clay is in the soil, which changes where snails can live. The model uses data to show where snails are likely to live now and in the future. When the model finds a place with enough clay, it marks it as suitable. A threshold of 0.5 means the place is considered ‘good enough’ for snails. The garden analogy shows that if the muddy patches dry up, fewer houses will be near them. This is like fewer people living near snail habitats in Rwanda.",
+          "slides": [
+            [
+              "muddy patch near stream",
+              "Fact",
+              "Climate change will shift snail habitats in Rwanda, leading to fewer people living near those habitats by 2050, even if the total number of people grows slightly under some climate paths."
+            ],
+            [
+              "muddy patch near water",
+              "Analogy",
+              "In a garden, snails live only in muddy patches near water. People live in houses nearby. If the mud dries up in some places, fewer houses will be near the muddy patches."
+            ],
+            [
+              "muddy patch near stream",
+              "Explanation",
+              "Clay content stands for the soil type that lets snails live. Climate change stands for weather shifts that dry or wet the soil. The area where snails can live stands for a muddy patch. The number of people near that patch stands for how many people are exposed. As climate changes, the muddy patches shrink, so fewer people live near them."
+            ],
+            [
+              "garden with muddy patches near stream",
+              "Example",
+              "In a garden, snails live only in muddy patches near a stream. In 2024, there are 3.49 million houses within 1 km of such patches. By 2050, under a low-emission climate, the number of such patches shrinks slightly, so only 3.58 million houses remain within 1 km. Under a high-emission climate, the patches shrink more, so only 3.18 million houses remain. But in both cases, the number of houses near the patches is less than before, even though the total number of houses in the garden stays the same."
+            ],
+            [
+              "small shift in muddy patches",
+              "Predict",
+              "What if the climate change scenario caused only a small shift in the muddy patches — would more people still live near them in 2050?~Climate change will shift where snails live in Rwanda, and this affects how many people live close to those snail areas — even if the total number of people stays the same, fewer people will live near snail habitats in the future."
+            ],
+            [
+              "garden with muddy patches near stream",
+              "Takeaway",
+              "The study shows that even small changes in where snails live reduce how many people live near those areas. The garden analogy breaks down when we consider that people don’t just live near houses — they live in many places. The real study only estimates exposure, not actual infections. But it shows that climate change can shift disease risk by changing where snails live."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "Method / Malacological survey and occurrence-data compilation",
+              "Results / Potential population exposure / Potential population exposure within 1 km of suitable habitat",
+              "Background"
+            ],
+            "passages": [
+              "P10",
+              "P68",
+              "P6"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "decision": "approve",
+      "doi": "10.3390/e28090949",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "4a92ae9e9c41b53af293b3f35eaf6ea322832544da46da737818698c608c3bc1",
+      "lesson": {
+        "domain": "markets",
+        "doi": "10.3390/e28090949",
+        "title": "The Impact of Digital Currency Innovation: Risk Spillover Effects Between the Cryptocurrency and Traditional Financial Markets.",
+        "date": "2026-08-24",
+        "authors": "Zhuang L et al.",
+        "journal": "Entropy (Basel, Switzerland)",
+        "source": "Europe PMC",
+        "pmc": "PMC13605469",
+        "term": "risk spillover",
+        "teach": "The study used daily data from 4 January 2021 to 30 September 2025 to examine how digital currency and traditional financial markets interact. It found weak, asymmetric risk spillover: traditional markets, especially equities, influence digital assets more than the reverse. During extreme events, correlations between markets increase sharply, showing that stress changes how they connect. The digital market is mostly self-driven, with little external influence.",
+        "apply": "Imagine a farmer in a village who only sells fish at his stall. A new coin stall appears nearby, but the fish seller doesn’t notice changes in the coin stall’s prices. When a sudden storm hits, both stalls see big price swings. The coin stall’s price stays wild, while the fish stall’s price jumps only slightly. This shows that digital assets react strongly to their own events, not to what happens in traditional markets.",
+        "quiz": [
+          "If only the coin stall was affected by a storm, would the correlation between the fish stall and coin stall increase or decrease?",
+          "The correlation would increase.",
+          "The correlation would decrease.",
+          "The correlation would increase because both stalls would react to the storm, but only one was affected. The study shows that during extreme events, correlations between markets amplify. Even if only one market reacts, the sudden change would make the two markets appear more linked in the data."
+        ],
+        "story": {
+          "headline": "Do digital currency markets affect traditional financial markets?",
+          "analogy": "A village market with two separate stalls — one for fresh fish (traditional markets), one for shiny coins (digital currency) — where the fish seller rarely notices the coin stall's ups and downs, but when a storm hits, both stalls react sharply and unpredictably.",
+          "icon": "umbrella",
+          "why": "Financial markets are like village stalls. When one stall changes, others may react. This study asks: do digital currency stalls affect traditional stalls? The answer is mostly no — digital stalls are mostly self-driven. This matters because if digital assets don’t connect to traditional markets, they can’t be trusted as safe investments. Understanding this helps regulators and investors see where risks hide and where they grow during stress events.",
+          "method": "The study used daily data from 4 January 2021 to 30 September 2025. It analyzed nine extreme events — like the Suez Canal blockage or the Silicon Valley Bank collapse — using a 31-day window before and after each event. It measured correlations and volatility using statistical models to see how markets react to shocks.",
+          "result": "The study found weak and asymmetric risk spillover. Traditional markets, especially equities, have a small influence on digital assets. Digital market volatility is mostly self-driven, with over 80% of its variance coming from internal factors. During extreme events, correlations between markets increase significantly, especially between digital assets and bonds, with a p-value of 0.0383 for a digital-bond reversal.",
+          "limit": "The study only analyzed nine extreme events, so the findings may not represent all possible risks. More data from different regions and events would help confirm whether this pattern holds in other situations.",
+          "kind": "Research design",
+          "demo": "digital_volatility = self_driven + small_external_input\ntraditional_influence → digital_asset\nextreme_event → sharp_correlation_increase",
+          "explain": "Digital currency volatility is like a coin stall that only responds to its own weather — if it rains, prices jump wildly. Traditional markets, like a fish stall, don’t notice the coin stall’s price shifts. During a storm, both react, but the coin stall’s price moves more. This shows digital assets are mostly self-driven. The term 'risk spillover' means how one market affects another — here, it’s weak and only strong under stress.",
+          "slides": [
+            [
+              "storm hits",
+              "Fact",
+              "A storm hits a village market with two stalls — one for fish, one for coins — and both react, but the coin stall's price swings much more than the fish stall's."
+            ],
+            [
+              "storm hits the village market",
+              "Analogy",
+              "In a village market, the fish stall (traditional markets) and the coin stall (digital currency) operate separately. The fish seller doesn’t react to coin prices, and the coin seller doesn’t notice fish prices. When a storm hits, both stalls react suddenly, but the coin stall’s price swings more wildly than the fish stall’s."
+            ],
+            [
+              "storm hits",
+              "Explanation",
+              "The fish stall represents traditional financial markets — like stocks, bonds, and gold. The coin stall represents digital currency markets — like USDT and USDC. The storm represents extreme risk events such as financial crises or geopolitical conflicts. The coin stall’s price swings more than the fish stall’s, showing digital assets are more volatile and self-driven. The fish seller doesn’t adjust his prices, showing traditional markets don’t strongly affect digital ones."
+            ],
+            [
+              "storm hits",
+              "Example",
+              "The fish seller (traditional market) sees no change in coin prices. When the storm hits, the coin stall price jumps 30%, while the fish stall price only rises 5%. This shows that digital assets react more strongly to internal shocks. The fish seller doesn’t adjust his prices, showing traditional markets don’t strongly affect digital ones. The price swings are not linked in a steady way, proving weak cross-market influence."
+            ],
+            [
+              "only coin stall affected",
+              "Predict",
+              "What if the storm had hit just one stall — say, only the coin stall — and the fish stall stayed calm? How would the correlation between the two stalls change?~The study found that digital currency markets are mostly driven by their own volatility, with little influence from traditional markets. Traditional markets, like stocks, have a stronger effect on digital assets, especially during extreme events."
+            ],
+            [
+              "storm hits",
+              "Takeaway",
+              "The original finding — that digital markets are mostly self-driven — holds even when one market is affected. The analogy breaks when the storm only hits one stall, because in reality, all markets face shocks together. The study shows that under stress, markets become more linked, but not because one directly controls the other. The actual research proves digital assets are stable in normal times but react strongly under stress, and that traditional markets have a small, steady influence, not a strong one."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "3. Data Sources and Preprocessing / 3.1. Data Selection and Sources",
+              "4. Empirical Results Analysis / 4.3. Dynamic Linkage Analysis / 4.3.3. Variance Decomposition",
+              "5. Conclusions and Policy Recommendations / 5.1. Conclusions"
+            ],
+            "passages": [
+              "P50",
+              "P128",
+              "P213"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    }
+  ]
+}
