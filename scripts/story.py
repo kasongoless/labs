@@ -1,5 +1,5 @@
 """Worker reads one paper. Only the publisher can commit to the archive."""
-import json, re, sys
+import json, os, re, sys
 from editor import WRITER as MODEL, BASIS, read_article, select_passages, edit, receipt, checked
 from datetime import date, datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -117,11 +117,11 @@ def resolve_pmc(doi):
     raise ValueError("no matching article")
 
 def seen_dois(archive):
-    return {p["url"].split("doi.org/")[-1].lower() for p in LIBRARY}|{p["doi"] for ed in archive for p in ed["papers"]}
+    return {p["url"].split("doi.org/")[-1].lower() for p in LIBRARY}|{p["doi"].lower() for ed in archive for p in ed["papers"]}
 
 def write(field,day,archive):
     old=previous(archive)
-    seen=seen_dois(archive)
+    seen=seen_dois(archive) | set(json.loads(os.environ.get("RESERVED_DOIS","[]")))
     start=day-timedelta(days=365 if field=="markets" else 120)
     errors=(OSError,ValueError,KeyError,TypeError,IndexError,AttributeError)
     attempts=0
@@ -169,7 +169,7 @@ def merge(archive,day,items):
     for envelope in items:
         try:
             item=checked(envelope,day)
-            if item["doi"] in used or item["domain"] not in remaining: continue
+            if item["doi"].lower() in used or item["domain"] not in remaining: continue
             verify(item,old)
         except (ValueError,KeyError,TypeError,AttributeError,IndexError):
             print("Skipped invalid review or duplicate story")
@@ -177,7 +177,7 @@ def merge(archive,day,items):
         remaining.remove(item["domain"])
         papers[item["domain"]]=item
         old.append(item["story"])
-        used.add(item["doi"])
+        used.add(item["doi"].lower())
         added+=1
     if not added:
         raise RuntimeError("No new approved lessons to publish")

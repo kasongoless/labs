@@ -1,8 +1,11 @@
 name: Daily research digest
 on:
   schedule:
-    - cron: '17 3 * * *'
-    - cron: '17 6,9,15 * * *'
+    # Kenya (UTC+3): draft at 01:37, 04:37, 06:37, 09:37 and 11:37.
+    - cron: '37 22,1,3,6,8 * * *'
+    # Publish only at 14:37, 18:37 and 22:37. Each draft pass also publishes.
+    - cron: '37 11,15 * * *'
+    - cron: '37 19 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,13 +22,15 @@ jobs:
     outputs:
       fields: ${{ steps.plan.outputs.fields }}
       day: ${{ steps.plan.outputs.day }}
+      reserved: ${{ steps.plan.outputs.reserved }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - run: python3 scripts/check.py && python3 scripts/test_story.py && python3 scripts/test_release.py
       - id: plan
-        run: python3 scripts/story.py plan >> "$GITHUB_OUTPUT"
+        run: bash scripts/queue.sh plan >> "$GITHUB_OUTPUT"
   probe:
     needs: check
     if: github.event_name == 'workflow_dispatch' && needs.check.outputs.fields == '[]'
@@ -39,7 +44,7 @@ jobs:
         run: bash scripts/author.sh probe
   write:
     needs: check
-    if: needs.check.outputs.fields != '[]' && github.event.schedule != '17 6,9,15 * * *'
+    if: needs.check.outputs.fields != '[]' && (github.event_name != 'schedule' || github.event.schedule == '37 22,1,3,6,8 * * *')
     strategy:
       fail-fast: false
       matrix:
@@ -49,8 +54,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - name: Draft with Qwen, edit and recheck with Gemma
+        env:
+          RESERVED_DOIS: ${{ needs.check.outputs.reserved }}
         run: bash scripts/author.sh "${{ matrix.field }}" "${{ needs.check.outputs.day }}"
       - uses: actions/upload-artifact@v4
         with:
@@ -77,5 +85,12 @@ jobs:
       - name: Stage drafts and publish only returned ChatGPT approvals
         env:
           DAY: ${{ needs.check.outputs.day }}
-          MODE: ${{ github.event.schedule == '17 6,9,15 * * *' && 'publish' || 'stage' }}
+          INBOX_READ_TOKEN: ${{ github.token }}
+          MODE: ${{ needs.write.result != 'skipped' && 'stage' || 'publish' }}
         run: bash scripts/queue.sh "$DAY" "$MODE"
+      - name: Report missing drafts and unpublished domains
+        if: always() && !cancelled()
+        env:
+          DAY: ${{ needs.check.outputs.day }}
+          FINAL_CHECK: ${{ github.event.schedule == '37 19 * * *' }}
+        run: python3 scripts/release.py health "$DAY"

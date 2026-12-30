@@ -42,3 +42,54 @@ with patch("release.fetch",return_value=dict(owner=dict(id=1),id=1515489394)):
     except ValueError: pass
     else: raise AssertionError("wrong inbox owner")
 print("Verified exact draft approvals, corrections, refusals, date checks, tampering and duplicate publication.")
+
+from io import BytesIO
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from datetime import timedelta
+from urllib.error import HTTPError
+from release import outstanding, fetch
+import json
+
+with TemporaryDirectory() as folder, patch("release.QUEUE",Path(folder)):
+    clean=editor.receipt(lesson,day)
+    empty=dict(date=str(day),drafts=[])
+    # The same DOI cannot occupy a second domain and another paper cannot displace an existing draft.
+    collision=editor.receipt(dict(lesson,domain="ai"),day)
+    replacement=editor.receipt(dict(lesson,doi="10.9999/replacement"),day)
+    first=stage([],day,empty,[clean])
+    assert first["drafts"]==[clean]
+    assert stage([],day,first,[replacement,collision,clean])==first
+    assert stage(accepted,day,empty,[collision])==empty
+    assert stage([],day,empty,[clean],{clean["doi"]})==empty
+    Path(folder,f"{day}.json").write_text(json.dumps(first))
+    missing,waiting,reserved=outstanding([],day)
+    assert len(missing)==4 and "learning" not in missing and waiting=={"learning"}
+    assert reserved=={clean["doi"]}
+    assert outstanding(accepted,day)[1]==set()
+    tomorrow=day+timedelta(days=1)
+    missing,waiting,reserved=outstanding([],tomorrow)
+    assert len(missing)==5 and not waiting and reserved=={clean["doi"]}
+print("Verified preservation of existing drafts, duplicate suppression and next-day reservations.")
+
+def error(code,headers):
+    return HTTPError("fixture",code,"fixture",headers,BytesIO(b""))
+with patch("release.time.sleep") as pause, patch("release.urlopen",side_effect=[
+    error(429,{"Retry-After":"9"}),TimeoutError(),error(503,{}),BytesIO(b"{}")]) as get:
+    assert fetch("")=={} and get.call_count==4
+    assert [c.args[0] for c in pause.call_args_list]==[9,10,20]
+with patch("release.time.sleep") as pause, patch("release.urlopen",side_effect=[
+    error(403,{"X-RateLimit-Remaining":"0"}),BytesIO(b"{}")]):
+    assert fetch("")=={} and pause.call_args.args==(60,)
+for fault in [error(404,{}),error(403,{}),error(429,{"Retry-After":"3600"})]:
+    with patch("release.time.sleep") as pause, patch("release.urlopen",side_effect=fault) as get:
+        try: fetch("")
+        except HTTPError: pass
+        else: raise AssertionError("permanent error or long cooldown must defer")
+        assert get.call_count==1 and not pause.called
+with patch("release.time.sleep"),patch("release.urlopen",side_effect=TimeoutError()) as get:
+    try: fetch("")
+    except TimeoutError: pass
+    else: raise AssertionError("exhausted retries must fail closed")
+    assert get.call_count==4
+print("Verified rate limits, network recovery, permanent errors and bounded retries.")

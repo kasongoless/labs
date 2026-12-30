@@ -2,14 +2,23 @@
 set -euo pipefail
 ref=refs/heads/chatgpt-queue
 mkdir -p inbox
-if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
-  git fetch --no-tags --depth=1 origin "$ref"
-  parent=$(git rev-parse FETCH_HEAD)
-  for day in "$1" "$(date -u -d "$1 -1 day" +%F)"; do
-    if git cat-file -e "$parent:$day.json" 2>/dev/null; then
-      git show "$parent:$day.json" > "inbox/$day.json"
-    fi
-  done
+# The queue branch is provisioned. Never interpret a failed fetch as an empty queue.
+git fetch --no-tags --depth=1 origin "$ref"
+parent=$(git rev-parse FETCH_HEAD)
+if [[ "$1" == plan ]]; then
+  day_key=$(TZ=Africa/Nairobi date +%F)
+else
+  day_key="$1"
+fi
+for day in "$day_key" "$(date -u -d "$day_key -1 day" +%F)"; do
+  rm -f "inbox/$day.json"
+  if git cat-file -e "$parent:$day.json" 2>/dev/null; then
+    git show "$parent:$day.json" > "inbox/$day.json"
+  fi
+done
+if [[ "$1" == plan ]]; then
+  python3 scripts/release.py plan "$day_key"
+  exit 0
 fi
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
