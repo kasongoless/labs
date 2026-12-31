@@ -1,4 +1,266 @@
 {
   "date": "2026-12-31",
-  "drafts": []
+  "drafts": [
+    {
+      "date": "2026-12-31",
+      "decision": "approve",
+      "doi": "10.1098/rsos.261078",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "805d669622b18255e123c4abf17934d43aac5c0afc7a6c231d160ad57c9de8f6",
+      "lesson": {
+        "domain": "ai",
+        "doi": "10.1098/rsos.261078",
+        "title": "Automated code development for partial differential equation solvers using large language models.",
+        "date": "2026-12-09",
+        "authors": "Wu H et al.",
+        "journal": "Royal Society open science",
+        "source": "Europe PMC",
+        "pmc": "PMC13847647",
+        "term": "partial differential equation (PDE)",
+        "teach": "The study tests how well large language models can turn math descriptions into working code for solving partial differential equations. It uses a library called XLB and tests three tasks: building a new solver, adding boundary conditions, and modifying existing solvers. The main outcome is moderate success in all tasks, with most errors being semantic, not syntactic. The study shows that LLMs can generate code from math descriptions but need human help to fix deeper errors.",
+        "apply": "If a chef reads a recipe for a cake with a specific texture and temperature, and turns it into actual baking steps, that’s like LLM-PDEveloper turning a math problem into working code for a fluid solver.",
+        "quiz": [
+          "If the recipe card said 'bake at 200°C' instead of '180°C', would the cake still turn out right?",
+          "The cake would burn because 200°C is too hot.",
+          "The cake would still turn out right because the recipe is just a guide.",
+          "The cake would likely burn because 200°C is too hot. This is like a PDE solver with wrong parameters—too hot means too fast, and the fluid would move too quickly, breaking the simulation. The error is not in the steps, but in the setting, which is like a parameter error in the math."
+        ],
+        "story": {
+          "headline": "Can a computer turn math into working code for fluid flow?",
+          "analogy": "A kitchen where a chef reads a recipe and turns it into actual cooking steps, using only ingredients and instructions from the recipe card.",
+          "icon": "crowd",
+          "why": "Scientists use PDEs to model how things change in space and time—like how heat spreads or how fluids move. Without tools to solve them, researchers spend long hours writing code. Automating this helps speed up development and lets more people use advanced tools. This is like a chef using a recipe to bake without memorizing every step. The problem is that many errors happen when the recipe is wrong or misread. This study shows how LLMs can help by turning math into code, but they still need human oversight to catch deep errors.",
+          "method": "The researchers tested how well LLMs can turn math descriptions into working code for PDE solvers. They used a library called XLB and asked it to generate new solvers, add boundary conditions, and modify existing ones. The math inputs were written in Markdown. The code was tested in a simulation called a lid-driven cavity flow. The test used specific parameters: K=1.0, n=1.25. The domain was discretized as in §5.1. The boundary conditions were Dirichlet on all sides, with u=(1.0,0.0) on top and u=(0.0,0.0) elsewhere. The initial condition was quiescent, meaning the fluid started still.",
+          "result": "LLM-PDEveloper achieved moderate success in generating new solvers, boundary conditions, and modified solvers. It failed mostly due to semantic errors, such as misinterpreting equations or poor spatial awareness. The success rate varied across tasks, with one task (implementing new BCs) performing worse than others. The errors were mostly not syntax-based but required logical reasoning.",
+          "limit": "The study found that most errors are semantic, not syntactic, and require human reasoning to fix. The framework works moderately well but does not yet achieve full reliability. Further work is needed to improve error detection and fix mechanisms.",
+          "kind": "Math",
+          "demo": "Math → Code → Test → Fix → Merge",
+          "explain": "Mathematical descriptions are like a recipe card. A recipe card lists ingredients and steps. Code is like the actual cooking steps. A partial differential equation (PDE) is like a recipe for how fluid moves. A solver is like a recipe for baking a cake. The LLM reads the recipe and turns it into real steps. A boundary condition is like a rule about how the cake touches the pan. A domain is like the shape of the pan. The initial condition is like how the cake starts—unbaked and flat. The test checks if the cake bakes correctly.",
+          "slides": [
+            [
+              "recipe card with ingredients and steps",
+              "Fact",
+              "LLM-PDEveloper turns math descriptions into working code for fluid flow solvers, like a chef turning a recipe into real baking steps, achieving moderate success in three key tasks."
+            ],
+            [
+              "recipe card with ingredients and steps",
+              "Analogy",
+              "A chef reads a recipe card with ingredients and steps, and turns it into actual cooking instructions. The recipe says 'mix flour and water,' and the chef says 'stir with a spoon.' The cooking steps come from the recipe, not from memory or guesswork."
+            ],
+            [
+              "recipe card with ingredients and steps",
+              "Explanation",
+              "The recipe card stands for the math description. The cooking steps stand for the generated code. The oven stands for the simulation environment. The taste test stands for the code verification. The chef stands for the LLM. The recipe's rules stand for boundary conditions. The initial state of the cake stands for the initial condition of the fluid. The pan stands for the domain of the problem."
+            ],
+            [
+              "chef cooking cake from recipe",
+              "Example",
+              "A chef reads a recipe for a cake: 'Mix 2 cups flour and 1 cup water. Bake at 180°C for 30 minutes.' The chef turns this into steps: 'Put flour in bowl, add water, stir until smooth, place in oven, bake for 30 minutes.' The oven is already set, so no extra steps are needed. The chef checks if the cake turns out right by tasting a small piece. If it’s too dry, the chef adjusts the recipe. This is like LLM-PDEveloper reading a math problem and turning it into code, then testing it in a simulation to see if it works."
+            ],
+            [
+              "recipe card with ingredients and steps",
+              "Predict",
+              "What would happen if the recipe card said 'bake at 200°C' instead of '180°C'?~LLM-PDEveloper turns math descriptions into working code, like a chef turning a recipe into real food, without needing to cook step-by-step."
+            ],
+            [
+              "recipe card with ingredients and steps",
+              "Takeaway",
+              "The analogy works well for showing how math descriptions turn into code. However, it breaks when the math has errors—like a wrong temperature—that affect the outcome. In real science, such errors can cause a solver to fail. The study shows that LLMs can generate code from math, but they still need human checks to catch errors like wrong parameters or misinterpreted rules. The actual study tested how well LLMs can build and modify solvers from math descriptions, not how they handle errors."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "Experiments / Adapt an existing partial differential equation solver to incorporate additional terms / Validat",
+              "Results / Semantic errors / Quantitative breakdown of semantic errors",
+              "Motivation and our contribution"
+            ],
+            "passages": [
+              "P40",
+              "P66",
+              "P18"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "decision": "approve",
+      "doi": "10.1371/journal.pone.0364246",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "415660ac0f15fad35dfc6ae7026134a10c532c94025bf686d3f86ad573ad2f84",
+      "lesson": {
+        "domain": "climate",
+        "doi": "10.1371/journal.pone.0364246",
+        "title": "Modeling climate change impacts on soil water availability in a boreal watershed.",
+        "date": "2026-12-17",
+        "authors": "Islam K et al.",
+        "journal": "PloS one",
+        "source": "Europe PMC",
+        "pmc": "PMC13880817",
+        "term": "Soil water availability (SWA)",
+        "teach": "The study tested how soil water availability changes in a Canadian boreal watershed under different climate scenarios. It used a model to simulate soil water from 1980 to 2100. Results show soil water drops by 5.45% to 7.73% under RCP 2.6 to RCP 8.5, with the steepest decline in RCP 8.5. The decline is steady, not random, and happens despite more rain. The model averages 12 climate models, smoothing out extremes. Soil moisture drops faster in warmer scenarios, even with more precipitation.",
+        "apply": "In a small village in Kenya, farmers grow maize on dry soil. They water only once a week. If climate warms, the soil dries faster. A model shows that even with more rain, the soil holds less water over time, so they need new ways to keep moisture.",
+        "quiz": [
+          "In the garden, if one neighbor stopped watering after one month, would the soil moisture drop more or less than in the model?",
+          "The soil moisture drops more in the model than in a sudden dry year.",
+          "The soil moisture drops less in the model than in a sudden dry year.",
+          "The model shows a steady decline, like a slow drip. If watering stops, the moisture drops faster because there's no new water. In the study, the drop is gradual, not sudden. So, a sudden dry year would cause a sharper drop than the model shows."
+        ],
+        "story": {
+          "headline": "Will more rain make soil drier in a warming world?",
+          "analogy": "A shared garden where three neighbors each plant a row of tomatoes, but only one person waters them regularly, so the soil dries unevenly over time.",
+          "icon": "gauge",
+          "why": "Boreal regions face climate change that affects water in soil. This is important because it affects farming and plant growth. If soil holds less water, crops may fail. The study helps farmers understand how climate change affects soil moisture, so they can plan better. This is not about symptoms or medicine, but about how land holds water under changing weather.",
+          "method": "The study used a model (SWAT) to simulate soil water in a Canadian watershed. It ran simulations for 1980–2010 (baseline) and 2025–2100 (future). Climate data came from 12 climate models averaged together (MME). Temperature and precipitation were used as inputs. The model was run once per climate scenario (RCP 2.6, 4.5, 8.5). Baselines were slightly different because data from 2006–2010 varied by scenario.",
+          "result": "Mean soil water availability is 5.45% lower under RCP 2.6, 6.66% lower under RCP 4.5, and 7.73% lower under RCP 8.5. The decline is steady, with a slope of −0.31 mm/yr in RCP 8.5. The drop is significant (p = 0.005). Interannual variability is highest under RCP 2.6 (SD = 18.6 mm).",
+          "limit": "The model averages 12 climate models, so it misses extreme weather. Running the model for each individual climate model would show more variation. The study does not say how much each factor—warming, evaporation, or rain—contributes to the drop.",
+          "kind": "Statistics",
+          "demo": "SWA_future = SWA_baseline - (slope × time); slope = −0.31 mm/yr (RCP 8.5)",
+          "explain": "Soil water availability (SWA) is how much water is held in the soil. In the garden, it's like how much moisture the soil holds. The watering schedule shows how much water each plot gets. The neighbor who waters less sees less moisture. In the study, the soil holds less water in the future even with more rain because warming and evaporation take more water from the soil. The model uses average climate data to predict this trend. A slope of −0.31 mm/yr means the soil loses 0.31 mm of water each year in the worst-case scenario.",
+          "slides": [
+            [
+              "Soil water drops despite more rain",
+              "Fact",
+              "Even with more rain, soil water drops in future climate scenarios, with the biggest drop in the worst-case scenario, due to warming and evaporation."
+            ],
+            [
+              "Watering schedule of the neighbors",
+              "Analogy",
+              "Three neighbors grow tomatoes in a shared garden. One waters daily, one every two days, one never. Over months, the soil in the dry-plot dries, while the wet-plot stays moist. The dry-plot has less water, even if it rains more."
+            ],
+            [
+              "Moisture levels over time",
+              "Explanation",
+              "The neighbor who waters daily is like the soil with consistent moisture. The one who waters every two days is like moderate moisture. The one who never waters is like dry soil. Over time, the dry plot loses moisture, even if it rains more. In the study, the soil loses water over time, even with more rain, because warming and evaporation take more water from the soil."
+            ],
+            [
+              "Monthly soil moisture in garden plots",
+              "Example",
+              "In the garden, the neighbor who waters daily has 100 units of soil moisture. After one month, it drops to 90. The one who waters every two days has 95 after one month. The one who never waters has 80. The drop is steady, not random. After three months, the dry plot has 70, the medium 85, and the wet 95. The model shows that even with more rain, the soil dries over time because of warming and evaporation, like in the garden."
+            ],
+            [
+              "Sudden dry year vs. steady decline",
+              "Predict",
+              "What if the climate model had shown a sudden, extreme dry year instead of a steady decline? Would soil water drop more or less than in the current model?~The study found that even as rain increases, soil water drops in the future under all climate scenarios, with the biggest drop in the worst-case scenario, due to warming and evaporation."
+            ],
+            [
+              "Gradual soil drying",
+              "Takeaway",
+              "The study shows that soil water decreases over time even with more rain, because warming and evaporation remove water. The model uses average climate data, so it doesn’t show extreme weather. In the garden, stopping watering leads to faster drying. In real life, this means farmers need better moisture management. The model shows a steady drop, not a sudden one. The actual soil water loss is gradual, like a slow leak."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "2. Methodology / 2.3. Climate scenarios and the multi-model ensemble approach",
+              "3. Results / 3.7. Soil water availability",
+              "5. Conclusion"
+            ],
+            "passages": [
+              "P31",
+              "P128",
+              "P147"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "decision": "approve",
+      "doi": "10.1097/md.0000000000052007",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "28a21ec598a31d2eff48070bb819e8432c336135debd8c7a811c9cd2179bc176",
+      "lesson": {
+        "domain": "learning",
+        "doi": "10.1097/md.0000000000052007",
+        "title": "Implementing the AI-PLA teaching philosophy in antimicrobial education: An exploratory evaluation of student acceptance and learning outcomes.",
+        "date": "2026-12-01",
+        "authors": "He J et al.",
+        "journal": "Medicine",
+        "source": "Europe PMC",
+        "pmc": "PMC13893456",
+        "term": "AI-PLA",
+        "teach": "The study tested how pharmacy students learned antimicrobial use using AI-PLA versus traditional teaching. It found higher top-tier scores in the AI-PLA group, especially in Pharmacy and Clinical Pharmacy majors. The mean test scores were slightly higher, but not statistically significant. The difference in top-tier performance was clear across all academic stages, even after adjusting for group balance. This suggests AI-PLA helps students reach higher levels of performance, especially in key programs, though more research is needed.",
+        "apply": "If a student in the final year of pharmacy studies uses AI-PLA, they might grow more confident in choosing the right antibiotic, like a plant growing taller with care and water.",
+        "quiz": [
+          "If the AI-PLA group had been the same size as the control group, would students still have had more top-tier scores?",
+          "Yes, the AI-PLA group had more top-tier scorers even when groups were balanced.",
+          "No, the AI-PLA group would not have had more top-tier scores if group sizes were balanced, because the overall difference was not significant.",
+          "Yes. The pattern of more top-tier scorers in AI-PLA persisted even when group sizes and academic stages were adjusted. This shows the method helped students reach higher levels of performance, regardless of group balance."
+        ],
+        "story": {
+          "headline": "Do students learn better with AI in pharmacy classes?",
+          "analogy": "A shared garden where students plant seeds, water them, and then watch how tall the plants grow over time.",
+          "icon": "gauge",
+          "why": "Antimicrobial resistance is a serious global health issue. Students need strong skills to choose the right medicines. Traditional teaching often fails to keep up with new medical knowledge. AI-PLA offers a way to teach students using real-life problems and smart feedback, helping them learn faster and better. This is important for building future healthcare workers who can respond to real-world challenges. The garden shows how smart tools help plants grow better, just as AI helps students grow in knowledge and confidence.",
+          "method": "The study compared 120 pharmacy students using AI-PLA (n=82) with traditional teaching (n=38). Students were from four majors. Data was collected over a teaching period. Scores were measured on a test. A CIPP model was used to evaluate outcomes. The test was administered after teaching. The study used random assignment and included only students without prior clinical training.",
+          "result": "The AI-PLA group had a higher proportion of students scoring 81–100 (39.0% vs 10.5%). The mean test score was higher (77.80 vs 71.05), but the difference was small (Hedges’ g = 0.27) and not statistically significant. The top-tier score pattern remained strong across all academic stages after adjustment.",
+          "limit": "The study had unequal group sizes, and subgroup differences didn’t stay significant after correction. The results are exploratory and need more balanced, larger studies to confirm if AI-PLA truly improves learning.",
+          "kind": "Mechanism",
+          "demo": "AI-PLA → Dynamic cases → Evidence integration → Clinical simulation → Score feedback → Next case",
+          "explain": "AI-PLA means teaching using artificial intelligence to create real-life problems. A 'closed-loop' means the system learns from each step and adjusts. 'Dynamic case scenarios' are changing problems that grow with student answers. 'Evidence-based' means using real facts. 'Clinical decision simulation' means practicing real choices, like choosing a medicine. 'Competency evaluation' means testing how well students can apply what they’ve learned. The garden analogy shows how a smart tool helps plants grow better than random watering.",
+          "slides": [
+            [
+              "garden tool with a weather sensor",
+              "Fact",
+              "Students using AI-PLA scored higher on tests, especially in top-tier performance, even if the overall difference wasn’t strong or certain."
+            ],
+            [
+              "garden tool with a weather sensor",
+              "Analogy",
+              "Two students share a garden. One plants seeds with a smart watering tool that learns from weather. The other plants without tools. After a month, the one with the tool sees more tall plants. This shows how a smart system helps grow better results."
+            ],
+            [
+              "garden plants growing tall",
+              "Explanation",
+              "The garden represents student learning. The smart watering tool is AI-PLA. The plants are student knowledge. The weather is real-world conditions. The tool learns from weather and water only when needed. This helps plants grow taller and stronger, just as AI-PLA helps students learn better by adapting to real problems."
+            ],
+            [
+              "garden plants growing tall",
+              "Worked Example",
+              "In the garden, Student A uses a smart tool that reads rain and soil. They water only when needed. After 30 days, 40% of their plants are tall. Student B waters every day. After 30 days, only 10% of their plants are tall. The smart tool helps plants grow taller because it learns and acts wisely, like how AI-PLA helps students learn better by adapting to their needs."
+            ],
+            [
+              "garden plants growing tall",
+              "Predict",
+              "What if the AI-PLA group had been balanced in size with the control group, and the students had been from the same academic stage? Would the top-tier score difference still have been higher in the AI-PLA group?~Students using AI-PLA scored higher on tests, especially in top-tier performance, even if the overall difference wasn’t strong or certain."
+            ],
+            [
+              "garden plants growing tall",
+              "Takeaway",
+              "The AI-PLA teaching method helped students achieve higher scores, especially in top-tier performance, even when group sizes were unequal. The garden analogy shows how a smart system helps grow better results. The study found clear patterns in top-tier performance, but overall differences were small and not certain. This suggests AI-PLA may help students grow in knowledge, but more testing is needed to confirm it works well in real classrooms."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "2. Materials and methods / 2.1. Participants",
+              "3. Results",
+              "2. Materials and methods / 2.1. Participants"
+            ],
+            "passages": [
+              "P12",
+              "P57",
+              "P11"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    }
+  ]
 }
