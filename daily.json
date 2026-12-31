@@ -1,5 +1,134 @@
 [
   {
+    "date": "2026-12-31",
+    "papers": [
+      {
+        "domain": "climate",
+        "doi": "10.1371/journal.pone.0364246",
+        "title": "Modeling climate change impacts on soil water availability in a boreal watershed.",
+        "date": "2026-12-17",
+        "authors": "Islam K et al.",
+        "journal": "PloS one",
+        "source": "Europe PMC",
+        "pmc": "PMC13880817",
+        "term": "Soil water availability (SWA)",
+        "teach": "Researchers modelled the Upper Humber River watershed in western Newfoundland. Comparing 2025–2100 with 1980–2010, they projected lower average soil water under all three scenarios despite increased precipitation. The largest decline in the average across that full future period was 7.73%. The authors did not quantify each possible cause separately.",
+        "apply": "Read a claim that a wetter year will leave more water for crops. Draw the caretaker’s columns for water arriving, water leaving and water remaining. Mark which columns the claim actually measures. Before applying a Canadian projection to a Kenyan farm, ask for local soil, weather and crop data.",
+        "quiz": [
+          "Why could the model project more precipitation and less stored soil water at the same time?",
+          "Water can leave the soil faster than incoming water replenishes it.",
+          "More precipitation always increases the amount stored, so the two projections contradict each other.",
+          "The incoming amount is only one part of the balance. The projected changes can coexist, but the study did not determine exactly how much each route contributed to the decline."
+        ],
+        "story": {
+          "headline": "Can more rain and snow leave less water in the soil?",
+          "analogy": "Checking a school water tank after a wetter week",
+          "icon": "gauge",
+          "why": "A watershed is land that drains towards a common outlet. To understand what plants can draw from its soil, we need to know how much water stays there. Annual precipitation measures what arrives as rain and snow. It cannot tell us how much remains after water moves on.",
+          "method": "For each climate scenario the researchers averaged daily precipitation and temperatures from 12 climate models, adjusted those inputs for local conditions and ran the Soil and Water Assessment Tool once. It tracked water above the level at which plants wilt, measured in millimetres at month end. Each scenario used its own 1980–2010 baseline because inputs for 2006–2010 varied slightly. The future period was 2025–2100.",
+          "result": "Average soil water was projected to fall by 5.45% under RCP 2.6, 6.66% under RCP 4.5 and 7.73% under RCP 8.5. These labels identify different climate scenarios. Under RCP 8.5 the trend was −0.31 mm per year, with a 95% confidence interval from −0.45 to −0.17. The corrected p-value was 0.005 after accounting for similarities between successive years. Year-to-year variation was greatest under RCP 2.6, with a standard deviation of 18.6 mm.",
+          "limit": "The area lacked long-term soil moisture measurements on the ground. The comparison with another soil moisture dataset showed almost no correlation once seasonal patterns were removed. Averaging the climate inputs smoothed extreme events and hid how widely separate soil water projections might differ.",
+          "kind": "Statistics",
+          "demo": "Tank at week’s end = starting amount + water in − water out. Week two gives 100 + 40 − 55 = 85 litres. For the study’s trend line, ten years × (−0.31 mm per year) = −3.1 mm.",
+          "explain": "The tank calculation uses invented amounts. The second calculation illustrates the slope reported for RCP 8.5. The minus sign already means a decline, so subtracting the negative slope again would reverse it. The ten-year illustration describes the direction of a fitted line. Individual years can move above or below it.",
+          "slides": [
+            [
+              "More in, less stored",
+              "Fact",
+              "In Canada’s Upper Humber River watershed, a model projected more rain and snow combined each year on average, yet less water stored in the soil under all three climate scenarios."
+            ],
+            [
+              "The school tank",
+              "Analogy",
+              "Imagine a school that collects rainwater from its roof. The caretaker records how much water enters the tank each week. One Friday the tank holds less than last Friday, even though more rainwater came in. What else should she measure?"
+            ],
+            [
+              "Follow the water",
+              "Explanation",
+              "The tank stands for the soil. Water from the roof represents incoming rain and melting snow. The tap represents water leaving through drainage, evaporation and plants. The level depends on both flows. The study projected more water flowing through streams and more potential for water to evaporate, but could not separate their contributions to the soil change."
+            ],
+            [
+              "Two Fridays",
+              "Check the caretaker’s notebook.",
+              "In this fictional example, the tank starts with 100 litres. During the first week, 30 litres enter and 30 leave. That leaves 100 litres on Friday. During the next week, 40 litres enter and 55 leave. The caretaker has collected more water, yet the tank now holds only 85 litres."
+            ],
+            [
+              "Another wet week",
+              "Can the tank recover?",
+              "The third week starts with 85 litres in the tank. Another 40 litres enter, exactly as in the second week, but this time only 25 litres leave. How much will the caretaker find on Friday? What changed between the two weeks?~She finds 100 litres. Start with 85, add 40 and subtract 25. The amount entering stayed the same, but less left. That was enough to reverse the previous week’s fall. Rainfall alone would have missed the change."
+            ],
+            [
+              "A trend can wobble",
+              "A falling average still allows wet years.",
+              "The caretaker can read a meter on the tap. In a watershed, water leaves through several routes that are harder to separate. The researchers modelled an overall decline alongside wet and dry spells. The results cannot tell a farmer how much water a particular field will need next season."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "2. Methodology / 2.3. Climate scenarios and the multi-model ensemble approach",
+              "3. Results / 3.7. Soil water availability",
+              "5. Conclusion"
+            ],
+            "passages": [
+              "P31",
+              "P128",
+              "P147"
+            ],
+            "final": {
+              "reviewer": "ChatGPT",
+              "draft": "415660ac0f15fad35dfc6ae7026134a10c532c94025bf686d3f86ad573ad2f84",
+              "sections": [
+                "Section 2.3 and Table 2, climate scenarios and simulation design",
+                "Section 2.7, indirect validation of simulated soil water availability",
+                "Section 3.4 and Table 3, precipitation and temperature",
+                "Section 3.7, soil water availability",
+                "Section 4.1, limitations and future research",
+                "Section 5, conclusion"
+              ],
+              "corrected": [
+                "analogy",
+                "answer",
+                "apply",
+                "basics.body",
+                "basics.cue",
+                "brief",
+                "demo",
+                "example.body",
+                "example.cue",
+                "example.title",
+                "explain",
+                "headline",
+                "hook.body",
+                "hook.cue",
+                "limit",
+                "mapping.body",
+                "mapping.cue",
+                "method",
+                "predict.body",
+                "predict.cue",
+                "predict.title",
+                "question",
+                "reason",
+                "result",
+                "right",
+                "takeaway.body",
+                "takeaway.cue",
+                "takeaway.title",
+                "why",
+                "wrong"
+              ]
+            }
+          }
+        },
+        "quote": ""
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "papers": [
       {
