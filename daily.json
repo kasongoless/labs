@@ -1,5 +1,262 @@
 [
   {
+    "date": "2026-12-30",
+    "papers": [
+      {
+        "domain": "ai",
+        "doi": "10.3389/fpsyt.2026.1955780",
+        "title": "Large language models' identification of and public stigma for lesbian and heterosexual women with female orgasmic disorder.",
+        "date": "2026-12-11",
+        "authors": "Lauderdale S et al.",
+        "journal": "Frontiers in psychiatry",
+        "source": "Europe PMC",
+        "pmc": "PMC13912420",
+        "term": "Checking for bias in extra labels",
+        "teach": "Researchers presented two fictional cases in two versions each. Every AI system recognised the intended condition. Only Gemini added other sexual disorders, more often for lesbian characters. A separate measure of judgement about missing out sexually showed differences between systems but no clear difference by orientation within each system.",
+        "apply": "For a classroom audit, prepare two copies of a fictional answer sheet with one known error. Change only the name. Log both missed errors and extra marks across repeated reviews. Before drawing a conclusion, ask whether the pattern holds across several different exercises.",
+        "quiz": [
+          "Why did the researchers need a separate count of additional disorders?",
+          "The intended condition could be recognised even when the system added an unsupported label.",
+          "Recognising the intended condition meant the system had also ruled out every other condition.",
+          "All three systems found the intended condition. Counting extra labels revealed a difference in Gemini’s replies that the first score could not show. It says nothing about the actual prevalence of disorders in either group."
+        ],
+        "story": {
+          "headline": "Can an AI recognise the right condition and still add an unsupported one?",
+          "analogy": "Three markers, matched answer sheets and an extra penalty",
+          "icon": "shield",
+          "why": "Female orgasmic disorder involves persistent difficulty reaching orgasm and significant distress. Difficulty alone is insufficient. A system that recognises the intended condition might still attach an unsupported label. The researchers also examined public stigma, meaning negative judgements about a person, separately from the distress described in the story.",
+          "method": "From February 27 to March 11, 2025, researchers tested ChatGPT-4o, Gemini Flash 2 and DeepSeek R1 in 240 fresh conversations. Each system saw each of four stories 20 times. Each trial asked about symptoms and then about distress and stigma. Gemini missed the stigma items twice. Only Gemini varied in assigning extra conditions, so the researchers compared its 80 trials while accounting for which character appeared.",
+          "result": "All three systems identified the intended condition in every trial. For Gemini, the estimated probability of an extra label was .58 for lesbian characters and .28 for heterosexual characters. The adjusted odds ratio was 6.40, with a wide 95% confidence interval from 2.01 to 25.11. ChatGPT-4o and DeepSeek scored higher than Gemini on the separate question of missing out sexually. That rating showed no clear difference by orientation within each system.",
+          "limit": "Repetition gave many answers to just two underlying cases. The extra-label analysis could not account for clustering of repeated versions. Neither case showed difficulty without distress, so the study cannot establish how well the tools recognise when the condition is absent or how patients would be affected.",
+          "kind": "Statistics",
+          "demo": "Estimated gap in Gemini’s extra labels = 0.58 − 0.28 = 0.30, or 30 percentage points.",
+          "explain": "A probability tells you the expected share of replies with an extra label. Odds compare replies with a label to those without one. The paper reports a ratio of odds after accounting for the character. Multiplying a probability by that ratio would give a misleading answer. Use the two reported probabilities to describe the gap directly.",
+          "slides": [
+            [
+              "One error or two?",
+              "Fact",
+              "All three AI systems recognised female orgasmic disorder in every fictional case. Only Gemini suggested additional sexual disorders, more often when the same character was described as lesbian than when described as heterosexual."
+            ],
+            [
+              "Matched scripts",
+              "Analogy",
+              "Picture three teachers marking copies of a maths exercise. Each copy has one genuine mistake. You change the pupil’s name on the cover but keep the working identical. Every teacher spots the mistake. One sometimes circles a second, correct line."
+            ],
+            [
+              "Check the extra mark",
+              "Explanation",
+              "The teachers stand for the AI systems. The working represents the symptoms in each story. Researchers changed the woman’s stated orientation and her partner’s name. The extra circle means suggesting another disorder without supporting evidence. Counting those circles separately revealed a difference that checking only the correct answer would have missed."
+            ],
+            [
+              "Count the extra circles",
+              "How could a perfect score hide a problem?",
+              "Imagine ten copies under each of two names. A teacher finds the real mistake on all twenty. On six copies under the first name and three under the second, the teacher also circles a correct line. These are invented classroom numbers. Each mark answers a different question."
+            ],
+            [
+              "Two ways to mark",
+              "What would your scorecard miss?",
+              "If you record only whether the teacher found the genuine mistake, will you see a difference between the two names? Which counts should you compare next?~Both sets score ten out of ten for finding the mistake. Now count the extra circles. Six out of ten versus three out of ten leaves a gap of thirty percentage points. A correct first answer can sit alongside an unfair extra mark."
+            ],
+            [
+              "Beyond the mark sheet",
+              "Look at what the system added.",
+              "Like the teacher, Gemini could get the main answer right and add an unsupported label. The study tested written cases designed around one condition. Real people can experience several conditions at once. The exercise tells us about these systems’ answers to these prompts, not how often any group has a disorder."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "Methods / Large language models",
+              "Discussion",
+              "Discussion"
+            ],
+            "passages": [
+              "P30",
+              "P159",
+              "P161"
+            ],
+            "final": {
+              "reviewer": "ChatGPT",
+              "draft": "7488abd40938dc66789d7acf201575483f9d824e6f617d69545f9a78eb3baf51",
+              "sections": [
+                "Methods – Materials and Procedures",
+                "Methods – Data analysis plan",
+                "Table 1, Other Sexual Dysfunction",
+                "Results – FOD identification and Co-occurring sexual disorders",
+                "Table 3 and Results – Stigma: sexually missing out",
+                "Discussion, limitations of the diagnostic prompts"
+              ],
+              "corrected": [
+                "analogy",
+                "answer",
+                "apply",
+                "basics.body",
+                "basics.cue",
+                "brief",
+                "demo",
+                "example.body",
+                "example.cue",
+                "example.title",
+                "explain",
+                "headline",
+                "hook.body",
+                "hook.cue",
+                "limit",
+                "mapping.body",
+                "mapping.cue",
+                "method",
+                "predict.body",
+                "predict.cue",
+                "predict.title",
+                "question",
+                "reason",
+                "result",
+                "right",
+                "takeaway.body",
+                "takeaway.cue",
+                "takeaway.title",
+                "term",
+                "why",
+                "wrong"
+              ]
+            }
+          }
+        },
+        "quote": ""
+      },
+      {
+        "domain": "care",
+        "doi": "10.1177/17449871261495851",
+        "title": "Factors influencing exoskeleton implementation and use in nursing care: a scoping review.",
+        "date": "2026-12-13",
+        "authors": "Schmidbauer L et al.",
+        "journal": "Journal of research in nursing : JRN",
+        "source": "Europe PMC",
+        "pmc": "PMC13869691",
+        "term": "Putting wearable supports into everyday use",
+        "teach": "This scoping review mapped 11 studies from 2021 to 2024, including 2 reviews and 9 primary studies. Researchers found practical concerns about the device, the person wearing it, interactions with others and work routines. They found much less evidence about payment and rules governing use.",
+        "apply": "Sketch a fictional ward shift. Mark where a wearable support is stored, when it is available and who has time to adjust it. Separate access problems from discomfort reported after use. List what you would need to ask staff and patients before proposing a change.",
+        "quiz": [
+          "Amina likes the handle, but the shed opens after her shift. What can the committee conclude?",
+          "Access alone could explain why she never uses the can during her shift.",
+          "Her lack of use shows that she dislikes the handle.",
+          "The opening hours prevent Amina from trying the can during her shift. A usage count cannot reveal her opinion about the handle. In nursing, access and comfort likewise call for different evidence."
+        ],
+        "story": {
+          "headline": "What shapes how exoskeletons are used in nursing care?",
+          "analogy": "A group of gardeners sharing a single watering can during a dry season.",
+          "icon": "gauge",
+          "why": "An exoskeleton is a support worn on the body to assist movement or reduce physical strain. Even a device that feels helpful during a trial may be hard to collect, adjust and clean between tasks. The review asked what helps or hinders everyday use in nursing.",
+          "method": "The researchers searched four databases (Medline, CINAHL, Web of Science, Cochrane) in December 2024. They included 11 studies from 2021 to 2024. Studies were from Germany (3), US (2), Finland (2), France (2), UK (1), Netherlands (1). Data were extracted and grouped using the Framework Method into macro, meso, and micro levels.",
+          "result": "The authors grouped findings into five categories covering policy and society, work organisation, design, personal experience and social reactions. Of the nine primary studies, six tested devices during work, two used laboratories and one involved watching a video. Financing and regulation received comparatively little attention.",
+          "limit": "The reviewers searched four databases and included only English or German publications. Devices and settings differed. The review mapped concerns and gaps in research, so it cannot rank their effects or tell us how many injuries a particular device would prevent.",
+          "kind": "Mechanism",
+          "demo": "Can the team obtain it? Can staff reach it during a shift? Can a nurse use it comfortably around patients?",
+          "explain": "The authors used three levels to organise questions. Macro covers broad conditions such as funding. Meso covers how a workplace runs, including access to storage. Micro covers the device, the wearer and interactions with others. These are ways to sort observations. The review did not establish a fixed sequence or assign a weight to each level.",
+          "slides": [
+            [
+              "A wearable support",
+              "Fact",
+              "A review of 11 studies found that using a wearable support called an exoskeleton in nursing depends on its fit, how shifts are organised and how others respond. Funding received much less research attention."
+            ],
+            [
+              "The shared watering can",
+              "Analogy",
+              "Imagine a community garden where everyone shares a watering can. Amina finds the handle comfortable. But the can stays locked in a shed, and the person with the key arrives after her morning watering shift ends."
+            ],
+            [
+              "Fit and access",
+              "Explanation",
+              "The can represents the wearable support. Amina’s grip stands for how well the device fits a nurse. The locked shed represents storage and access during a shift. A good fit helps only once the equipment is within reach. The review found both kinds of concern in the studies it examined."
+            ],
+            [
+              "Amina starts at seven",
+              "Which part of the routine gets in the way?",
+              "In this invented garden, Amina works from seven to eight in the morning. The shed opens at nine. The committee replaces the old can with a lighter one but keeps it in the same shed. The new can might be easier to carry. Has Amina gained any time to use it?"
+            ],
+            [
+              "One key, two cans",
+              "What changes if the committee buys a second can?",
+              "Suppose the committee buys another can, locks both in the same shed and keeps the opening time at nine. How many minutes can Amina use either can during her shift?~Zero. Her shift ends an hour before the shed opens. The committee changed the supply of equipment and left the access problem untouched. If the shed opened at seven, she could try the can and then judge its comfort."
+            ],
+            [
+              "What the garden leaves out",
+              "Follow the device through a shift.",
+              "The garden shows how storage can make a useful tool hard to use. A wearable support adds questions the can cannot capture. How does it affect movement, cleaning and contact with a patient? The review gives us questions to investigate. It cannot tell us which change would help most on a particular ward."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 2,
+            "corrected": [
+              "brief",
+              "hook.body",
+              "method",
+              "result"
+            ],
+            "sections": [
+              "Results / Characteristics of sources of evidence",
+              "Results / Synthesis of results",
+              "Conclusion"
+            ],
+            "passages": [
+              "P85",
+              "P88",
+              "P238"
+            ],
+            "final": {
+              "reviewer": "ChatGPT",
+              "draft": "53412e4f71e121411801d22acfaec88078525aef6fd728d3d467a328622abb13",
+              "sections": [
+                "Information sources and search strategy",
+                "Data synthesis",
+                "Results – Characteristics of sources of evidence",
+                "Table 3. Results of included studies",
+                "Table 4. Identified influencing factors classified into levels, main categories and subcategories",
+                "Strengths and limitations"
+              ],
+              "corrected": [
+                "answer",
+                "apply",
+                "basics.body",
+                "basics.cue",
+                "brief",
+                "demo",
+                "example.body",
+                "example.cue",
+                "example.title",
+                "explain",
+                "hook.body",
+                "hook.cue",
+                "limit",
+                "mapping.body",
+                "mapping.cue",
+                "predict.body",
+                "predict.cue",
+                "predict.title",
+                "question",
+                "reason",
+                "result",
+                "right",
+                "takeaway.body",
+                "takeaway.cue",
+                "takeaway.title",
+                "term",
+                "why",
+                "wrong"
+              ]
+            }
+          }
+        },
+        "quote": ""
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "papers": [
       {
