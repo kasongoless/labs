@@ -261,6 +261,99 @@
         },
         "quote": ""
       }
+    },
+    {
+      "date": "2027-01-01",
+      "decision": "approve",
+      "doi": "10.3390/e28090949",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "c5db14e35110fd0f89399f82800e4536e35f11d977912bfb59d1821463d57279",
+      "lesson": {
+        "domain": "markets",
+        "doi": "10.3390/e28090949",
+        "title": "The Impact of Digital Currency Innovation: Risk Spillover Effects Between the Cryptocurrency and Traditional Financial Markets.",
+        "date": "2026-08-24",
+        "authors": "Zhuang L et al.",
+        "journal": "Entropy (Basel, Switzerland)",
+        "source": "Europe PMC",
+        "pmc": "PMC13605469",
+        "term": "risk spillover",
+        "teach": "The study tested how digital currency markets connect to traditional markets like stocks and bonds using daily data from 4 January 2021 to 30 September 2025. It found weak, asymmetric links: traditional markets have slight influence, digital markets are mostly self-driven. During extreme events like crises or policy changes, the connections grow stronger or reverse. The study uses stablecoins as a bridge for capital flow. Key events include the collapse of Silicon Valley Bank and UN’s downward revision of global GDP forecasts.",
+        "apply": "Imagine a school where students build towers with blocks. Red blocks are traditional subjects like math and science. Blue blocks are new subjects like coding. Normally, the red towers stay stable. The blue towers keep falling. Only during a school-wide storm—like a fire alarm—do all towers start to sway together. This shows how normal times are quiet, but big events make the markets move together.",
+        "quiz": [
+          "If a big crisis happens during a week when traditional markets are already unstable, would the digital market react more strongly than usual?",
+          "Yes, if traditional markets are already unstable, the digital market would likely react more strongly.",
+          "No, because digital markets only react during storms, not when traditional markets are weak.",
+          "Yes. If traditional markets are already shaky, a crisis could trigger a stronger response in digital assets. This would show that the link between markets isn’t just about big storms, but also about the state of the traditional markets at the time."
+        ],
+        "story": {
+          "headline": "Do digital currency markets really affect traditional ones?",
+          "analogy": "A group of children building towers with blocks, some using red ones, others using blue ones. The red towers are stable and grow slowly. The blue towers are tall, wobbly, and keep falling. When one tower shakes, the others don’t respond. Only when a big storm hits do they all sway together.",
+          "icon": "umbrella",
+          "why": "Financial systems need to understand how risks move between markets. This study shows that digital assets don’t spread risk widely under normal times. But during big events, the link grows or flips. This helps regulators and investors see when markets become connected, which is key for preventing large losses. The study covers a full macroeconomic cycle, from recovery to crisis, making it useful for real-world planning.",
+          "method": "The study used daily data from 4 January 2021 to 30 September 2025. It measured correlations between stablecoins (USDT, USDC) and traditional assets (stocks, bonds, gold). It tested nine extreme events, each with a 31-day window (15 days before and 15 days after). It used VAR, impulse response, and correlation analysis to find how markets react to shocks.",
+          "result": "The study found weak, asymmetric links. Traditional markets had small influence (e.g., S&P 500 contributed 4.655% in Period 2, bonds reached 14.750% in Period 3, and gold contributed 5.298% in Period 4). Digital markets were mostly self-driven, with over 80% of volatility from within. During extreme events, correlations increased or reversed, demonstrating state-dependency.",
+          "limit": "The study only looked at nine representative extreme risk events, so the findings may not cover all possible crises. More data from different regions and types of events would help confirm if the link changes under all conditions.",
+          "kind": "Research design",
+          "demo": "digital_volatility = self_driven_part + external_shock_effect\nexternal_shock_effect = 0 (normal) → 1 (extreme event)\nfinal_correlation = max(0, |digital_volatility|) + shock_multiplier",
+          "explain": "Digital volatility means how much a market price changes. Self-driven means the market moves on its own, not because of others. External shock means a big event, like a crisis. In the school, red towers are stable markets. Blue towers are digital markets. When no storm hits, blue towers fall alone. When a storm hits, all towers sway together. This shows digital markets are mostly on their own, but during big events, they connect strongly to others.",
+          "slides": [
+            [
+              "storm hits the schoolyard",
+              "Fact",
+              "The study found that digital currency markets are mostly self-driven and don’t strongly affect traditional markets. Traditional markets like stocks have a small influence, and during big crises, the link between them grows or reverses."
+            ],
+            [
+              "storm hits the schoolyard",
+              "Analogy",
+              "A group of children builds towers with red and blue blocks. The red towers are tall and steady. The blue towers are tall, wobbly, and keep falling. When one tower shakes, the others don’t move. Only when a big storm hits do all towers begin to sway together."
+            ],
+            [
+              "storm hits the schoolyard",
+              "Explanation",
+              "Red towers stand for traditional markets like stocks and bonds. Blue towers stand for digital assets like USDT and USDC. The red towers grow slowly and stay stable. The blue towers are tall and wobbly. When a small wind blows, no tower moves. When a big storm hits, all towers begin to sway together. This shows how markets behave under normal and extreme conditions."
+            ],
+            [
+              "storm hits the schoolyard",
+              "Example",
+              "The red towers (stocks) grow slowly and stay stable. The blue towers (digital assets) keep falling, even when the red ones don’t move. A small wind blows—no reaction. Then a storm hits. All towers start to sway. The blue towers now match the red ones in movement. This shows how normal times are quiet, but big events change how markets react."
+            ],
+            [
+              "storm hits the schoolyard",
+              "Predict",
+              "What if the storm hit the schoolyard earlier, during a week when the red towers were already weak?~The study found that digital currency markets are mostly self-driven and don’t strongly affect traditional markets. Traditional markets, like stocks, have a small but noticeable influence on digital assets. During big crises, the link between the markets suddenly strengthens or flips, like the towers swaying together in a storm."
+            ],
+            [
+              "storm hits the schoolyard",
+              "Takeaway",
+              "The study shows that digital markets are mostly self-driven, like wobbly towers that don’t react to normal changes. Only during big storms—like financial crises—do they connect strongly to traditional markets. This means digital assets don’t always move with traditional ones. The analogy breaks when real-world events like inflation or inflation fears are not included. The actual study shows that during extreme events, the link between markets can change or reverse, which helps explain how risk spreads in real financial systems."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 3,
+            "corrected": [
+              "brief",
+              "hook.body",
+              "limit",
+              "method",
+              "result"
+            ],
+            "sections": [
+              "3. Data Sources and Preprocessing / 3.1. Data Selection and Sources",
+              "4. Empirical Results Analysis / 4.3. Dynamic Linkage Analysis / 4.3.3. Variance Decomposition",
+              "5. Conclusions and Policy Recommendations / 5.1. Conclusions"
+            ],
+            "passages": [
+              "P50",
+              "P128",
+              "P213"
+            ]
+          }
+        },
+        "quote": ""
+      }
     }
   ]
 }
