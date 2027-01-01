@@ -1,0 +1,266 @@
+{
+  "date": "2027-01-01",
+  "drafts": [
+    {
+      "date": "2027-01-01",
+      "decision": "approve",
+      "doi": "10.1093/jamiaopen/ooag149",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "b105f7e05800aa9ab026140a88352a35a5b9509562acf16cacb5f63b3842d746",
+      "lesson": {
+        "domain": "ai",
+        "doi": "10.1093/jamiaopen/ooag149",
+        "title": "A novel method for analyzing output variations from large language model caused by different input option orders and improving applications of large language models in medicine.",
+        "date": "2026-12-04",
+        "authors": "Gao H et al.",
+        "journal": "JAMIA open",
+        "source": "Europe PMC",
+        "pmc": "PMC13838329",
+        "term": "Gaussian Mixture Model (GMM)",
+        "teach": "The study tested how large language models respond when answer options are rearranged in prompts. It used 3 medical and 10 general datasets. For classification and abstention, the GMM method outperformed others. On MCQs, it matched top methods. Results show option order affects model outputs, and GMMs help detect and correct this variation. The method works without needing correct answers.",
+        "apply": "A doctor uses a prompt with four possible diagnoses for a patient. The order of the diagnoses changes each time the prompt is sent. Using the GMM method, the doctor sees which diagnosis is most likely, even when the order changes, like chefs cooking the same recipe differently.",
+        "quiz": [
+          "Would a model's answer change if the order of answer choices in a prompt is changed?",
+          "Yes, the model's answer changes with the order of choices.",
+          "No, the model's answer stays the same regardless of the order of choices.",
+          "Yes. The study found that changing the order of answer choices causes the model to give different outputs. This variation is measured and corrected by the GMM method, which identifies the most stable answer across different orders."
+        ],
+        "story": {
+          "headline": "Does changing the order of answer choices in a prompt affect how a large language model responds?",
+          "analogy": "A group of chefs cooking the same recipe in different order, each using the same ingredients but mixing them differently.",
+          "icon": "chat",
+          "why": "In medical research, models must give reliable answers. If changing the order of options leads to different outputs, it undermines trust. This study addresses that by showing how a model can detect and correct such variation. It is important because medical decisions depend on consistent and accurate outputs. Without this, models could give misleading advice, like a chef making a dry cake instead of a golden one, even with the same recipe.",
+          "method": "The study used 3 medical datasets (MedNLI, MedQA, MedMCQA) and 10 general datasets (SST-2, IMDB, RTE, Subj, MNLI, AG News, BBC News, MMLU, ARC-Challenge, CSQA). It compared the GMM method with 'Avg', 'MV', and 'PriDe' for classification and MCQ tasks. For abstention, it used a confidence-based method called 'Conf'. The evaluation was done on 3 medical and 10 general datasets. The method was tested on 3 LLMs: Llama-2, Llama-3, and GLM-4. The measurement was accuracy and 95% confidence intervals. The timeframe was not specified in the text.",
+          "result": "On medical classification tasks, the GMM method outperformed existing methods. On MCQ tasks, it achieved competitive results. The largest performance gap was −0.011 when using GLM-4 on the RTE dataset. The method improved accuracy in all cases, with no drop in performance.",
+          "limit": "The study did not test how well the method works on real patient cases. It also did not compare results across different medical conditions or age groups. Further testing is needed to see if the method works in real-world clinical settings.",
+          "kind": "Statistics",
+          "demo": "GMM(Outputs) → OrderVariation → OutputStability → PredictionScore",
+          "explain": "Gaussian Mixture Models (GMMs) are like a mix of different normal distributions. In this case, each possible answer is a 'normal' distribution. The model learns how likely each answer is based on past outputs. When the order of choices changes, the GMM adjusts to find the most consistent answer, like identifying the most stable recipe from many chef trials. The model does not need correct answers to work. It only needs the outputs from the model. The key number is that the method improved performance by up to 0.011 in accuracy on one dataset.",
+          "slides": [
+            [
+              "hook.cue",
+              "Fact",
+              "A group of chefs cook the same recipe with different ingredient orders, and the final dish looks different even though the ingredients are the same."
+            ],
+            [
+              "hook.cue",
+              "Analogy",
+              "Three chefs cook the same recipe, each using the same ingredients but in a different order. One chef adds salt first, another adds oil first. The final dish looks different, even though the recipe is the same. The key is the order of steps, not the ingredients."
+            ],
+            [
+              "mapping.cue",
+              "Explanation",
+              "The 'chefs' represent different prompt orders. The 'recipe' is the same medical question. The 'ingredients' are the answer choices. The 'final dish' is the model's output. The GMM method finds which output is most consistent across orders, like identifying the best recipe from many trials."
+            ],
+            [
+              "example.cue",
+              "Example",
+              "A chef named Amina uses a recipe with four ingredients: oil, salt, eggs, and flour. She adds them in order: oil, salt, eggs, flour. The cake comes out golden and fluffy. Another chef, Ben, adds them in order: salt, oil, flour, eggs. The cake is dry and cracked. The same ingredients, different order, different result. The GMM method sees that the order matters and picks the most stable output, like choosing the best cake from the mix."
+            ],
+            [
+              "predict.cue",
+              "Predict",
+              "What if the chef added the ingredients in a different order, like flour first, then oil, then salt, then eggs? Would the cake still be golden and fluffy, or would it be dry and cracked?~The study found that changing the order of answer choices in prompts causes large language models to give different answers, and a new method using Gaussian mixture models can detect and correct this variation, improving reliability in medical tasks."
+            ],
+            [
+              "takeaway.cue",
+              "Takeaway",
+              "The study shows that changing the order of answer choices affects how a large language model responds. The GMM method helps find the most consistent answer, like identifying the best recipe from many chef trials. The analogy breaks down when real patients are involved, because medical cases are not just about ingredients. The actual study shows that model outputs vary with input order, and a statistical method can detect and correct this variation without needing correct answers."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "Methods / Gaussian mixture model / Construction of GMM in the context of classification",
+              "Results / The results on medical text classification",
+              "Introduction"
+            ],
+            "passages": [
+              "P30",
+              "P51",
+              "P7"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "decision": "approve",
+      "doi": "10.1097/md.0000000000051555",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "a13fa5199c675a1895be64b8f00912563f1c904234d46a991af98231ee2def77",
+      "lesson": {
+        "domain": "care",
+        "doi": "10.1097/md.0000000000051555",
+        "title": "Magnesium sulfate plus sedative medication and enhanced nursing care versus magnesium sulfate with routine nursing care in eclampsia: A retrospective controlled study.",
+        "date": "2026-12-01",
+        "authors": "Zhang Y et al.",
+        "journal": "Medicine",
+        "source": "Europe PMC",
+        "pmc": "PMC13893390",
+        "term": "Seizure control",
+        "teach": "The study looked at 152 women with eclampsia from January 2023 to December 2024. It compared women who got magnesium sulfate plus sedative medicine and better nursing care to those who got only magnesium sulfate with routine care. The group with extra care stopped seizures faster, had fewer complications, and had better baby outcomes. More women felt sleepy. The study did not prove which part of the care helped most.",
+        "apply": "Imagine a farmer with a dry field. If they use a shared water pipe with a team that checks it daily and adds a little extra water, the field dries slower. This is like the care strategy helping control seizures faster and reducing problems — but the farmer might feel tired from the work.",
+        "quiz": [
+          "If the team only checked the ditch once a week, would the field still have fewer cracks and less drying?",
+          "Yes, the field would still dry less and have fewer cracks if the team checked the ditch daily.",
+          "No, the field would dry more and have more cracks if the team only checked once a week.",
+          "The daily checks help the team respond fast to dry patches. If they only check once a week, the field might dry more and crack more. This shows that regular monitoring is key to keeping the field stable."
+        ],
+        "story": {
+          "headline": "Does extra care help stop seizures faster in eclampsia?",
+          "analogy": "A team of farmers sharing a single irrigation ditch during a dry season.",
+          "icon": "dice",
+          "why": "Eclampsia is a serious condition during pregnancy that can cause seizures. Without quick treatment, it can harm both mother and baby. This study looked at how adding care to standard treatment affects outcomes. It’s important because better care could save lives and improve birth results, even if it comes with side effects like drowsiness. The problem is that many women with eclampsia get standard care, which might not be fast or safe enough. The study shows that extra care helps — but it’s not clear which part of the care is most useful. This could lead to better treatment plans in clinics, especially in places with limited resources.",
+          "method": "The study used data from 152 women with eclampsia hospitalized between January 2023 and December 2024. It compared two care groups: one with magnesium sulfate plus sedative medicine and enhanced nursing, and one with only magnesium sulfate and routine care. Outcomes were measured using medical records from electronic systems. The main outcome was seizure control within 24 hours. Data were collected from medical records and analyzed using logistic and linear regression to adjust for differences in patient background.",
+          "result": "The group with extra care stopped seizures faster (18.46 vs 26.73 minutes), had fewer complications (13.51% vs 33.33%), and better baby outcomes (Apgar scores 8.04 vs 7.12). Drowsiness was higher (24.32% vs 8.97%). The difference in seizure control was statistically significant (P < .001).",
+          "limit": "The study did not randomly assign care, so it can't prove which part helped. The group sizes were small, and the results might be due to chance. More studies are needed to know if this care works best for all women.",
+          "kind": "Mechanism",
+          "demo": "Seizure stop time → faster with care\nMaternal complication rate → lower with care\nFetal distress → fewer with care\nDrowsiness → more with care",
+          "explain": "Seizure control is like a field drying out — when it stops, the field is stable. The care strategy is like adding extra water and daily checks. Drowsiness is like the team feeling tired from working hard. The study found that with more care, the field dries less and cracks less — but the team feels tired. A 'ditch' is a shared resource that needs regular attention to work well.",
+          "slides": [
+            [
+              "ditch",
+              "Fact",
+              "In women with eclampsia, adding sedative medicine and better nursing care to magnesium sulfate stopped seizures faster and reduced complications for mothers and babies — but more women felt sleepy."
+            ],
+            [
+              "ditch",
+              "Analogy",
+              "A team of farmers shares one irrigation ditch. One team uses a pump and checks the water daily. The other team just uses the pump and leaves it to run alone. The team with daily checks and extra water sees less dry patches and fewer cracks in the soil."
+            ],
+            [
+              "ditch",
+              "Explanation",
+              "The irrigation ditch stands for the treatment. The daily checks stand for enhanced nursing. The extra water stands for sedative medicine. The field drying stands for seizure control. Cracks in the soil stand for complications. Tired farmers stand for drowsiness. When the ditch is used well, the field stays healthy and cracks are fewer."
+            ],
+            [
+              "ditch",
+              "Example",
+              "A farmer named Amina has a dry field. She uses a shared water ditch. Her team checks it every morning and adds a little extra water. Another farmer, Bala, uses the same ditch but only turns it on when needed. Amina’s field has fewer cracks and less dry soil. Bala’s field has more cracks and dries out. Amina’s team feels tired from the work, but the field stays healthier."
+            ],
+            [
+              "ditch",
+              "Predict",
+              "What if the team only checked the ditch once a week instead of daily? Would the field still dry less and have fewer cracks?~The study found that adding sedative medicine and better nursing care to magnesium sulfate helped stop seizures faster, reduced complications for mothers and babies, and improved birth outcomes — but more mothers felt sleepy."
+            ],
+            [
+              "ditch",
+              "Takeaway",
+              "The care strategy helped stop seizures faster and reduced problems for mothers and babies, like a well-maintained ditch keeping a field healthy. But more women felt sleepy, like the team feeling tired from hard work. The analogy breaks when the ditch is not shared — if each farmer had their own, the care wouldn’t work. The study shows that shared, daily care helps, but it doesn’t prove which part of the care is best."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "2. Materials and methods / 2.1. Study subjects",
+              "3. Results / 3.2. Seizure control outcomes with the combined strategy",
+              "1. Introduction"
+            ],
+            "passages": [
+              "P5",
+              "P58",
+              "P4"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "decision": "approve",
+      "doi": "10.1186/s13021-026-00460-2",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "36dafc2750cd6376eafc2b8415121354261c0a4fda6c3114cd793a4fd1fe1641",
+      "lesson": {
+        "domain": "climate",
+        "doi": "10.1186/s13021-026-00460-2",
+        "title": "The logic and effects of the development of artificial intelligence technology empowering enterprises to reduce carbon emissions.",
+        "date": "2026-12-15",
+        "authors": "Yan S et al.",
+        "journal": "Carbon balance and management",
+        "source": "Europe PMC",
+        "pmc": "PMC13871555",
+        "term": "Energy utilization efficiency",
+        "teach": "The study tested how AI development affects carbon emissions in Chinese listed companies from 2011 to 2023. It found AI reduces emissions through better energy use and management. Effects are stronger in large firms and those with strong tech skills. Results hold even when effects are delayed by one year.",
+        "apply": "A small food company uses AI to track how much power its refrigeration uses. It finds that by adjusting settings based on weather, it uses 15% less energy. This reduces carbon output like a plow saving fuel.",
+        "quiz": [
+          "If the AI tool takes two years to show energy savings, would carbon emissions still drop?",
+          "Yes, carbon emissions would still drop, because AI effects grow slowly over time, like soil healing after a plow passes.",
+          "No, carbon emissions would not drop because AI effects only work after one year, and two years would be too long.",
+          "The study found that even with a one-year delay, emissions drop. So a two-year delay is likely still effective, because the effect builds slowly, like soil healing after a plow passes."
+        ],
+        "story": {
+          "headline": "Does AI help companies cut carbon emissions?",
+          "analogy": "A farmer using a new kind of plow to dig soil better, so less fuel is used to move the tractor across the field.",
+          "icon": "crowd",
+          "why": "Companies face pressure to reduce pollution. AI helps them do this by making machines and processes work better. This is like a plow that cuts soil better, reducing the need for extra fuel. Without such tools, companies would use more energy and emit more carbon, like a tractor stuck in soil needing more fuel to move.",
+          "method": "The study used data from 2011 to 2023 on Chinese A-share listed companies. It compared AI development with carbon emission levels. It used fixed effects to control for company and year differences. It tested how AI affects energy and management use over time.",
+          "result": "AI innovation and application both reduce carbon emissions. The effects are strong and consistent, even when delayed by one year. The drop is significant at the 1% level, meaning it’s very reliable.",
+          "limit": "The study only used Chinese companies and doesn’t show how AI works in other countries or industries. It also didn’t test how different types of AI affect emissions.",
+          "kind": "Mechanism",
+          "demo": "AI_innovation → Energy_efficiency → Lower_emissions\nAI_application → Management_efficiency → Lower_emissions\nAI_application → Social_attention → Lower_emissions",
+          "explain": "AI technological innovation means companies create new AI tools. Energy utilization efficiency means machines use power better. Management efficiency means workers manage tasks better. Social attention means public awareness grows. These are like how a plow cuts soil better or how a farmer knows when to work.",
+          "slides": [
+            [
+              "hook.cue",
+              "Fact",
+              "A new AI tool helps a company save energy, reducing carbon emissions by making machines work smarter."
+            ],
+            [
+              "hook.cue",
+              "Analogy",
+              "A farmer uses a new plow to dig soil. The plow cuts through soil more smoothly, so the tractor doesn’t need to work as hard. This means less fuel is burned, and fewer carbon emissions are made. The farmer doesn’t see the fuel saving right away, but over time, the savings grow."
+            ],
+            [
+              "mapping.cue",
+              "Explanation",
+              "The plow stands for AI technology. The soil stands for energy use. The tractor stands for the company. Less fuel means less carbon. The plow improves how well the tractor works, just like AI improves how well a company uses energy."
+            ],
+            [
+              "example.cue",
+              "Worked Example",
+              "A food company in China uses AI to monitor its refrigeration. It learns that when it’s hot outside, the fridge runs less, so it uses less electricity. Over six months, it cuts energy use by 15%. This means less carbon is released, like a plow saving fuel over time. The change starts slowly but grows."
+            ],
+            [
+              "predict.cue",
+              "Predict",
+              "What if the company had to wait two years before seeing any energy savings from AI? Would the carbon reduction still happen, or would it be weaker?~AI helps companies cut carbon emissions by making energy use smarter and management better, even when it takes time to show full effect."
+            ],
+            [
+              "takeaway.cue",
+              "Takeaway",
+              "The study shows AI helps cut emissions by improving how energy is used and managed. The effect grows over time, like a plow smoothing soil over months. But the analogy breaks when we consider global companies or different types of AI. The real study only covers Chinese firms and shows how AI helps in specific ways, not all industries or countries."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 1,
+            "corrected": [],
+            "sections": [
+              "Empirical results and analysis / Analysis of the direct effects of artificial intelligence and corporate carbo",
+              "Empirical results and analysis / Analysis of the direct effects of artificial intelligence and corporate carbo",
+              "Research design / Sample selection and data sources / sample selection"
+            ],
+            "passages": [
+              "P101",
+              "P101",
+              "P51"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    }
+  ]
+}
