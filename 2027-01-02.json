@@ -1,0 +1,187 @@
+{
+  "date": "2027-01-02",
+  "drafts": [
+    {
+      "date": "2027-01-02",
+      "decision": "approve",
+      "doi": "10.1097/md.0000000000051879",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "01d9817fca082d4e619e9706fb2453c8f921f1d20f97f97e4913d87247b23a00",
+      "lesson": {
+        "domain": "care",
+        "doi": "10.1097/md.0000000000051879",
+        "title": "Nursing care of a patient with septic shock caused by infection during pregnancy: A case report.",
+        "date": "2026-12-01",
+        "authors": "Fang Y et al.",
+        "journal": "Medicine",
+        "source": "Europe PMC",
+        "pmc": "PMC13919630",
+        "term": "Septic shock",
+        "teach": "The study reports a case of septic shock in a pregnant woman after membrane rupture. She had organ failure, including kidney injury, and required continuous dialysis. Despite treatment, she developed end-stage kidney disease. The case shows that infection can damage organs during pregnancy and that recovery may not happen fully.",
+        "apply": "A nurse observes a patient exhibiting signs of infection after a procedure. She collects data, runs tests, and identifies bacteria. The infection is like the initial spark in the oven. How would the nurse interpret the evidence showing the infection was controlled after surgical removal?",
+        "quiz": [
+          "What would happen if the infection had not been removed surgically?",
+          "The infection would have spread to more organs, worsening organ failure and leading to death or severe long-term damage.",
+          "The infection would have been controlled with antibiotics alone, and kidney function would have returned to normal.",
+          "If the infection had not been removed, it would have continued to spread through organs, like fire spreading in a kitchen. Without source control, organ damage would have worsened. The patient would likely have died or had more severe long-term harm. The study shows that removing the source stops the damage."
+        ],
+        "story": {
+          "headline": "Can septic shock during pregnancy cause lasting kidney damage?",
+          "analogy": "A kitchen where a fire starts in the oven, spreads to the stove, and then to the sink, with smoke rising from the walls.",
+          "icon": "crowd",
+          "why": "Maternal sepsis during pregnancy is rare but serious. It can lead to organ failure and death. Early recognition and treatment are vital. This case shows that even if a woman survives, she may face long-term health problems, like kidney failure. This is important because many women in low-resource areas may not get timely care or follow-up.",
+          "method": "A single case study of one woman. Data collected from medical records over 39 days. Measurements included blood pressure, infection markers, and kidney function. No comparison group. Timeframe: from membrane rupture to discharge (day 1 to day 53).",
+          "result": "After surgical removal of the infected uterus, the patient’s blood pressure stabilized and infection markers improved. However, kidney function did not recover. She remained on dialysis for life. The damage to kidneys was permanent.",
+          "limit": "It is unclear how common this outcome is. No large study has followed many women after sepsis. Future research should track kidney function in more women after septic shock.",
+          "kind": "Research design",
+          "demo": "infection → organ damage → source control → recovery with lasting harm",
+          "explain": "Sepsis is a severe infection that causes the body to overreact. This overreaction damages organs. Septic shock is when this damage becomes life-threatening. Organ dysfunction means organs like kidneys or lungs stop working well. Source control is removing the source of infection, like removing a piece of a stove that caught fire. A multidisciplinary team (MDT) is a group of doctors working together to manage a complex case. Nephrotoxic agents harm the kidneys. CRRT is a dialysis method used when kidneys fail. Uremia is high waste in the blood due to kidney failure. End-stage renal disease means the kidneys no longer work at all.",
+          "slides": [
+            [
+              "persistent kidney damage",
+              "Fact",
+              "A pregnant woman developed septic shock from an intrauterine infection. Despite treatment, she had persistent kidney damage and later needed lifelong dialysis. This shows sepsis can cause long-term organ harm even after recovery."
+            ],
+            [
+              "smoke rising from walls",
+              "Analogy",
+              "A fire starts in the oven. It spreads to the stove. Then it reaches the sink. Smoke rises from the walls. The kitchen is not safe until the fire is fully stopped and the damaged parts are checked."
+            ],
+            [
+              "fire spreading",
+              "Explanation",
+              "The oven represents the body’s initial infection. The stove represents the spread to the heart and lungs. The sink represents the kidneys. Smoke rising from walls shows organ dysfunction. The fire grows when not stopped early. Source control is removing the infected part."
+            ],
+            [
+              "E. coli found in blood",
+              "Example",
+              "A woman had a cervical cerclage. Afterward, she developed fever and low blood pressure. A blood test found E. coli. The infection spread to her kidneys and lungs. The team removed the infected uterus (source control). After that, her blood pressure improved. But her kidneys stayed damaged. She needed dialysis for months."
+            ],
+            [
+              "infection not removed",
+              "Predict",
+              "What would happen if the infection had not been removed surgically?~The patient’s septic shock worsened as infection spread through organs, just like a fire spreading through a kitchen. The fire grows faster when not stopped early, and even after it's put out, some parts stay damaged."
+            ],
+            [
+              "kitchen fire",
+              "Takeaway",
+              "The case shows that septic shock can cause lasting kidney damage even after recovery. The kitchen fire analogy works well for early spread and organ damage. But it doesn’t show how often this happens or how different infections behave. The study proves that source control is vital, but it doesn’t prove long-term kidney recovery is possible."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 2,
+            "corrected": [
+              "apply"
+            ],
+            "sections": [
+              "1. Introduction",
+              "1. Introduction",
+              "1. Introduction"
+            ],
+            "passages": [
+              "P3",
+              "P3",
+              "P3"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "decision": "approve",
+      "doi": "10.3390/e28070717",
+      "editor": "gemma4:e4b-it-q4_K_M",
+      "digest": "5df78a42e13dc80e40b9d55cffd513a28a91622030369bf626c67df6a5182df7",
+      "lesson": {
+        "domain": "markets",
+        "doi": "10.3390/e28070717",
+        "title": "Solving the Portfolio Optimization Problem on a Photonic Quantum Computer.",
+        "date": "2026-06-23",
+        "authors": "Grodzki Ł et al.",
+        "journal": "Entropy (Basel, Switzerland)",
+        "source": "Europe PMC",
+        "pmc": "PMC13408964",
+        "term": "Binary Bosonic Solver",
+        "teach": "The researchers tested a method using a photonic quantum computer to solve a simplified portfolio choice problem. They used historical data to create 20-item problems, where each asset is either included or excluded. Results showed that the algorithm found high-quality solutions, especially when using longer loop configurations. The study tested both simulated and real hardware setups. The main outcome was that the algorithm consistently found feasible solutions, with over 74% of cases reaching the global optimum.",
+        "apply": "Imagine choosing which 3 out of 10 school snacks to buy. Each snack is a house. The red ball is a choice: pass or keep. The children keep trying, adjusting their moves after each attempt, until they find a good mix of snacks. This is how the computer picks which assets to include in a portfolio.",
+        "quiz": [
+          "Would a smaller group with fewer tries still find a good mix of houses with the ball?",
+          "Yes, because even with fewer tries, the children would still learn from mistakes and gradually improve, just like the algorithm learns from each sample.",
+          "No, because with only 10 tries, the children would not have enough experience to learn or improve their passing, and the system would not find a stable pattern.",
+          "Yes, because even with fewer tries, the children would still learn from their mistakes and gradually improve. The system works by repeating attempts and adjusting rules after each one, so a small number of tries might still lead to a reasonable solution, especially if the passing pattern is stable."
+        ],
+        "story": {
+          "headline": "Can a quantum computer pick the best set of assets like a group of kids picks which houses to pass a ball to?",
+          "analogy": "A group of children passing a single red ball in a row of houses, each child deciding whether to pass or keep it.",
+          "icon": "bridge",
+          "why": "Portfolio decisions involve many choices—like which snacks to buy or which schools to visit. A simplified version helps test how well a new method can find good combinations. This is important because real choices are complex, and new tools like quantum computing may help find better options faster than traditional methods. The study shows a practical path for using quantum hardware in decision-making, even if it's not fully realistic yet.",
+          "method": "The study tested a binary portfolio problem with 20 assets using historical data. It compared two setups: a simulation with loop configurations [1, 3] and [1, 3, 9], and a real photonic device with loop configurations [1, 2, 4] and [1, 2, 4, 8]. The algorithm used 100 instances per setup. The objective function evaluated each solution. The gradient was estimated using either the parameter-shift rule or SPSA. The hardware had 8 modes, limiting problem size to 20 assets. The experiments ran on both a simulator and the ORCA PT-1 device at PSNC.",
+          "result": "The algorithm found feasible solutions in all cases. In over 74% of instances, it reached the global optimum. The performance was consistent across different loop configurations and hardware setups. The quality of solutions improved with more iterations and longer loops.",
+          "limit": "The study only tested a simplified version of portfolio optimization. It did not test real financial returns or risk. The results are limited to specific problem sizes and loop configurations. Further testing would require larger, realistic datasets and longer timeframes. The performance may not scale to very large portfolios.",
+          "kind": "Mechanism",
+          "demo": "loop_length → sample_quality → update_params → new_sample → evaluate → repeat",
+          "explain": "A solution space is all possible choices, like all ways to pass a ball. A binary variable is a yes-or-no choice, like whether to keep the ball. A photonic circuit is like a set of houses with paths. A sample is one random pass sequence. The objective function is a score that judges how good a sequence is. An interferometer is a network of paths where light bends. A classical optimizer is a rule that updates the passing pattern after each try. A gradient is a direction of improvement. The parameter-shift rule is a smart way to guess how to improve the path without full testing. SPSA is a faster method that guesses the direction with less effort. A loop is a path that connects houses. A power-law loop lets light travel far, connecting more houses. The number of modes is the total number of choices. A feasible solution is one that works, even if not perfect. The global optimum is the best possible outcome. A budget is the number of tries allowed. A high-quality solution is one that is close to best, not necessarily perfect. The algorithm works by repeating tries and adjusting rules after each one, like children learning from experience.",
+          "slides": [
+            [
+              "hook.cue",
+              "Fact",
+              "A photonic quantum computer can solve a simplified portfolio choice problem by using random samples and improving them over time, just as children learn to pass a ball better through repeated attempts."
+            ],
+            [
+              "hook.cue",
+              "Analogy",
+              "The children pass the red ball from one house to another. Each child either keeps the ball or passes it. If they pass, the next child gets it. If they keep it, the ball stays. This shows how each asset is either included or excluded in a portfolio, like a simple choice between yes or no."
+            ],
+            [
+              "mapping.cue",
+              "Explanation",
+              "The red ball represents a binary choice: include or exclude an asset. The houses represent possible assets. The passing pattern represents a solution to the portfolio problem. The children represent the quantum circuit's parameters. The rules they learn represent classical optimization. Each try represents one sample from the photonic circuit. The score of each pass represents the objective function. The improvement of passing rules represents updating the interferometer parameters. The final pattern represents a high-quality portfolio."
+            ],
+            [
+              "example.cue",
+              "Example",
+              "The group has 10 houses. The red ball starts at house 1. Each child must decide: pass or keep. After 10 attempts, 3 houses have the ball. The children see that 3 is better than 1 or 5. They adjust their passing rules—now they pass more often to the middle houses. After 100 tries, they find a stable pattern where 3 houses consistently get the ball. This is like the algorithm finding a good mix of assets in a portfolio."
+            ],
+            [
+              "predict.cue",
+              "Predict",
+              "What if the group only had 5 houses and tried only 10 times instead of 100? Would they still find a good mix of houses with the ball?~The study shows that a photonic quantum computer can solve portfolio choices—like picking which houses to include—by using random samples and improving them over time, just as children improve their passing by learning from mistakes."
+            ],
+            [
+              "takeaway.cue",
+              "Takeaway",
+              "The study shows that even a simple setup—like children passing a ball—can model how a quantum computer finds good choices. The analogy works well for showing how a system learns from repeated attempts. However, real portfolios involve many more variables and risks. The actual study only tested a simplified version, not real financial decisions. The core idea is that repeated sampling and learning can find good solutions, even with limited tries. This helps us understand how quantum systems can explore large solution spaces efficiently."
+            ]
+          ],
+          "basis": "DOI-matched full text · selected passages",
+          "review": {
+            "editor": "gemma4:e4b-it-q4_K_M",
+            "passes": 2,
+            "corrected": [
+              "brief",
+              "hook.body",
+              "method",
+              "result",
+              "why"
+            ],
+            "sections": [
+              "2. Materials and Methods / 2.3. Experimental Setup / 2.3.2. Experiments on the Photonic Quantum Computer Simul",
+              "4. Discussion",
+              "5. Conclusions"
+            ],
+            "passages": [
+              "P73",
+              "P106",
+              "P119"
+            ]
+          }
+        },
+        "quote": ""
+      }
+    }
+  ]
+}
